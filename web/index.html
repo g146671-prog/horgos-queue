@@ -127,14 +127,24 @@
   </p>
 </main>
 
+<script src="q05-math.js"></script>
 <script>
 (function () {
   "use strict";
   var DATA_URL = "data/data.json";
-  var DAY_MS = 86400000;
   var data = null;
 
   var $ = function (id) { return document.getElementById(id); };
+
+  // Математика очереди лежит отдельно (q05-math.js): те же функции гоняются
+  // в tests/q05-math.test.js, поэтому расчёт не проверяется вручную в браузере.
+  var Q = window.Q05;
+  if (!Q) {
+    $("board-time").textContent = "Не загрузился скрипт расчёта. Обновите страницу.";
+    return;
+  }
+  var parseNum = Q.parseNum, plural = Q.plural, stats = Q.stats,
+      beijingToDate = Q.beijingToDate;
 
   // Анонимная статистика: уходят только тип события и флаги, без номера брони и без ID.
   // Уникальность определяется здесь, в браузере: «первый раз на устройстве» и «первый раз сегодня».
@@ -159,41 +169,6 @@
   var fmtDateWd = new Intl.DateTimeFormat("ru-RU", { weekday: "short", day: "numeric", month: "long", timeZone: "Europe/Moscow" });
   var fmtDT = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" });
 
-  // Время табло — пекинское (UTC+8) → момент UTC
-  function beijingToDate(s) {
-    var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/.exec(s || "");
-    if (!m) return null;
-    return new Date(Date.UTC(+m[1], m[2] - 1, +m[3], m[4] - 8, +m[5], +m[6]));
-  }
-
-  // Кириллица, похожая на латиницу, — частая опечатка
-  var LOOK = { "А":"A","В":"B","С":"C","Е":"E","Н":"H","К":"K","М":"M","О":"O","Р":"P","Т":"T","Х":"X","У":"Y","З":"Z" };
-  function parseNum(raw) {
-    var s = String(raw || "").toUpperCase().replace(/\s|-/g, "").replace(/[А-ЯЁ]/g, function (c) { return LOOK[c] || c; });
-    var m = /^([A-Z]{3})(\d{1,9})$/.exec(s);
-    if (!m) return null;
-    return { prefix: m[1], n: parseInt(m[2], 10), code: m[1] + m[2] };
-  }
-
-  function plural(n, a, b, c) {
-    var m10 = n % 10, m100 = n % 100;
-    if (m10 === 1 && m100 !== 11) return a;
-    if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return b;
-    return c;
-  }
-
-  function stats(t) {
-    var full = (t.daily || []).map(function (d) { return d.count; });
-    var last3 = full.slice(-3);
-    var last14 = full.slice(-14).filter(function (x) { return x > 0; });
-    var avg = last3.length ? last3.reduce(function (a, b) { return a + b; }, 0) / last3.length : 0;
-    return {
-      avg: avg, n: last3.length,
-      fast: last14.length ? Math.max.apply(null, last14) : 0,
-      slow: last14.length ? Math.min.apply(null, last14) : 0
-    };
-  }
-
   var showSeq = 0;
 
   function renderForecast(q, t, ahead, note) {
@@ -210,19 +185,24 @@
     }
 
     $("r-ahead").textContent = fmtInt.format(ahead);
-    if (!s.avg) {
+    var e = Q.eta(ahead, s, boardAt);
+    if (!e) {
       $("r-eta").textContent = "Пока мало данных";
       $("r-fast").textContent = ""; $("r-slow").textContent = "";
       $("r-speed").textContent = "";
       return;
     }
-    var eta = new Date(boardAt.getTime() + ahead / s.avg * DAY_MS);
-    var days = Math.ceil(ahead / s.avg);
-    $("r-eta").textContent = "≈ " + fmtDateWd.format(eta);
-    $("r-fast").textContent = s.fast > s.avg ? "быстро: " + fmtDate.format(new Date(boardAt.getTime() + ahead / s.fast * DAY_MS)) : "";
-    $("r-slow").textContent = s.slow < s.avg ? "медленно: " + fmtDate.format(new Date(boardAt.getTime() + ahead / s.slow * DAY_MS)) : "";
+    $("r-eta").textContent = "≈ " + fmtDateWd.format(e.date);
+    $("r-fast").textContent = e.fast ? "быстро: " + fmtDate.format(e.fast) : "";
+    $("r-slow").textContent = e.slow ? "медленно: " + fmtDate.format(e.slow) : "";
     $("r-speed").textContent = "Средняя скорость " + Math.round(s.avg) + " в сутки (за " + s.n + " " +
-      plural(s.n, "полные сутки", "полных суток", "полных суток") + ") — примерно " + days + " " + plural(days, "день", "дня", "дней") + " ожидания.";
+      plural(s.n, "полные сутки", "полных суток", "полных суток") + ") — примерно " + e.days + " " +
+      plural(e.days, "день", "дня", "дней") + " ожидания.";
+  }
+
+  // Насколько свежие данные таможни: кэш отдаёт последний ответ до трёх часов.
+  function ageNote(d) {
+    return d && d.cached ? Q.ageNote(d.age) : "";
   }
 
   // Точное место в очереди ZLA: страница спрашивает сервис на Beelink,
@@ -232,11 +212,12 @@
   var QUEUE_URL = "https://horgos-queue.pogovorim-chat.ru/collect/queue";
 
   function fallbackAhead(q, t) {
-    renderForecast(q, t, q.n - t.current, "оценка по номерам: таможня не ответила");
+    renderForecast(q, t, Q.ahead(q.n, t.current), "оценка по номерам: таможня не ответила");
   }
 
   function applyAhead(q, t, d) {
     var st = d.status || "";
+    var note = ageNote(d);
     if (st === "已退回") {
       $("r-ahead").textContent = "—";
       $("r-ahead-note").textContent = "";
@@ -256,7 +237,7 @@
     if (d.ahead == null) { fallbackAhead(q, t); return; }
     if (d.ahead === 0) {
       $("r-ahead").textContent = "0";
-      $("r-ahead-note").textContent = "";
+      $("r-ahead-note").textContent = note;
       $("r-fast").textContent = ""; $("r-slow").textContent = "";
       $("r-speed").textContent = "";
       $("r-eta").textContent = st === "已放行"
@@ -264,7 +245,7 @@
         : "Ваш номер следующий";
       return;
     }
-    renderForecast(q, t, d.ahead, "");
+    renderForecast(q, t, d.ahead, note);
   }
 
   function queueAhead(q, t, seq) {
@@ -272,7 +253,14 @@
     var cached = null;
     try { cached = JSON.parse(sessionStorage.getItem(key) || "null"); } catch (e) {}
     if (cached && Date.now() - cached.ts < 600000) {
-      if (seq === showSeq) applyAhead(q, t, cached);
+      if (seq === showSeq) {
+        applyAhead(q, t, {
+          ahead: cached.ahead,
+          status: cached.status,
+          cached: true,
+          age: Math.round((cached.age || 0) + (Date.now() - cached.ts) / 1000)
+        });
+      }
       return;
     }
 
@@ -288,7 +276,7 @@
           { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
-        try { sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), ahead: d.ahead, status: d.status })); } catch (e) {}
+        try { sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), ahead: d.ahead, status: d.status, age: d.age || 0 })); } catch (e) {}
         if (seq === showSeq) applyAhead(q, t, d);
         done();
       })
@@ -309,7 +297,7 @@
       $("err").hidden = false;
       return;
     }
-    var aheadNum = q.n - t.current;
+    var aheadNum = Q.ahead(q.n, t.current);
 
     $("r-cat").textContent = t.name + " (" + q.prefix + ") · ваш номер " + q.code;
     $("r-cur").textContent = fmtInt.format(t.current);
@@ -402,7 +390,7 @@
       $("err").hidden = false;
       return;
     }
-    $("num").value = q.prefix + String(q.n).padStart(6, "0");
+    $("num").value = q.code;
     remember(q.code);
     var today = new Date().toISOString().slice(0, 10);
     ping("hit", {
@@ -430,7 +418,7 @@
       data = d;
       renderBoard();
       var q = initial() || (window.DEMO_DATA ? parseNum("ZLA001234") : null);
-      if (q) { $("num").value = q.prefix + String(q.n).padStart(6, "0"); show(q); }
+      if (q) { $("num").value = q.code; show(q); }
     }).catch(function () {
       $("board-time").textContent = "Не удалось загрузить данные. Обновите страницу чуть позже.";
     });
