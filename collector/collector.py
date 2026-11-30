@@ -99,8 +99,15 @@ class Handler(BaseHTTPRequestHandler):
         Номер брони не логируется.
         """
         url = QUEUE_API + (("?" + u.query) if u.query else "")
+        req = urllib.request.Request(url)
+        # Caddy на VPS кладёт реальный IP клиента в X-Forwarded-For.
+        # Без этого queue_api видит всех как 127.0.0.1, и лимит на IP
+        # (30 запросов в час) становится общим для всех посетителей.
+        xff = self.headers.get("X-Forwarded-For")
+        if xff:
+            req.add_header("X-Forwarded-For", xff)
         try:
-            with urllib.request.urlopen(url, timeout=50) as r:
+            with urllib.request.urlopen(req, timeout=50) as r:
                 code = r.status
                 ctype = r.headers.get("Content-Type", "application/json; charset=utf-8")
                 body = r.read()
