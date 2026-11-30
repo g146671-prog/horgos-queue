@@ -228,7 +228,7 @@ curl -s 'https://horgos-queue.pogovorim-chat.ru/collect/queue?num=ZLA004900'
 
 ```bash
 python3 -m unittest discover -s scraper/tests -v   # сборщик и queue_api, без сети
-node --test tests/                                # расчёт числа машин и ETA
+node --test                                       # расчёт числа машин, ETA и страница
 ```
 
 Тесты ZLA-сервиса поднимают HTTP-сервер и воркер, подменяя браузер, поэтому

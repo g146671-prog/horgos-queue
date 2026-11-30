@@ -62,7 +62,7 @@ xorgos.com (табло)            horgoseport.com (официальный по�
 
 ```bash
 python -m unittest discover -s scraper/tests -v   # 25 тестов, без сети и Playwright
-node --test tests/                                # расчёт числа машин и ETA
+node --test                                       # расчёт числа машин, ETA и страница
 ```
 
 Тесты ZLA-сервиса поднимают настоящий HTTP-сервер и воркер, подменяя только

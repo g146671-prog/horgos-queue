@@ -36,4 +36,4 @@ jobs:
         with:
           node-version: "22"
       - name: Queue math tests
-        run: node --test tests/
+        run: node --test
