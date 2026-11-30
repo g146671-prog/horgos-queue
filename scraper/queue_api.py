@@ -7,15 +7,21 @@ Tencent и нет гарантии CORS. Поэтому здесь живёт о
 машин впереди.
 
     GET /queue?num=ZLA005292
-    → {"num":"ZLA005292","status":"未放行","ahead":774,"ranking":774,"cached":false}
+    → {"num":"ZLA005292","status":"未放行","ahead":774,"ranking":774,
+       "cached":true,"age":143,"stale":false}
 
     GET /health
-    → {"ok":true,"browser":true,"pending":0,...}
+    → {"ok":true,"browser":true,"pending":0,"cached":90,...}
 
 Особенности:
   * один воркер и один браузер: портал не любит чаще раза в 5 секунд,
     а Playwright sync API нельзя дёргать из разных потоков;
-  * кэш только в памяти (10 минут), номер не пишется на диск;
+  * кэш только в памяти (номер не пишется на диск);
+  * последние данные отдаются сразу, даже если им больше 10 минут:
+    до FRESH_TTL — молча, до MAX_AGE — с пометкой stale и фоновым
+    обновлением. На таможню идём только когда данных нет или они
+    старше MAX_AGE, поэтому оценка по номерам появляется лишь тогда,
+    когда таможня реально молчит;
   * в лог попадает маска ZLA***292, без полного номера;
   * отдельный профиль браузера, чтобы не мешать сборщику ZLA.
 """
@@ -36,7 +42,8 @@ HOST = os.environ.get("Q05_QUEUE_HOST", "127.0.0.1")
 PORT = int(os.environ.get("Q05_QUEUE_PORT", "8092"))
 PROFILE = os.environ.get("Q05_QUEUE_PROFILE", "/opt/q05-official/profile-api")
 
-CACHE_TTL = 600          # 10 минут
+FRESH_TTL = int(os.environ.get("Q05_QUEUE_FRESH_TTL", "600"))    # 10 минут
+MAX_AGE = int(os.environ.get("Q05_QUEUE_MAX_AGE", "10800"))      # 3 часа
 CACHE_MAX = 500
 MAX_WAIT = 45            # сколько HTTP-запрос ждёт результат
 MAX_PENDING = 4          # больше в очередь не берём
@@ -46,11 +53,15 @@ PER_IP_HOUR = 30
 
 NUM_RE = re.compile(r"^ZLA\d{6}$")
 
-CACHE = {}
+CACHE = {}               # num -> {"res": {...}, "ts": время получения}
 CACHE_LOCK = threading.Lock()
-JOBS = queue.Queue()
+JOBS = queue.Queue()     # живые запросы посетителей
+REFRESH = queue.Queue()  # фоновое обновление устаревших записей
+REFRESHING = set()       # какие номера уже обновляются
+REFRESH_LOCK = threading.Lock()
 HITS = {}
 HITS_LOCK = threading.Lock()
+HITS_PRUNED = 0.0
 STATE = {
     "browser": False,
     "last_ok": None,
@@ -78,7 +89,42 @@ def result_for(num, data):
         "ahead": ahead,
         "ranking": ranking,
         "cached": False,
+        "age": 0,
+        "stale": False,
     }
+
+
+def cache_get(num):
+    with CACHE_LOCK:
+        entry = CACHE.get(num)
+        return None if entry is None else dict(entry)
+
+
+def cache_put(num, res):
+    with CACHE_LOCK:
+        if len(CACHE) >= CACHE_MAX and num not in CACHE:
+            oldest = min(CACHE, key=lambda k: CACHE[k]["ts"])
+            CACHE.pop(oldest, None)
+        CACHE[num] = {"res": res, "ts": time.time()}
+
+
+def cached_payload(entry, now):
+    """Готовая запись кэша в том же формате, что и свежий ответ."""
+    age = max(0, int(now - entry["ts"]))
+    res = dict(entry["res"])
+    res["cached"] = True
+    res["age"] = age
+    res["stale"] = age > FRESH_TTL
+    return res
+
+
+def schedule_refresh(num):
+    """Ставит номер в фоновое обновление; повторно один и тот же не берём."""
+    with REFRESH_LOCK:
+        if num in REFRESHING:
+            return
+        REFRESHING.add(num)
+    REFRESH.put(num)
 
 
 def close_portal(portal):
@@ -107,38 +153,65 @@ def worker():
     except Exception as e:
         log(f"queue: прогрев не удался: {str(e)[:160]}")
         retry_at = time.time() + 60
+
     while True:
+        box = None
+        is_refresh = False
+        # Живые запросы всегда впереди фонового обновления.
         try:
-            num, box = JOBS.get(timeout=30)
+            num, box = JOBS.get(timeout=1)
         except queue.Empty:
-            # Простой: заранее поднимаем браузер, чтобы первый посетитель
-            # не ждал 20–30 секунд. Если не вышло — пробуем раз в минуту.
-            now = time.time()
-            if (portal is None and now >= retry_at
-                    and STATE["cooldown_until"] <= now):
-                try:
-                    portal = open_portal()
-                    retry_at = 0.0
-                    log("queue: браузер прогрет")
-                except Exception as e:
-                    log(f"queue: прогрев не удался: {str(e)[:160]}")
-                    retry_at = time.time() + 60
-            continue
+            try:
+                num = REFRESH.get_nowait()
+                is_refresh = True
+            except queue.Empty:
+                # Простой: заранее поднимаем браузер, чтобы первый посетитель
+                # не ждал 20–30 секунд. Если не вышло — пробуем раз в минуту.
+                now = time.time()
+                if (portal is None and now >= retry_at
+                        and STATE["cooldown_until"] <= now):
+                    try:
+                        portal = open_portal()
+                        retry_at = 0.0
+                        log("queue: браузер прогрет")
+                    except Exception as e:
+                        log(f"queue: прогрев не удался: {str(e)[:160]}")
+                        retry_at = time.time() + 60
+                continue
 
         now = time.time()
-        with CACHE_LOCK:
-            hit = CACHE.get(num)
-        if hit and hit[0] > now:
-            box["result"] = dict(hit[1], cached=True)
-            box["event"].set()
-            continue
-        if STATE["cooldown_until"] > now:
-            box["result"] = {
-                "error": "captcha",
-                "retry_after": int(STATE["cooldown_until"] - now),
-            }
-            box["event"].set()
-            continue
+        entry = cache_get(num)
+
+        if is_refresh:
+            # Пока номер ждал в фоне, его могли обновить. И не задерживаем
+            # живых посетителей: если появилась очередь — вернёмся позже.
+            if entry is not None and now - entry["ts"] <= FRESH_TTL:
+                with REFRESH_LOCK:
+                    REFRESHING.discard(num)
+                continue
+            if STATE["cooldown_until"] > now:
+                # Капча ещё не отпустила: запрос всё равно не пройдёт, а пауза
+                # только продлится. Вернёмся к номеру по следующему обращению.
+                with REFRESH_LOCK:
+                    REFRESHING.discard(num)
+                continue
+            if not JOBS.empty():
+                REFRESH.put(num)
+                time.sleep(1)
+                continue
+        else:
+            # Пока запрос стоял в очереди, другой воркер его уже посчитал.
+            if entry is not None and now - entry["ts"] <= MAX_AGE:
+                box["result"] = cached_payload(entry, now)
+                box["event"].set()
+                continue
+            if STATE["cooldown_until"] > now:
+                box["result"] = {
+                    "error": "captcha",
+                    "retry_after": int(STATE["cooldown_until"] - now),
+                }
+                box["event"].set()
+                continue
 
         try:
             if portal is None and now >= retry_at:
@@ -149,64 +222,83 @@ def worker():
                     log(f"queue: браузер не поднялся: {str(e)[:160]}")
                     retry_at = time.time() + 60
             if portal is None:
-                box["result"] = {"error": "portal", "detail": "браузер ещё не готов"}
-                box["event"].set()
-                continue
+                result = {"error": "portal", "detail": "браузер ещё не готов"}
+            else:
+                wait = MIN_GAP - (time.time() - last_query)
+                if wait > 0:
+                    time.sleep(wait)
 
-            wait = MIN_GAP - (time.time() - last_query)
-            if wait > 0:
-                time.sleep(wait)
+                try:
+                    res = result_for(num, portal.query_data(int(num[3:])))
+                except CaptchaRequired:
+                    raise
+                except Exception:
+                    # Браузер мог умереть или страница «залипла» — один раз
+                    # перезапускаем и повторяем запрос.
+                    portal = close_portal(portal)
+                    STATE["browser"] = False
+                    time.sleep(2)
+                    portal = open_portal()
+                    time.sleep(MIN_GAP)
+                    res = result_for(num, portal.query_data(int(num[3:])))
+                last_query = time.time()
 
-            try:
-                res = result_for(num, portal.query_data(int(num[3:])))
-            except CaptchaRequired:
-                raise
-            except Exception:
-                # Браузер мог умереть или страница «залипла» — один раз
-                # перезапускаем и повторяем запрос.
-                portal = close_portal(portal)
-                STATE["browser"] = False
-                time.sleep(2)
-                portal = open_portal()
-                time.sleep(MIN_GAP)
-                res = result_for(num, portal.query_data(int(num[3:])))
-            last_query = time.time()
-
-            with CACHE_LOCK:
-                if len(CACHE) >= CACHE_MAX:
-                    CACHE.clear()
-                CACHE[num] = (time.time() + CACHE_TTL, res)
-            STATE["last_ok"] = time.time()
-            log(f"queue {mask(num)}: {res['status']} ahead={res['ahead']}")
-            box["result"] = res
+                cache_put(num, res)
+                STATE["last_ok"] = time.time()
+                log("queue%s %s: %s ahead=%s" % (
+                    " refresh" if is_refresh else "",
+                    mask(num), res["status"], res["ahead"],
+                ))
+                result = res
+            if box is not None:
+                box["result"] = result
         except CaptchaRequired as e:
             log(f"queue: капча-слайдер: {str(e)[:160]}")
             STATE["cooldown_until"] = time.time() + 300
             portal = close_portal(portal)
             STATE["browser"] = False
-            box["result"] = {"error": "captcha", "retry_after": 300}
+            if box is not None:
+                box["result"] = {"error": "captcha", "retry_after": 300}
         except Exception as e:
             log(f"queue {mask(num)}: ошибка {str(e)[:200]}")
             portal = close_portal(portal)
             STATE["browser"] = False
-            box["result"] = {"error": "portal", "detail": str(e)[:200]}
+            if box is not None:
+                box["result"] = {"error": "portal", "detail": str(e)[:200]}
         finally:
-            box["event"].set()
+            if box is not None:
+                box["event"].set()
+            if is_refresh:
+                with REFRESH_LOCK:
+                    REFRESHING.discard(num)
+
+
+def prune_hits(now):
+    """Выкидывает из памяти адреса, не приходившие час: иначе словарь растёт
+    на каждый новый IP и никогда не уменьшается."""
+    global HITS_PRUNED
+    if now - HITS_PRUNED < 600:
+        return
+    HITS_PRUNED = now
+    for ip in [k for k, v in HITS.items() if not v or now - v[-1] > 3600]:
+        del HITS[ip]
 
 
 def allowed(ip):
+    """0 — можно идти на портал; иначе — через сколько секунд повторить."""
     now = time.time()
     with HITS_LOCK:
+        prune_hits(now)
         arr = [t for t in HITS.get(ip, []) if now - t < 3600]
         if arr and now - arr[-1] < PER_IP_GAP:
             HITS[ip] = arr
-            return False
+            return int(PER_IP_GAP - (now - arr[-1])) + 1
         if len(arr) >= PER_IP_HOUR:
             HITS[ip] = arr
-            return False
+            return int(3600 - (now - arr[0])) + 1
         arr.append(now)
         HITS[ip] = arr
-        return True
+        return 0
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -223,12 +315,14 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Headers", "*")
         self.send_header("Access-Control-Max-Age", "600")
 
-    def reply(self, code, obj=None):
+    def reply(self, code, obj=None, headers=None):
         body = b"" if obj is None else json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(body)))
+        for k, v in (headers or {}).items():
+            self.send_header(k, v)
         self.cors()
         self.end_headers()
         if body:
@@ -245,13 +339,23 @@ class Handler(BaseHTTPRequestHandler):
         path = u.path.rstrip("/") or "/"
 
         if path == "/health":
+            now = time.time()
             with CACHE_LOCK:
                 cached = len(CACHE)
+                fresh = sum(1 for e in CACHE.values() if now - e["ts"] <= FRESH_TTL)
+            with REFRESH_LOCK:
+                refreshing = len(REFRESHING)
             return self.reply(200, {
                 "ok": True,
                 "browser": STATE["browser"],
                 "pending": JOBS.qsize(),
                 "cached": cached,
+                "fresh": fresh,
+                "refreshing": refreshing,
+                "refresh_queue": REFRESH.qsize(),
+                "ips": len(HITS),
+                "fresh_ttl": FRESH_TTL,
+                "max_age": MAX_AGE,
                 "last_ok": STATE["last_ok"],
                 "cooldown_until": STATE["cooldown_until"],
                 "uptime": int(time.time() - STATE["started"]),
@@ -264,12 +368,24 @@ class Handler(BaseHTTPRequestHandler):
         if not NUM_RE.match(num):
             return self.reply(400, {"error": "bad_num"})
 
+        # Сначала кэш: отдать последние данные с таможни можно без лимита,
+        # на портал это не ходит. Лимит — только на реальные запросы.
+        now = time.time()
+        entry = cache_get(num)
+        if entry is not None and now - entry["ts"] <= MAX_AGE:
+            payload = cached_payload(entry, now)
+            if payload["stale"]:
+                schedule_refresh(num)
+            return self.reply(200, payload)
+
         ip = (self.headers.get("X-Forwarded-For") or
               self.client_address[0]).split(",")[0].strip()
-        if not allowed(ip):
-            return self.reply(429, {"error": "rate_limited"})
+        retry_after = allowed(ip)
+        if retry_after:
+            return self.reply(429, {"error": "rate_limited", "retry_after": retry_after},
+                              {"Retry-After": str(retry_after)})
         if JOBS.qsize() >= MAX_PENDING:
-            return self.reply(429, {"error": "busy"})
+            return self.reply(429, {"error": "busy"}, {"Retry-After": "10"})
 
         box = {"event": threading.Event(), "result": None}
         JOBS.put((num, box))
