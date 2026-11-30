@@ -178,6 +178,64 @@ ssh nl-vps "curl -s -o /dev/null -w '%{http_code}\n' https://horgos-queue.pogovo
 
 События не содержат IP, User-Agent и номера брони — только тип, флаги и категорию.
 
+## Точное место в очереди ZLA (queue_api)
+
+Портал таможни ищет только по номеру брони и требует капчу Tencent, поэтому на
+Beelink живёт отдельный сервис с одним headless-браузером. Страница ходит в него
+через уже существующий маршрут `/collect/*`:
+
+```
+web/index.html → https://horgos-queue.pogovorim-chat.ru/collect/queue?num=...
+              → Caddy → туннель 8091 → collector.py → 127.0.0.1:8092/queue
+```
+
+- Код: `scraper/queue_api.py`; работа с порталом — `scraper/official_zla.py`.
+- Слушает только `127.0.0.1:8092`, наружу не открыт.
+- `GET /queue?num=ZLA004900` → `{"num","status","ahead","ranking","cached","age","stale"}`.
+  `ahead` — реальные машины впереди, `0` — машина уже выехала.
+- `GET /health` → браузер, размер кэша, очереди, кулдаун после капчи.
+- Кэш в памяти: свежий ответ — 10 минут (`Q05_QUEUE_FRESH_TTL`), отдаётся до
+  3 часов (`Q05_QUEUE_MAX_AGE`) с пометкой `stale` и фоновым обновлением.
+  Поэтому повторный посетитель получает ответ сразу, а на портал уходит только
+  когда данных нет или они старше трёх часов.
+- Лимиты: один посетитель — не чаще раза в 10 с и 30 запросов в час, живых
+  запросов одновременно не больше 4. Лимит считается по `X-Forwarded-For`,
+  который прокидывают Caddy и `collector.py`.
+- В лог попадает маска `ZLA***292`; полный номер брони не пишется.
+- Отдельный профиль браузера (`/opt/q05-official/profile-api`), чтобы не мешать
+  сборщику ZLA.
+
+После правок сервис нужно перезапустить (это долгоживущий процесс, cron его не
+трогает):
+
+```bash
+ssh beelink "cd /opt/q05-tracker && git pull --rebase"
+ssh beelink "systemctl list-units --type=service | grep -i queue"   # найти юнит
+ssh beelink "sudo systemctl restart <юнит>"
+ssh beelink "curl -s http://127.0.0.1:8092/health"
+```
+
+Проверка снаружи:
+
+```bash
+curl -s 'https://horgos-queue.pogovorim-chat.ru/collect/queue?num=ZLA004900'
+```
+
+Если сервис недоступен, страница не ломается: показывает оценку по номерам с
+пометкой «таможня не ответила».
+
+## Тесты
+
+```bash
+python3 -m unittest discover -s scraper/tests -v   # сборщик и queue_api, без сети
+node --test tests/                                # расчёт числа машин и ETA
+```
+
+Тесты ZLA-сервиса поднимают HTTP-сервер и воркер, подменяя браузер, поэтому
+проверяют кэш, лимиты, капчу и фоновое обновление без обращений к таможне.
+GitHub Actions (`.github/workflows/tests.yml`) гоняет оба набора на каждый push
+и pull request.
+
 ## Старый VPS
 
 На `nl-vps` в `/opt/q05-tracker` ещё работает прежняя копия (nginx + сборщик в

@@ -20,3 +20,9 @@ stats-key.conf
 # Состояние официального сборщика ZLA — только на Beelink
 data/official-zla.json
 data/official-zla-state.json
+
+# Локальные инструменты и временные файлы тестов
+.tools/
+scraper/tests/_tmp/
+__pycache__/
+*.pyc
