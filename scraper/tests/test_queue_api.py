@@ -63,6 +63,12 @@ class AApiUnitTest(unittest.TestCase):
         self.assertIsNone(unknown["ahead"])
         self.assertFalse(unknown["cached"])
 
+    def test_booked_status_is_waiting(self):
+        booked = Q.result_for("ZLA000001", {"status": "已预约", "ranking": 12})
+        self.assertEqual(booked["ahead"], 12)
+        unknown = Q.result_for("ZLA000001", {"status": "已预约", "ranking": None})
+        self.assertIsNone(unknown["ahead"])
+
     def test_cache_payload_marks_fresh_and_stale(self):
         Q.cache_put("ZLA000001", Q.result_for("ZLA000001", {"status": "未放行", "ranking": 10}))
         now = time.time()

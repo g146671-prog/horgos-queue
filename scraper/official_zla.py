@@ -38,7 +38,8 @@ RESYNC_CHECKS = 25      # сколько номеров проверять вн�
 BOOTSTRAP_BACK = 25     # на сколько шагов назад искать при первом запуске
 
 PASSED = "已放行"
-QUEUE = {"未放行", "已叫号，未登车"}
+# 已预约 — бронь подтверждена, но машина ещё не прошла: это ожидание, не ошибка.
+QUEUE = {"未放行", "已叫号，未登车", "已预约"}
 REJECTED = {"已退回"}
 KNOWN = {PASSED, "无此预约编号"} | QUEUE | REJECTED
 
@@ -160,12 +161,16 @@ class Portal:
                 except ValueError:
                     raise RuntimeError(f"{c}: ответ не JSON: {body[:200]}")
                 st = (data.get("status") or "").strip()
-                if st in KNOWN:
-                    raw_rank = data.get("ranking") or data.get("rankingNum") or ""
-                    raw_rank = str(raw_rank).strip()
-                    ranking = int(raw_rank) if raw_rank.isdigit() else None
-                    return {"status": st, "ranking": ranking, "raw": data}
-                raise RuntimeError(f"{c}: неизвестный статус {st!r}")
+                if not st:
+                    raise RuntimeError(f"{c}: пустой статус в ответе")
+                if st not in KNOWN:
+                    # Портал уже добавлял 已预约 и может добавить ещё что-то.
+                    # Неизвестный статус считаем ожиданием, а не сбоем.
+                    log(f"{c}: новый статус {st!r}, считаем ожиданием")
+                raw_rank = data.get("ranking") or data.get("rankingNum") or ""
+                raw_rank = str(raw_rank).strip()
+                ranking = int(raw_rank) if raw_rank.isdigit() else None
+                return {"status": st, "ranking": ranking, "raw": data}
 
             text = body.strip().strip('"')
             if "5s内不能重复调用" in text:

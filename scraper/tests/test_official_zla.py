@@ -50,6 +50,13 @@ class AdvanceTest(unittest.TestCase):
         self.assertIn(150, results)
         self.assertIn(149, results)
 
+    def test_booked_status_is_not_passed(self):
+        self.assertIn("已预约", Z.KNOWN)
+        portal = FakePortal({150: "已预约", 149: Z.PASSED})
+        last, _checks, results = Z.advance(portal, 100, 150, delay=0)
+        self.assertEqual(last, 149)
+        self.assertEqual(results[150], "已预约")
+
     def test_no_hint_keeps_last(self):
         portal = FakePortal({})
         last, _checks, _results = Z.advance(portal, 100, None, delay=0)

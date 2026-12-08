@@ -211,8 +211,9 @@
   // в приёмник статистики, а тот пересылает запрос в очередь на 8092.
   var QUEUE_URL = "https://horgos-queue.pogovorim-chat.ru/collect/queue";
 
-  function fallbackAhead(q, t) {
-    renderForecast(q, t, Q.ahead(q.n, t.current), "оценка по номерам: таможня не ответила");
+  function fallbackAhead(q, t, note) {
+    renderForecast(q, t, Q.ahead(q.n, t.current),
+      note || "оценка по номерам: таможня не ответила");
   }
 
   function applyAhead(q, t, d) {
@@ -234,7 +235,14 @@
       $("r-speed").textContent = "";
       return;
     }
-    if (d.ahead == null) { fallbackAhead(q, t); return; }
+    if (d.ahead == null) {
+      if (st === "已预约") {
+        fallbackAhead(q, t, "бронь подтверждена — точное место в очереди ещё не назначено");
+      } else {
+        fallbackAhead(q, t);
+      }
+      return;
+    }
     if (d.ahead === 0) {
       $("r-ahead").textContent = "0";
       $("r-ahead-note").textContent = note;

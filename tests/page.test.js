@@ -13,6 +13,12 @@ const HTML = fs.readFileSync(path.join(ROOT, "web", "index.html"), "utf8");
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "web", "data", "data.json"), "utf8"));
 const CODE = HTML.match(/<script>\s*(\(function \(\)[\s\S]*?)<\/script>/)[1];
 
+// Номер «впереди табло»: данные обновляются каждые 15 минут, поэтому
+// конкретное число брать нельзя — считаем от текущего last passed.
+const AHEAD = DATA.types.ZLA.current + 100;
+const AHEAD_CODE = "ZLA" + String(AHEAD).padStart(6, "0");
+const AHEAD_SHORT = String(AHEAD);
+
 function makeEl(id) {
   return {
     id,
@@ -97,30 +103,45 @@ test("page: короткий номер в адресе нормализуетс
     () => Promise.resolve({
       ok: true,
       json: () => Promise.resolve({
-        num: "ZLA004900", status: "未放行", ahead: 16, ranking: 16,
+        num: AHEAD_CODE, status: "未放行", ahead: 16, ranking: 16,
         cached: false, age: 0, stale: false
       })
     }),
-    "#zla4900"
+    "#zla" + AHEAD_SHORT
   );
   await wait();
-  assert.equal(page.byId("num").value, "ZLA004900");
-  assert.ok(page.calls.some((u) => u.includes("/collect/queue?num=ZLA004900")));
+  assert.equal(page.byId("num").value, AHEAD_CODE);
+  assert.ok(page.calls.some((u) => u.includes("/collect/queue?num=" + AHEAD_CODE)));
   assert.equal(page.byId("r-ahead").textContent, "16");
   assert.match(page.byId("r-eta").textContent, /^≈/);
-  assert.match(page.byId("r-cat").textContent, /ZLA004900/);
+  assert.match(page.byId("r-cat").textContent, new RegExp(AHEAD_CODE));
   assert.equal(page.byId("board").hidden, false);
 });
 
 test("page: без ответа таможни считает по последнему прошедшему номеру", async () => {
   const page = render(
     () => Promise.reject(new Error("customs is down")),
-    "#ZLA004900"
+    "#" + AHEAD_CODE
   );
   await wait();
-  const expected = String(4900 - DATA.types.ZLA.current);
+  const expected = String(AHEAD - DATA.types.ZLA.current);
   assert.equal(page.byId("r-ahead").textContent, expected);
   assert.match(page.byId("r-ahead-note").textContent, /оценка по номерам/);
+});
+
+test("page: 已预约 без места показывает бронь и оценку", async () => {
+  const page = render(
+    () => Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve({
+        num: AHEAD_CODE, status: "已预约", ahead: null, ranking: null,
+        cached: false, age: 0, stale: false
+      })
+    }),
+    "#" + AHEAD_CODE
+  );
+  await wait();
+  assert.match(page.byId("r-ahead-note").textContent, /бронь подтверждена/);
 });
 
 test("page: старый ответ таможни подписывается возрастом", async () => {
@@ -128,11 +149,11 @@ test("page: старый ответ таможни подписывается в
     () => Promise.resolve({
       ok: true,
       json: () => Promise.resolve({
-        num: "ZLA004900", status: "未放行", ahead: 16, ranking: 16,
+        num: AHEAD_CODE, status: "未放行", ahead: 16, ranking: 16,
         cached: true, age: 720, stale: true
       })
     }),
-    "#ZLA004900"
+    "#" + AHEAD_CODE
   );
   await wait();
   assert.equal(page.byId("r-ahead").textContent, "16");
