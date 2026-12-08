@@ -32,8 +32,9 @@ API_MARK = "getHeavyResById"
 
 DELAY = 6.0             # портал не принимает два запроса чаще, чем раз в 5 с
 WINDOW = 8              # сколько номеров впереди проверять за цикл
-MAX_CHECKS = 12         # жёсткий предел запросов за цикл (догон после простоя)
+MAX_CHECKS = 12        # жёсткий предел запросов за цикл (догон после простоя)
 MAX_SPAN = 40           # насколько далеко вперёд уходить от старого значения
+RESYNC_CHECKS = 25      # сколько номеров проверять вниз от подсказки при разрыве
 BOOTSTRAP_BACK = 25     # на сколько шагов назад искать при первом запуске
 
 PASSED = "已放行"
@@ -206,6 +207,65 @@ def bootstrap(portal, hint):
     raise RuntimeError(f"не нашли прошедший номер за {BOOTSTRAP_BACK} шагов от {code(hint)}")
 
 
+def board_hint(path):
+    """Подсказка с табло. right (максимум диапазона) надёжнее current:
+    current мог быть перезаписан официальным значением прошлого запуска."""
+    t = (load_json(path, {}).get("types", {}).get("ZLA", {}) or {})
+    for key in ("right", "current"):
+        value = t.get(key)
+        if isinstance(value, int) and value > 0:
+            return value
+    return None
+
+
+def advance(portal, start, hint, max_checks=MAX_CHECKS, max_span=MAX_SPAN, delay=DELAY,
+            resync_checks=RESYNC_CHECKS):
+    """Возвращает (последний прошедший номер, число запросов, результаты).
+
+    Сначала смотрит WINDOW номеров вперёд. Если там нет ни одного 已放行,
+    значит в нумерации разрыв (отменённые брони): спускаемся вниз от подсказки
+    табло, пока не найдём реально прошедший номер. Без этого сборщик навсегда
+    застревает на последнем найденном номере.
+    """
+    checks = 0
+    results = {}
+    last = start
+    pos = start + 1
+    limit = start + WINDOW
+
+    def probe(num):
+        nonlocal checks
+        st = portal.query(num)
+        checks += 1
+        results[num] = st
+        log(f"{code(num)}: {st}")
+        return st
+
+    while checks < max_checks and pos <= limit and pos <= start + max_span:
+        st = probe(pos)
+        if st == PASSED:
+            last = pos
+            # Держим окно впереди найденного прошедшего: так догоняем,
+            # если сборщик пропустил несколько циклов.
+            limit = max(limit, pos + WINDOW)
+        pos += 1
+        if checks < max_checks and pos <= limit and pos <= start + max_span:
+            time.sleep(delay)
+
+    if last == start and hint and hint > start + WINDOW:
+        num = int(hint)
+        budget = checks + resync_checks
+        while checks < budget and num > start + WINDOW:
+            if probe(num) == PASSED:
+                last = num
+                break
+            num -= 1
+            if checks < budget and num > start + WINDOW:
+                time.sleep(delay)
+
+    return last, checks, results
+
+
 def main():
     ap = argparse.ArgumentParser(description="Сбор последнего прошедшего ZLA с horgoseport.com")
     ap.add_argument("--state", required=True, help="файл состояния (last_passed)")
@@ -220,34 +280,15 @@ def main():
 
     state = load_json(a.state, {})
     last = state.get("last_passed")
-    hint = None
-    if a.hint_file:
-        hint = (load_json(a.hint_file, {}).get("types", {}).get("ZLA", {}) or {}).get("current")
+    hint = board_hint(a.hint_file) if a.hint_file else None
 
     started = time.time()
-    results = {}
-    checks = 0
     with Portal(a.profile, headless=not a.headful, delay=a.delay) as portal:
         if not last:
             last = bootstrap(portal, hint)
             time.sleep(a.delay)  # последний запрос bootstrap тоже считается лимитом
 
-        start = last
-        pos = start + 1
-        limit = start + WINDOW
-        while checks < a.max_checks and pos <= limit and pos <= start + a.max_span:
-            st = portal.query(pos)
-            checks += 1
-            results[pos] = st
-            log(f"{code(pos)}: {st}")
-            if st == PASSED:
-                last = pos
-                # Держим окно впереди найденного прошедшего: так догоняем,
-                # если сборщик пропустил несколько циклов.
-                limit = max(limit, pos + WINDOW)
-            pos += 1
-            if checks < a.max_checks and pos <= limit:
-                time.sleep(a.delay)
+        last, checks, results = advance(portal, last, hint, a.max_checks, a.max_span, a.delay)
 
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     snapshot = {"last_passed": last, "fetched_utc": now, "checks": checks}
