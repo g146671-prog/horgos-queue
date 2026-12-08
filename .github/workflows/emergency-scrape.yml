@@ -1,0 +1,96 @@
+name: Emergency scrape (Beelink offline)
+
+# Аварийный режим: если Beelink не публикует данные, GitHub Actions сам
+# собирает табло xorgos и обновляет data.json. Когда Beelink вернётся и
+# опубликует свежий официальный ZLA, workflow сам перестанет вмешиваться.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: emergency-scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Decide whether to scrape
+        id: check
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime, json
+          data = json.load(open("web/data/data.json", encoding="utf-8"))
+          fetched = datetime.datetime.strptime(
+              data["fetched_utc"], "%Y-%m-%dT%H:%M:%SZ"
+          ).replace(tzinfo=datetime.timezone.utc)
+          age = (datetime.datetime.now(datetime.timezone.utc) - fetched).total_seconds() / 60
+          official = bool(data["types"].get("ZLA", {}).get("official"))
+          print("age_min=%.0f" % age)
+          print("run=" + ("no" if official and age < 30 else "yes"))
+          PY
+
+      - name: Bootstrap history from published data
+        if: steps.check.outputs.run == 'yes'
+        run: |
+          mkdir -p data
+          python3 - <<'PY'
+          import json
+          data = json.load(open("web/data/data.json", encoding="utf-8"))
+          daily = {
+              p: {d["date"]: d["count"] for d in t.get("daily", [])}
+              for p, t in data["types"].items()
+          }
+          json.dump(
+              {"daily": daily, "snapshots": [], "last": None},
+              open("data/history.json", "w", encoding="utf-8"),
+              ensure_ascii=False,
+          )
+          PY
+
+      - name: Scrape xorgos
+        if: steps.check.outputs.run == 'yes'
+        env:
+          DATA_DIR: ${{ github.workspace }}/data
+          SEED_FILE: ${{ github.workspace }}/scraper/seed.json
+        run: python3 scraper/scrape.py --once
+
+      - name: Publish data.json
+        if: steps.check.outputs.run == 'yes'
+        run: |
+          cp data/data.json web/data/data.json
+          if git diff --quiet -- web/data/data.json; then
+            echo "no change"
+            exit 0
+          fi
+          git config user.name "q05-emergency"
+          git config user.email "q05-emergency@users.noreply.github.com"
+          git add web/data/data.json
+          git commit -m "data: emergency $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push || (git pull --rebase --autostash --quiet && git push)
+
+      - uses: actions/configure-pages@v5
+        if: steps.check.outputs.run == 'yes'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.run == 'yes'
+        with:
+          path: web
+      - id: deployment
+        if: steps.check.outputs.run == 'yes'
+        uses: actions/deploy-pages@v4
