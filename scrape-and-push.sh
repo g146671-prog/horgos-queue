@@ -42,6 +42,19 @@ cd "$REPO_DIR"
 # Локальный data.json при необходимости уходит в autostash и возвращается после rebase.
 git pull --rebase --autostash --quiet origin main
 
+# Сервис точного места в очереди долгоживущий: после обновления кода его надо
+# перезапустить. Штамп с хешем не даёт дёргать сервис на каждом запуске cron.
+QUEUE_STAMP="$REPO_DIR/logs/.queue-api.sha"
+QUEUE_HASH=$(sha256sum "$REPO_DIR/scraper/queue_api.py" | cut -d' ' -f1)
+if [ -n "$QUEUE_HASH" ] && [ "$(cat "$QUEUE_STAMP" 2>/dev/null)" != "$QUEUE_HASH" ]; then
+  if sudo -n systemctl restart q05-queue-api.service 2>/dev/null; then
+    printf '%s\n' "$QUEUE_HASH" > "$QUEUE_STAMP"
+    echo "$LOG queue api restarted"
+  else
+    echo "$LOG queue api restart failed"
+  fi
+fi
+
 if git diff --quiet -- web/data/data.json; then
   echo "$LOG no change"
   exit 0

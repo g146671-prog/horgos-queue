@@ -204,6 +204,9 @@ web/index.html → https://horgos-queue.pogovorim-chat.ru/collect/queue?num=...
 - В лог попадает маска `ZLA***292`; полный номер брони не пишется.
 - Отдельный профиль браузера (`/opt/q05-official/profile-api`), чтобы не мешать
   сборщику ZLA.
+- Код сервиса обновляется автоматически: `scrape-and-push.sh` после `git pull`
+  перезапускает `q05-queue-api.service`, если изменился `scraper/queue_api.py`
+  (штамп с хешем лежит в `logs/.queue-api.sha`).
 
 После правок сервис нужно перезапустить (это долгоживущий процесс, cron его не
 трогает):
