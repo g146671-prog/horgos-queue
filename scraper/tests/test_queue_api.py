@@ -14,6 +14,7 @@ import unittest
 import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -48,11 +49,33 @@ class AApiUnitTest(unittest.TestCase):
 
     def setUp(self):
         reset_state()
-        self.saved = (Q.PER_IP_GAP, Q.PER_IP_HOUR, Q.CACHE_MAX, Q.FRESH_TTL, Q.MAX_AGE)
+        self.saved = (Q.PER_IP_GAP, Q.PER_IP_HOUR, Q.CACHE_MAX, Q.FRESH_TTL, Q.MAX_AGE,
+                      Q.MAX_OPEN_FAILS, Q.log)
+        Q.log = lambda *a, **k: None
+        with Q.OPEN_FAILS_LOCK:
+            Q.OPEN_FAILS = 0
 
     def tearDown(self):
-        Q.PER_IP_GAP, Q.PER_IP_HOUR, Q.CACHE_MAX, Q.FRESH_TTL, Q.MAX_AGE = self.saved
+        Q.PER_IP_GAP, Q.PER_IP_HOUR, Q.CACHE_MAX, Q.FRESH_TTL, Q.MAX_AGE = self.saved[:5]
+        Q.MAX_OPEN_FAILS, Q.log = self.saved[5], self.saved[6]
+        with Q.OPEN_FAILS_LOCK:
+            Q.OPEN_FAILS = 0
         reset_state()
+
+    def test_open_failures_give_up_for_systemd_restart(self):
+        Q.MAX_OPEN_FAILS = 2
+        with patch.object(Q, "open_portal", side_effect=RuntimeError("boom")):
+            with patch.object(Q.os, "_exit") as ex:
+                self.assertIsNone(Q.try_open())
+                self.assertIsNone(Q.try_open())
+                ex.assert_called_once_with(1)
+
+    def test_open_success_resets_failures(self):
+        with Q.OPEN_FAILS_LOCK:
+            Q.OPEN_FAILS = 3
+        with patch.object(Q, "open_portal", return_value=object()):
+            self.assertIsNotNone(Q.try_open())
+        self.assertEqual(Q.OPEN_FAILS, 0)
 
     def test_result_for(self):
         passed = Q.result_for("ZLA000001", {"status": "已放行", "ranking": 0})

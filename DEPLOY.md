@@ -204,6 +204,10 @@ web/index.html → https://horgos-queue.pogovorim-chat.ru/collect/queue?num=...
 - В лог попадает маска `ZLA***292`; полный номер брони не пишется.
 - Отдельный профиль браузера (`/opt/q05-official/profile-api`), чтобы не мешать
   сборщику ZLA.
+- Если Chromium не поднимается `Q05_QUEUE_MAX_OPEN_FAILS` раз подряд
+  (по умолчанию 5), процесс завершается сам, а `systemd` (`Restart=always`)
+  перезапускает сервис. Это лечит залипание Playwright в долгоживущем
+  процессе (`Sync API inside the asyncio loop`).
 - Код сервиса обновляется автоматически: `scrape-and-push.sh` после `git pull`
   перезапускает `q05-queue-api.service`, если изменился `scraper/queue_api.py`
   (штамп с хешем лежит в `logs/.queue-api.sha`).

@@ -44,6 +44,7 @@ PROFILE = os.environ.get("Q05_QUEUE_PROFILE", "/opt/q05-official/profile-api")
 
 FRESH_TTL = int(os.environ.get("Q05_QUEUE_FRESH_TTL", "600"))    # 10 минут
 MAX_AGE = int(os.environ.get("Q05_QUEUE_MAX_AGE", "10800"))      # 3 часа
+MAX_OPEN_FAILS = int(os.environ.get("Q05_QUEUE_MAX_OPEN_FAILS", "5"))  # затем рестарт сервиса
 CACHE_MAX = 500
 MAX_WAIT = 45            # сколько HTTP-запрос ждёт результат
 MAX_PENDING = 4          # больше в очередь не берём
@@ -62,6 +63,8 @@ REFRESH_LOCK = threading.Lock()
 HITS = {}
 HITS_LOCK = threading.Lock()
 HITS_PRUNED = 0.0
+OPEN_FAILS = 0
+OPEN_FAILS_LOCK = threading.Lock()
 STATE = {
     "browser": False,
     "last_ok": None,
@@ -142,16 +145,36 @@ def open_portal():
     return portal
 
 
+def try_open():
+    """Поднимает браузер. После MAX_OPEN_FAILS неудач подряд завершает
+    процесс: Playwright в долгоживущем процессе иногда залипает
+    («Sync API inside the asyncio loop»), и сам он уже не восстановится.
+    systemd с Restart=always поднимет сервис заново."""
+    global OPEN_FAILS
+    try:
+        portal = open_portal()
+    except Exception as e:
+        with OPEN_FAILS_LOCK:
+            OPEN_FAILS += 1
+            fails = OPEN_FAILS
+        log(f"queue: браузер не поднялся ({fails}/{MAX_OPEN_FAILS}): {str(e)[:160]}")
+        if fails >= MAX_OPEN_FAILS:
+            log("queue: сдаёмся, выходим для перезапуска через systemd")
+            os._exit(1)
+        return None
+    with OPEN_FAILS_LOCK:
+        OPEN_FAILS = 0
+    log("queue: браузер прогрет")
+    return portal
+
+
 def worker():
     portal = None
     last_query = 0.0
     retry_at = 0.0
     # Прогрев сразу при старте: иначе первый посетитель ждёт запуск Chromium.
-    try:
-        portal = open_portal()
-        log("queue: браузер прогрет")
-    except Exception as e:
-        log(f"queue: прогрев не удался: {str(e)[:160]}")
+    portal = try_open()
+    if portal is None:
         retry_at = time.time() + 60
 
     while True:
@@ -170,13 +193,8 @@ def worker():
                 now = time.time()
                 if (portal is None and now >= retry_at
                         and STATE["cooldown_until"] <= now):
-                    try:
-                        portal = open_portal()
-                        retry_at = 0.0
-                        log("queue: браузер прогрет")
-                    except Exception as e:
-                        log(f"queue: прогрев не удался: {str(e)[:160]}")
-                        retry_at = time.time() + 60
+                    portal = try_open()
+                    retry_at = 0.0 if portal is not None else time.time() + 60
                 continue
 
         now = time.time()
@@ -215,12 +233,8 @@ def worker():
 
         try:
             if portal is None and now >= retry_at:
-                try:
-                    portal = open_portal()
-                    retry_at = 0.0
-                except Exception as e:
-                    log(f"queue: браузер не поднялся: {str(e)[:160]}")
-                    retry_at = time.time() + 60
+                portal = try_open()
+                retry_at = 0.0 if portal is not None else time.time() + 60
             if portal is None:
                 result = {"error": "portal", "detail": "браузер ещё не готов"}
             else:
@@ -238,7 +252,9 @@ def worker():
                     portal = close_portal(portal)
                     STATE["browser"] = False
                     time.sleep(2)
-                    portal = open_portal()
+                    portal = try_open()
+                    if portal is None:
+                        raise RuntimeError("браузер не поднялся после сбоя")
                     time.sleep(MIN_GAP)
                     res = result_for(num, portal.query_data(int(num[3:])))
                 last_query = time.time()
