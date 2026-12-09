@@ -268,18 +268,26 @@
     return "таможня не ответила — оценка по номерам";
   }
 
-  function queueAhead(q, t, seq) {
+  function queueAhead(q, t, seq, force, retried) {
     var key = "q05-queue-" + q.code;
     var cached = null;
     try { cached = JSON.parse(sessionStorage.getItem(key) || "null"); } catch (e) {}
-    if (cached && Date.now() - cached.ts < 600000) {
+    if (!force && cached && Date.now() - cached.ts < 600000) {
       if (seq === showSeq) {
+        var cachedAge = Math.round((cached.age || 0) + (Date.now() - cached.ts) / 1000);
         applyAhead(q, t, {
           ahead: cached.ahead,
           status: cached.status,
           cached: true,
-          age: Math.round((cached.age || 0) + (Date.now() - cached.ts) / 1000)
+          age: cachedAge
         });
+        // Данные из кэша браузера могут быть старыми: один раз перезапросим,
+        // чтобы подхватить фоновое обновление на сервере.
+        if (!retried && cachedAge > 600) {
+          setTimeout(function () {
+            if (seq === showSeq) queueAhead(q, t, seq, true, true);
+          }, 15000);
+        }
       }
       return;
     }
@@ -307,13 +315,18 @@
         });
       })
       .then(function (d) {
-        // null не кэшируем: место могло появиться через минуту.
-        if (d.ahead != null) {
+        // null и stale не кэшируем: место/данные могли обновиться.
+        if (d.ahead != null && !d.stale) {
           try {
             sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), ahead: d.ahead, status: d.status, age: d.age || 0 }));
           } catch (e) {}
         }
         if (seq === showSeq) applyAhead(q, t, d);
+        if (d.stale && !retried) {
+          setTimeout(function () {
+            if (seq === showSeq) queueAhead(q, t, seq, true, true);
+          }, 15000);
+        }
         done();
       })
       .catch(function (err) {

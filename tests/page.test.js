@@ -172,6 +172,19 @@ test("page: 未放行 без места — не «таможня не отве�
   assert.match(page.byId("r-ahead-note").textContent, /место в очереди ещё не назначено/);
 });
 
+test("page: устаревший ответ перезапрашивается и обновляется", async () => {
+  let calls = 0;
+  const page = render(() => {
+    calls += 1;
+    const body = calls === 1
+      ? { num: AHEAD_CODE, status: "已预约", ahead: 74, ranking: 74, cached: true, age: 2400, stale: true }
+      : { num: AHEAD_CODE, status: "已预约", ahead: 70, ranking: 70, cached: false, age: 0, stale: false };
+    return Promise.resolve({ ok: true, json: () => Promise.resolve(body) });
+  }, "#" + AHEAD_CODE);
+  await wait(300);
+  assert.equal(page.byId("r-ahead").textContent, "70");
+});
+
 test("page: старый ответ таможни подписывается возрастом", async () => {
   const page = render(
     () => Promise.resolve({
