@@ -144,6 +144,34 @@ test("page: 已预约 без места показывает бронь и оц�
   assert.match(page.byId("r-ahead-note").textContent, /бронь подтверждена/);
 });
 
+test("page: 429 показывает причину, а не «таможня не ответила»", async () => {
+  const page = render(
+    () => Promise.resolve({
+      ok: false,
+      status: 429,
+      json: () => Promise.resolve({ error: "rate_limited", retry_after: 7 })
+    }),
+    "#" + AHEAD_CODE
+  );
+  await wait();
+  assert.match(page.byId("r-ahead-note").textContent, /слишком часто/);
+});
+
+test("page: 未放行 без места — не «таможня не отвечает»", async () => {
+  const page = render(
+    () => Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve({
+        num: AHEAD_CODE, status: "未放行", ahead: null, ranking: null,
+        cached: false, age: 0, stale: false
+      })
+    }),
+    "#" + AHEAD_CODE
+  );
+  await wait();
+  assert.match(page.byId("r-ahead-note").textContent, /место в очереди ещё не назначено/);
+});
+
 test("page: старый ответ таможни подписывается возрастом", async () => {
   const page = render(
     () => Promise.resolve({

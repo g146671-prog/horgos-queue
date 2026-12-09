@@ -238,6 +238,8 @@
     if (d.ahead == null) {
       if (st === "已预约") {
         fallbackAhead(q, t, "бронь подтверждена — точное место в очереди ещё не назначено");
+      } else if (st === "未放行" || st === "已叫号" || st === "已叫号，未登车") {
+        fallbackAhead(q, t, "место в очереди ещё не назначено — оценка по номерам");
       } else {
         fallbackAhead(q, t);
       }
@@ -254,6 +256,16 @@
       return;
     }
     renderForecast(q, t, d.ahead, note);
+  }
+
+  function queueErrorNote(err) {
+    var data = (err && err.data) || {};
+    if (err && err.status === 429) {
+      if (data.error === "busy") return "таможня занята — попробуйте через 10 секунд";
+      return "слишком часто — подождите" + (data.retry_after ? " " + data.retry_after + " с" : "");
+    }
+    if (err && err.status === 503) return "таможня просит подтверждение — попробуйте позже";
+    return "таможня не ответила — оценка по номерам";
   }
 
   function queueAhead(q, t, seq) {
@@ -273,23 +285,39 @@
     }
 
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    // Если таможня молчит, через 7 секунд показываем оценку по номерам,
-    // но точный ответ всё ещё может её заменить.
+    // Запрос на портал иногда занимает 10–15 секунд (лимит 5 с + очередь).
+    // Раньше через 7 секунд показывали «таможня не ответила» — это было
+    // неправдой, ответ просто ещё шёл. Теперь ждём и говорим «уточняем».
     var slow = setTimeout(function () {
-      if (seq === showSeq) fallbackAhead(q, t);
-    }, 7000);
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+      if (seq === showSeq) {
+        fallbackAhead(q, t, "таможня отвечает медленно — уточняем, пока оценка по номерам");
+      }
+    }, 20000);
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 50000);
     var done = function () { clearTimeout(timer); clearTimeout(slow); };
     fetch(QUEUE_URL + "?num=" + encodeURIComponent(q.code),
           { signal: ctrl ? ctrl.signal : undefined, cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (r) {
+        if (r.ok) return r.json();
+        return r.json().catch(function () { return {}; }).then(function (data) {
+          var e = new Error(data.error || String(r.status));
+          e.status = r.status;
+          e.data = data;
+          throw e;
+        });
+      })
       .then(function (d) {
-        try { sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), ahead: d.ahead, status: d.status, age: d.age || 0 })); } catch (e) {}
+        // null не кэшируем: место могло появиться через минуту.
+        if (d.ahead != null) {
+          try {
+            sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), ahead: d.ahead, status: d.status, age: d.age || 0 }));
+          } catch (e) {}
+        }
         if (seq === showSeq) applyAhead(q, t, d);
         done();
       })
-      .catch(function () {
-        if (seq === showSeq) fallbackAhead(q, t);
+      .catch(function (err) {
+        if (seq === showSeq) fallbackAhead(q, t, queueErrorNote(err));
         done();
       });
   }
