@@ -18,8 +18,8 @@ Tencent и нет гарантии CORS. Поэтому здесь живёт о
     а Playwright sync API нельзя дёргать из разных потоков;
   * кэш только в памяти (номер не пишется на диск);
   * последние данные отдаются сразу, даже если им больше 10 минут:
-    до FRESH_TTL — молча, до MAX_AGE — с пометкой stale и фоновым
-    обновлением. На таможню идём только когда данных нет или они
+    до FRESH_TTL — молча, до MAX_AGE (15 минут) — с пометкой stale и
+    фоновым обновлением. На таможню идём, когда данных нет или они
     старше MAX_AGE, поэтому оценка по номерам появляется лишь тогда,
     когда таможня реально молчит;
   * в лог попадает маска ZLA***292, без полного номера;
@@ -43,7 +43,7 @@ PORT = int(os.environ.get("Q05_QUEUE_PORT", "8092"))
 PROFILE = os.environ.get("Q05_QUEUE_PROFILE", "/opt/q05-official/profile-api")
 
 FRESH_TTL = int(os.environ.get("Q05_QUEUE_FRESH_TTL", "600"))    # 10 минут
-MAX_AGE = int(os.environ.get("Q05_QUEUE_MAX_AGE", "10800"))      # 3 часа
+MAX_AGE = int(os.environ.get("Q05_QUEUE_MAX_AGE", "900"))        # 15 минут
 MAX_OPEN_FAILS = int(os.environ.get("Q05_QUEUE_MAX_OPEN_FAILS", "5"))  # затем рестарт сервиса
 CACHE_MAX = 500
 MAX_WAIT = 45            # сколько HTTP-запрос ждёт результат
