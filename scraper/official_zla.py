@@ -224,6 +224,38 @@ def board_hint(path):
     return None
 
 
+def board_age(path):
+    """Возраст табло в секундах (board_time пекинское, UTC+8)."""
+    data = load_json(path, {})
+    value = data.get("board_time")
+    if not value:
+        return None
+    try:
+        ts = dt.datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
+        ts = ts.replace(tzinfo=dt.timezone(dt.timedelta(hours=8)))
+        return (dt.datetime.now(dt.timezone.utc) - ts).total_seconds()
+    except (ValueError, TypeError):
+        return None
+
+
+def sane_state(last, board, age, queue, fresh=7200, margin=50):
+    """Не даёт старой брони утащить официальный номер за пределы свежего табло.
+
+    Портал отвечает 已放行 и на старые номера из прошлых диапазонов (например,
+    8040 при текущем табло 6774). Если табло свежее, last passed не может быть
+    выше его right + margin, а такую подсказку queue API игнорируем.
+    """
+    if board and age is not None and age < fresh:
+        if last and last > board + margin:
+            log(f"состояние {last} выше свежего табло {board}, сбрасываю на {board - 1}")
+            last = max(0, board - 1)
+        if queue and queue > board + margin:
+            log(f"подсказка queue API {queue} выше свежего табло {board}, игнорирую")
+            queue = None
+    hint = max([x for x in (board, queue) if x], default=None)
+    return last, hint
+
+
 def queue_hint(path):
     """Номер, который queue API уже увидел как 已放行.
 
@@ -301,10 +333,11 @@ def main():
 
     state = load_json(a.state, {})
     last = state.get("last_passed")
-    hint = board_hint(a.hint_file) if a.hint_file else None
+    board = board_hint(a.hint_file) if a.hint_file else None
+    age = board_age(a.hint_file) if a.hint_file else None
     qh = queue_hint(a.queue_hint) if a.queue_hint else None
-    if qh and (hint is None or qh > hint):
-        hint = qh
+    last, hint = sane_state(last, board, age, qh)
+    if qh and hint == qh:
         log(f"подсказка queue API: {qh}")
 
     started = time.time()

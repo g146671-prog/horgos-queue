@@ -10,6 +10,8 @@ import shutil
 import sys
 import tempfile
 import unittest
+from datetime import datetime as dt
+from datetime import timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -115,6 +117,46 @@ class BoardHintTest(unittest.TestCase):
     def test_missing_zla(self):
         Z.load_json = lambda path, default: {"types": {}}
         self.assertIsNone(Z.board_hint("data.json"))
+
+
+class SaneStateTest(unittest.TestCase):
+    def setUp(self):
+        self.saved = Z.log
+        Z.log = lambda *a, **k: None
+
+    def tearDown(self):
+        Z.log = self.saved
+
+    def test_resets_state_above_fresh_board(self):
+        last, hint = Z.sane_state(8040, 6774, 600, 8040)
+        self.assertEqual(last, 6773)
+        self.assertEqual(hint, 6774)
+
+    def test_allows_queue_hint_within_margin(self):
+        last, hint = Z.sane_state(6773, 6774, 600, 6800)
+        self.assertEqual(last, 6773)
+        self.assertEqual(hint, 6800)
+
+    def test_allows_hint_when_board_is_stale(self):
+        last, hint = Z.sane_state(6773, 6774, 9000, 6900)
+        self.assertEqual(last, 6773)
+        self.assertEqual(hint, 6900)
+
+    def test_without_board_uses_queue(self):
+        last, hint = Z.sane_state(6773, None, None, 6800)
+        self.assertEqual(last, 6773)
+        self.assertEqual(hint, 6800)
+
+    def test_board_age(self):
+        now = dt.now(timezone.utc) + timedelta(hours=8)
+        self.saved_load = Z.load_json
+        Z.load_json = lambda path, default: {
+            "board_time": now.strftime("%Y-%m-%d %H:%M:%S"),
+        }
+        try:
+            self.assertLess(Z.board_age("data.json"), 10)
+        finally:
+            Z.load_json = self.saved_load
 
 
 class QueueHintTest(unittest.TestCase):
