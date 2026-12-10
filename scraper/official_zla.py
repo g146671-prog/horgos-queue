@@ -36,6 +36,7 @@ MAX_CHECKS = 12        # жёсткий предел запросов за ци�
 MAX_SPAN = 40           # насколько далеко вперёд уходить от старого значения
 RESYNC_CHECKS = 25      # сколько номеров проверять вниз от подсказки при разрыве
 BOOTSTRAP_BACK = 25     # на сколько шагов назад искать при первом запуске
+QUEUE_HINT = os.environ.get("Q05_QUEUE_HINT", "/opt/q05-tracker/data/official-hint.json")
 
 PASSED = "已放行"
 # 已预约 — бронь подтверждена, но машина ещё не прошла: это ожидание, не ошибка.
@@ -223,6 +224,20 @@ def board_hint(path):
     return None
 
 
+def queue_hint(path):
+    """Номер, который queue API уже увидел как 已放行.
+
+    Это спасает, когда табло xorgos лежит и board_hint показывает старую
+    границу: пользовательский запрос уже знает, что очередь ушла вперёд.
+    """
+    try:
+        with open(path, encoding="utf-8") as f:
+            value = int(json.load(f).get("last_passed") or 0)
+        return value if value > 0 else None
+    except (FileNotFoundError, ValueError, TypeError, OSError):
+        return None
+
+
 def advance(portal, start, hint, max_checks=MAX_CHECKS, max_span=MAX_SPAN, delay=DELAY,
             resync_checks=RESYNC_CHECKS):
     """Возвращает (последний прошедший номер, число запросов, результаты).
@@ -276,6 +291,7 @@ def main():
     ap.add_argument("--state", required=True, help="файл состояния (last_passed)")
     ap.add_argument("--out", required=True, help="снимок для scrape.py")
     ap.add_argument("--hint-file", default="", help="data.json с текущим ZLA (для первого запуска)")
+    ap.add_argument("--queue-hint", default=QUEUE_HINT, help="подсказка от queue API (уже прошедший номер)")
     ap.add_argument("--profile", default=os.environ.get("OFFICIAL_PROFILE", "/opt/q05-official/profile"))
     ap.add_argument("--max-checks", type=int, default=MAX_CHECKS)
     ap.add_argument("--max-span", type=int, default=MAX_SPAN)
@@ -286,6 +302,10 @@ def main():
     state = load_json(a.state, {})
     last = state.get("last_passed")
     hint = board_hint(a.hint_file) if a.hint_file else None
+    qh = queue_hint(a.queue_hint) if a.queue_hint else None
+    if qh and (hint is None or qh > hint):
+        hint = qh
+        log(f"подсказка queue API: {qh}")
 
     started = time.time()
     with Portal(a.profile, headless=not a.headful, delay=a.delay) as portal:

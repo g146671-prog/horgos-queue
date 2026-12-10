@@ -41,6 +41,7 @@ from official_zla import CaptchaRequired, Portal, log  # noqa: E402
 HOST = os.environ.get("Q05_QUEUE_HOST", "127.0.0.1")
 PORT = int(os.environ.get("Q05_QUEUE_PORT", "8092"))
 PROFILE = os.environ.get("Q05_QUEUE_PROFILE", "/opt/q05-official/profile-api")
+HINT_FILE = os.environ.get("Q05_QUEUE_HINT_FILE", "/opt/q05-tracker/data/official-hint.json")
 
 FRESH_TTL = int(os.environ.get("Q05_QUEUE_FRESH_TTL", "600"))    # 10 минут
 MAX_AGE = int(os.environ.get("Q05_QUEUE_MAX_AGE", "900"))        # 15 минут
@@ -109,6 +110,36 @@ def cache_put(num, res):
             oldest = min(CACHE, key=lambda k: CACHE[k]["ts"])
             CACHE.pop(oldest, None)
         CACHE[num] = {"res": res, "ts": time.time()}
+
+
+def write_hint(num):
+    """Запоминает номер, который портал уже пропустил.
+
+    Официальному сборщику не хватает подсказки, когда табло xorgos лежит:
+    он видит только свою старую границу. Queue API видит 已放行 по номерам
+    пользователей и оставляет максимальный номер в файле-подсказке.
+    """
+    try:
+        prev = 0
+        try:
+            with open(HINT_FILE, encoding="utf-8") as f:
+                prev = int(json.load(f).get("last_passed") or 0)
+        except (FileNotFoundError, ValueError, OSError):
+            pass
+        if num <= prev:
+            return
+        parent = os.path.dirname(HINT_FILE)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        tmp = HINT_FILE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({
+                "last_passed": num,
+                "fetched_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            }, f)
+        os.replace(tmp, HINT_FILE)
+    except OSError as e:
+        log(f"hint: не смог записать {HINT_FILE}: {e}")
 
 
 def cached_payload(entry, now):
@@ -260,6 +291,8 @@ def worker():
                 last_query = time.time()
 
                 cache_put(num, res)
+                if res.get("status") == "已放行":
+                    write_hint(int(num[3:]))
                 STATE["last_ok"] = time.time()
                 log("queue%s %s: %s ahead=%s" % (
                     " refresh" if is_refresh else "",

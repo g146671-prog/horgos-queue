@@ -4,14 +4,27 @@
 Playwright и сеть не нужны: портал подменяется FakePortal.
 Запуск: python -m unittest discover -s scraper/tests -v
 """
+import json
 import os
+import shutil
 import sys
+import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
 import official_zla as Z  # noqa: E402
+
+TMP_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_tmp")
+os.makedirs(TMP_ROOT, exist_ok=True)
+
+
+def remove(path):
+    try:
+        os.remove(path)
+    except FileNotFoundError:
+        pass
 
 
 class FakePortal:
@@ -102,6 +115,23 @@ class BoardHintTest(unittest.TestCase):
     def test_missing_zla(self):
         Z.load_json = lambda path, default: {"types": {}}
         self.assertIsNone(Z.board_hint("data.json"))
+
+
+class QueueHintTest(unittest.TestCase):
+    def setUp(self):
+        self.path = os.path.join(TMP_ROOT, "official-hint-test.json")
+        remove(self.path)
+
+    def tearDown(self):
+        remove(self.path)
+
+    def test_reads_last_passed(self):
+        with open(self.path, "w", encoding="utf-8") as f:
+            json.dump({"last_passed": 6725}, f)
+        self.assertEqual(Z.queue_hint(self.path), 6725)
+
+    def test_missing_is_none(self):
+        self.assertIsNone(Z.queue_hint(self.path))
 
 
 if __name__ == "__main__":

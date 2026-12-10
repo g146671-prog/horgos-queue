@@ -7,7 +7,9 @@ Playwright и сеть не нужны: портал подменяется Fake
 import json
 import os
 import queue as queue_mod
+import shutil
 import sys
+import tempfile
 import threading
 import time
 import unittest
@@ -21,6 +23,16 @@ sys.path.insert(0, os.path.dirname(HERE))
 
 import queue_api as Q  # noqa: E402
 from official_zla import CaptchaRequired  # noqa: E402
+
+TMP_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_tmp")
+os.makedirs(TMP_ROOT, exist_ok=True)
+
+
+def remove(path):
+    try:
+        os.remove(path)
+    except FileNotFoundError:
+        pass
 
 
 def drain(q):
@@ -76,6 +88,23 @@ class AApiUnitTest(unittest.TestCase):
         with patch.object(Q, "open_portal", return_value=object()):
             self.assertIsNotNone(Q.try_open())
         self.assertEqual(Q.OPEN_FAILS, 0)
+
+    def test_write_hint_keeps_max(self):
+        path = os.path.join(TMP_ROOT, "queue-hint-test.json")
+        remove(path)
+        saved = Q.HINT_FILE
+        Q.HINT_FILE = path
+        try:
+            Q.write_hint(6725)
+            Q.write_hint(6700)
+            with open(Q.HINT_FILE, encoding="utf-8") as f:
+                self.assertEqual(json.load(f)["last_passed"], 6725)
+            Q.write_hint(6730)
+            with open(Q.HINT_FILE, encoding="utf-8") as f:
+                self.assertEqual(json.load(f)["last_passed"], 6730)
+        finally:
+            Q.HINT_FILE = saved
+            remove(path)
 
     def test_result_for(self):
         passed = Q.result_for("ZLA000001", {"status": "已放行", "ranking": 0})
