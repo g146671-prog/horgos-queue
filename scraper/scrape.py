@@ -185,6 +185,28 @@ def official_zla():
     return int(snap["last_passed"]) if snap else None
 
 
+def newest_public():
+    """Самый свежий из локального data.json и опубликованного web/data/data.json.
+
+    После аварийного запуска GitHub Actions опубликованный файл может быть
+    новее локального. При деградации берём его, чтобы не откатить табло назад.
+    """
+    paths = [PUBLIC, os.path.join(os.path.dirname(DATA_DIR), "web", "data", "data.json")]
+    best = None
+    for path in paths:
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+        except (FileNotFoundError, ValueError):
+            continue
+        # Сравниваем по времени табло, а не по fetched_utc: у деградированной
+        # публикации fetched_utc свежий, а табло при этом старое.
+        key = (data.get("board_time") or "", data.get("fetched_utc") or "")
+        if best is None or key > best[0]:
+            best = (key, data)
+    return None if best is None else best[1]
+
+
 def publish_official_only(snap, fetched):
     """Публикует только официальный ZLA, не трогая остальное табло.
 
@@ -192,10 +214,8 @@ def publish_official_only(snap, fetched):
     по остальным категориям остаются прошлыми, но официальный номер
     и отметка о времени обновления появляются на сайте.
     """
-    try:
-        with open(PUBLIC, encoding="utf-8") as f:
-            data = json.load(f)
-    except (FileNotFoundError, ValueError):
+    data = newest_public()
+    if data is None:
         log("официальный ZLA есть, но data.json ещё нет — публиковать нечего")
         return False
     zla = (data.get("types") or {}).get("ZLA")

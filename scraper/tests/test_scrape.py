@@ -166,12 +166,12 @@ class OfficialPublishTest(unittest.TestCase):
 
     def setUp(self):
         self.path = tmp_path("data.json")
-        self.saved = S.PUBLIC
+        self.saved = (S.PUBLIC, S.DATA_DIR)
         S.PUBLIC = self.path
         self.snap = {"last_passed": 6711, "fetched_utc": "2026-12-10T10:45:00Z"}
 
     def tearDown(self):
-        S.PUBLIC = self.saved
+        S.PUBLIC, S.DATA_DIR = self.saved
         remove(self.path)
 
     def write(self, obj):
@@ -203,6 +203,33 @@ class OfficialPublishTest(unittest.TestCase):
 
     def test_missing_data_json_is_not_an_error(self):
         self.assertFalse(S.publish_official_only(self.snap, "2026-12-10T11:00:00Z"))
+
+    def test_prefers_newer_published_web_file(self):
+        root = os.path.join(TMP_ROOT, "pub-" + uuid.uuid4().hex[:8])
+        os.makedirs(os.path.join(root, "data"))
+        os.makedirs(os.path.join(root, "web", "data"))
+        self.addCleanup(remove, os.path.join(root, "web", "data", "data.json"))
+        self.addCleanup(remove, os.path.join(root, "data", "data.json"))
+        S.DATA_DIR = os.path.join(root, "data")
+        S.PUBLIC = os.path.join(root, "data", "data.json")
+        with open(S.PUBLIC, "w", encoding="utf-8") as f:
+            json.dump({
+                "board_time": "2026-12-09 05:01:18",
+                "fetched_utc": "2026-12-09T21:01:55Z",
+                "types": {"ZLA": {"current": 6600}, "ZZA": {"current": 1}},
+            }, f)
+        with open(os.path.join(root, "web", "data", "data.json"), "w", encoding="utf-8") as f:
+            json.dump({
+                "board_time": "2026-12-10 18:47:15",
+                "fetched_utc": "2026-12-10T10:47:55Z",
+                "types": {"ZLA": {"current": 6700}, "ZZA": {"current": 2}},
+            }, f)
+        self.assertTrue(S.publish_official_only(self.snap, "2026-12-10T11:00:00Z"))
+        with open(S.PUBLIC, encoding="utf-8") as f:
+            out = json.load(f)
+        self.assertEqual(out["board_time"], "2026-12-10 18:47:15")
+        self.assertEqual(out["types"]["ZZA"]["current"], 2)
+        self.assertEqual(out["types"]["ZLA"]["current"], 6711)
 
 
 class RunOnceFallbackTest(unittest.TestCase):
