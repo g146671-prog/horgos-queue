@@ -248,6 +248,15 @@ class RunOnceFallbackTest(unittest.TestCase):
         self.assertEqual(calls[0][0]["last_passed"], 6711)
 
 
+class FetchTest(unittest.TestCase):
+    def test_file_url(self):
+        path = tmp_path("board.html")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("<html>ZLA</html>")
+        self.addCleanup(remove, path)
+        self.assertEqual(S.fetch("file://" + path), "<html>ZLA</html>")
+
+
 class SeedTest(unittest.TestCase):
     def test_seed_does_not_overwrite_working_history(self):
         path = tmp_path("seed.json")

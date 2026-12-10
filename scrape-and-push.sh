@@ -7,6 +7,10 @@ set -euo pipefail
 REPO_DIR=/opt/q05-tracker
 DATA_DIR="$REPO_DIR/data"
 OFFICIAL_PY=/opt/q05-official/venv/bin/python
+VPS_HOST=80.71.224.99
+VPS_USER=root
+VPS_KEY=/home/anton/.ssh/q05_vps
+XORGOS_FILE="$DATA_DIR/xorgos.html"
 export DATA_DIR
 export SEED_FILE="$REPO_DIR/scraper/seed.json"
 export OFFICIAL_ZLA_FILE="$DATA_DIR/official-zla.json"
@@ -32,9 +36,28 @@ else
   echo "$LOG official python missing, ZLA from xorgos"
 fi
 
+# xorgos с VPS: с домашнего ISP сайт недоступен, а VPS его видит.
+# -p сохраняет mtime файла на VPS, чтобы проверить свежесть, а не время scp.
+if timeout 25 scp -p -q -i "$VPS_KEY" -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+     "$VPS_USER@$VPS_HOST:/opt/q05-xorgos/index.html" "$XORGOS_FILE.tmp" 2>>"$REPO_DIR/logs/xorgos.log"; then
+  mv "$XORGOS_FILE.tmp" "$XORGOS_FILE"
+else
+  echo "$LOG xorgos pull failed"
+fi
+
+XORGOS_AGE=999999
+if [ -f "$XORGOS_FILE" ]; then
+  XORGOS_AGE=$(( $(date +%s) - $(stat -c %Y "$XORGOS_FILE") ))
+fi
+if [ "$XORGOS_AGE" -lt 2700 ]; then
+  export SOURCE_URL="file://$XORGOS_FILE"
+  echo "$LOG xorgos file age ${XORGOS_AGE}s"
+else
+  echo "$LOG xorgos file stale (${XORGOS_AGE}s), using network"
+fi
+
 python3 "$REPO_DIR/scraper/scrape.py" --once
 echo "$LOG scraper ok"
-
 cp "$DATA_DIR/data.json" "$REPO_DIR/web/data/data.json"
 cd "$REPO_DIR"
 

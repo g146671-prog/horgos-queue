@@ -56,6 +56,10 @@ def log(msg):
 
 
 def fetch(url):
+    if url.startswith("file://"):
+        path = url[len("file://"):]
+        with open(path, "rb") as f:
+            return f.read(2_000_000).decode("utf-8", "replace")
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
     with urllib.request.urlopen(req, timeout=30) as r:
         if r.status != 200:
