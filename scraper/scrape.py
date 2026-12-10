@@ -159,8 +159,8 @@ def public_view(history):
     return out
 
 
-def official_zla():
-    """Последний прошедший ZLA с официального портала, если снимок свежий."""
+def official_snapshot():
+    """Снимок официального ZLA, если он свежий."""
     if not OFFICIAL_ZLA:
         return None
     try:
@@ -172,10 +172,45 @@ def official_zla():
         if age > OFFICIAL_MAX_AGE:
             log(f"официальный ZLA устарел ({age / 60:.0f} мин), берём xorgos")
             return None
-        return int(snap["last_passed"])
+        int(snap["last_passed"])
+        return snap
     except Exception as e:
         log(f"официальный ZLA недоступен ({e}), берём xorgos")
         return None
+
+
+def official_zla():
+    """Последний прошедший ZLA с официального портала, если снимок свежий."""
+    snap = official_snapshot()
+    return int(snap["last_passed"]) if snap else None
+
+
+def publish_official_only(snap, fetched):
+    """Публикует только официальный ZLA, не трогая остальное табло.
+
+    Нужен, когда xorgos недоступен, а портал таможни отвечает: данные
+    по остальным категориям остаются прошлыми, но официальный номер
+    и отметка о времени обновления появляются на сайте.
+    """
+    try:
+        with open(PUBLIC, encoding="utf-8") as f:
+            data = json.load(f)
+    except (FileNotFoundError, ValueError):
+        log("официальный ZLA есть, но data.json ещё нет — публиковать нечего")
+        return False
+    zla = (data.get("types") or {}).get("ZLA")
+    if not zla:
+        log("в data.json нет ZLA — публиковать официальный номер некуда")
+        return False
+    zla["current"] = int(snap["last_passed"])
+    zla["official"] = True
+    data["official_fetched_utc"] = snap.get("fetched_utc")
+    data["fetched_utc"] = fetched
+    data["degraded"] = True
+    write_atomic(PUBLIC, data)
+    log(f"опубликован только официальный ZLA={zla['current']} "
+        f"(табло от {data.get('board_time')})")
+    return True
 
 
 def seed(history):
@@ -219,13 +254,23 @@ def run_once():
     if not history.get("seeded"):
         seed(history)
         history["seeded"] = True
-    board_time, types, incomplete = read_board()
+    fetched = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    snap = official_snapshot()
+    official = int(snap["last_passed"]) if snap else None
+    try:
+        board_time, types, incomplete = read_board()
+    except Exception as e:
+        # xorgos лёг, но официальный портал отвечает: публикуем хотя бы ZLA,
+        # чтобы последний прошедший номер не отставал на часы.
+        log(f"табло xorgos недоступно: {e}")
+        if snap is not None and publish_official_only(snap, fetched):
+            return
+        raise
     if incomplete:
         # Неполные плитки не публикуем: берём прошлые значения, чтобы категория не пропала.
         for p, t in history.get("last", {}).get("types", {}).items():
             types.setdefault(p, t)
         log(f"внимание: {incomplete} плиток пришли неполными, взяты прошлые значения")
-    official = official_zla()
     if official is not None and "ZLA" in types:
         before = types["ZLA"]["current"]
         types["ZLA"]["current"] = official
@@ -235,7 +280,6 @@ def run_once():
         if before - official > 2:
             # Официальный сборщик мог упереться в пропуск номеров — стоит проверить.
             log(f"внимание: официальный ZLA {official} отстаёт от xorgos {before}")
-    fetched = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     update(history, board_time, types, fetched)
     write_atomic(HISTORY, history)
     write_atomic(PUBLIC, public_view(history))

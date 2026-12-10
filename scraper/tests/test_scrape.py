@@ -150,6 +150,7 @@ class OfficialZlaTest(unittest.TestCase):
     def test_fresh_snapshot_is_used(self):
         self.write(dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
         self.assertEqual(S.official_zla(), 4879)
+        self.assertEqual(S.official_snapshot()["last_passed"], 4879)
 
     def test_stale_snapshot_is_ignored(self):
         old = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2)
@@ -158,6 +159,66 @@ class OfficialZlaTest(unittest.TestCase):
 
     def test_missing_file_is_not_an_error(self):
         self.assertIsNone(S.official_zla())
+
+
+class OfficialPublishTest(unittest.TestCase):
+    """Когда xorgos недоступен, публикуем хотя бы официальный ZLA."""
+
+    def setUp(self):
+        self.path = tmp_path("data.json")
+        self.saved = S.PUBLIC
+        S.PUBLIC = self.path
+        self.snap = {"last_passed": 6711, "fetched_utc": "2026-12-10T10:45:00Z"}
+
+    def tearDown(self):
+        S.PUBLIC = self.saved
+        remove(self.path)
+
+    def write(self, obj):
+        with open(self.path, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False)
+
+    def read(self):
+        with open(self.path, encoding="utf-8") as f:
+            return json.load(f)
+
+    def test_publishes_only_official_zla(self):
+        self.write({
+            "board_time": "2026-12-09 22:00:00",
+            "fetched_utc": "2026-12-09T14:00:00Z",
+            "types": {
+                "ZLA": {"name": "Car Carrier Trailer", "current": 6700},
+                "ZZA": {"name": "Oversized", "current": 1},
+            },
+        })
+        self.assertTrue(S.publish_official_only(self.snap, "2026-12-10T11:00:00Z"))
+        out = self.read()
+        self.assertEqual(out["types"]["ZLA"]["current"], 6711)
+        self.assertTrue(out["types"]["ZLA"]["official"])
+        self.assertEqual(out["types"]["ZZA"]["current"], 1)
+        self.assertEqual(out["board_time"], "2026-12-09 22:00:00")
+        self.assertEqual(out["fetched_utc"], "2026-12-10T11:00:00Z")
+        self.assertEqual(out["official_fetched_utc"], "2026-12-10T10:45:00Z")
+        self.assertTrue(out["degraded"])
+
+    def test_missing_data_json_is_not_an_error(self):
+        self.assertFalse(S.publish_official_only(self.snap, "2026-12-10T11:00:00Z"))
+
+
+class RunOnceFallbackTest(unittest.TestCase):
+    def test_board_failure_publishes_official_and_returns(self):
+        saved = (S.read_board, S.official_snapshot, S.publish_official_only, S.HISTORY)
+        calls = []
+        S.HISTORY = tmp_path("history.json")
+        S.read_board = lambda: (_ for _ in ()).throw(RuntimeError("xorgos down"))
+        S.official_snapshot = lambda: {"last_passed": 6711, "fetched_utc": "2026-12-10T10:45:00Z"}
+        S.publish_official_only = lambda snap, fetched: calls.append((snap, fetched)) or True
+        try:
+            S.run_once()
+        finally:
+            S.read_board, S.official_snapshot, S.publish_official_only, S.HISTORY = saved
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][0]["last_passed"], 6711)
 
 
 class SeedTest(unittest.TestCase):

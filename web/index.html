@@ -366,10 +366,6 @@
       renderForecast(q, t, aheadNum, "");
     }
 
-    if (Date.now() - new Date(data.fetched_utc).getTime() > 3 * 3600000) {
-      $("r-note").textContent = "Данные не обновлялись больше 3 часов — табло могло быть недоступно. Прогноз может быть устаревшим.";
-      $("r-note").hidden = false;
-    }
     drawChart(q.prefix, t, stats(t).avg);
     highlight(q.prefix);
   }
