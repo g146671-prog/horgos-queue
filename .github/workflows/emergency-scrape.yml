@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 
@@ -23,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -91,6 +92,36 @@ jobs:
         if: steps.check.outputs.run == 'yes'
         with:
           path: web
+
+      # Артефакт иногда ещё не виден API сразу после загрузки — deploy-pages
+      # падает с «Found 0 artifact(s)». Ждём, пока он появится.
+      - name: Wait for pages artifact
+        if: steps.check.outputs.run == 'yes'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const name = "github-pages";
+            for (let i = 0; i < 30; i++) {
+              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: context.runId,
+              });
+              if (data.artifacts.some((a) => a.name === name)) {
+                core.info(`Artifact ${name} is available`);
+                return;
+              }
+              await new Promise((r) => setTimeout(r, 2000));
+            }
+            core.setFailed(`Artifact ${name} did not appear within 60 s`);
+
       - id: deployment
         if: steps.check.outputs.run == 'yes'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before retry
+        if: steps.check.outputs.run == 'yes' && steps.deployment.outcome == 'failure'
+        run: sleep 15
+      - id: deployment_retry
+        if: steps.check.outputs.run == 'yes' && steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
