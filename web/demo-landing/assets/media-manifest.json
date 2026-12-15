@@ -1,0 +1,1303 @@
+{
+  "generatedAt": "2026-12-15T18:00:30.071Z",
+  "logo": {
+    "crop": {
+      "left": 180,
+      "top": 110,
+      "width": 970,
+      "height": 500
+    },
+    "files": [
+      {
+        "width": 640,
+        "height": 330,
+        "file": "assets/logo/logo-640.webp",
+        "bytes": 39328
+      },
+      {
+        "width": 970,
+        "height": 500,
+        "file": "assets/logo/logo-970.webp",
+        "bytes": 70088
+      }
+    ]
+  },
+  "video": {
+    "source": "background_video.MP4",
+    "sourceBytes": 79815227,
+    "posterTime": 10.8,
+    "variants": [
+      {
+        "key": "desktop",
+        "file": "assets/video/hero-desktop.mp4",
+        "bytes": 3818312,
+        "crf": 26,
+        "poster": "assets/video/hero-desktop-poster.webp",
+        "posterBytes": 130698,
+        "posterWidth": 1920,
+        "posterHeight": 1080
+      },
+      {
+        "key": "mobile",
+        "file": "assets/video/hero-mobile.mp4",
+        "bytes": 1033253,
+        "crf": 27,
+        "poster": "assets/video/hero-mobile-poster.webp",
+        "posterBytes": 53328,
+        "posterWidth": 720,
+        "posterHeight": 1280
+      },
+      {
+        "key": "vertical",
+        "file": "assets/video/hero-vertical.mp4",
+        "bytes": 2383614,
+        "crf": 26,
+        "poster": "assets/video/hero-vertical-poster.webp",
+        "posterBytes": 93252,
+        "posterWidth": 1080,
+        "posterHeight": 1920
+      }
+    ]
+  },
+  "images": {
+    "totalImages": 59,
+    "originalBytes": 10440394,
+    "outputBytes": 8720928,
+    "services": {
+      "gloss-full": {
+        "images": [
+          {
+            "number": 0,
+            "file": "assets/services/gloss-full/0-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 74748,
+                "file": "assets/services/gloss-full/0-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 172730,
+                "file": "assets/services/gloss-full/0-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "file": "assets/services/gloss-full/1-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 55022,
+                "file": "assets/services/gloss-full/1-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 138282,
+                "file": "assets/services/gloss-full/1-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "file": "assets/services/gloss-full/2-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 85256,
+                "file": "assets/services/gloss-full/2-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 199308,
+                "file": "assets/services/gloss-full/2-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "file": "assets/services/gloss-full/3-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 51966,
+                "file": "assets/services/gloss-full/3-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 134486,
+                "file": "assets/services/gloss-full/3-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 4,
+            "file": "assets/services/gloss-full/4-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 56764,
+                "file": "assets/services/gloss-full/4-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 143160,
+                "file": "assets/services/gloss-full/4-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 5,
+            "file": "assets/services/gloss-full/5-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 81380,
+                "file": "assets/services/gloss-full/5-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 273388,
+                "file": "assets/services/gloss-full/5-1280.webp"
+              }
+            ]
+          }
+        ],
+        "originalBytes": 1527275,
+        "outputBytes": 1466490
+      },
+      "matte-full": {
+        "images": [
+          {
+            "number": 0,
+            "file": "assets/services/matte-full/0-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 42102,
+                "file": "assets/services/matte-full/0-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 108548,
+                "file": "assets/services/matte-full/0-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "file": "assets/services/matte-full/1-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 37028,
+                "file": "assets/services/matte-full/1-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 101662,
+                "file": "assets/services/matte-full/1-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "file": "assets/services/matte-full/2-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 58744,
+                "file": "assets/services/matte-full/2-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 171304,
+                "file": "assets/services/matte-full/2-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "file": "assets/services/matte-full/3-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 31542,
+                "file": "assets/services/matte-full/3-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 83442,
+                "file": "assets/services/matte-full/3-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 4,
+            "file": "assets/services/matte-full/4-853.webp",
+            "width": 853,
+            "height": 853,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 30212,
+                "file": "assets/services/matte-full/4-640.webp"
+              },
+              {
+                "width": 853,
+                "height": 853,
+                "bytes": 43924,
+                "file": "assets/services/matte-full/4-853.webp"
+              }
+            ]
+          },
+          {
+            "number": 5,
+            "file": "assets/services/matte-full/5-853.webp",
+            "width": 853,
+            "height": 853,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 32814,
+                "file": "assets/services/matte-full/5-640.webp"
+              },
+              {
+                "width": 853,
+                "height": 853,
+                "bytes": 47944,
+                "file": "assets/services/matte-full/5-853.webp"
+              }
+            ]
+          },
+          {
+            "number": 6,
+            "file": "assets/services/matte-full/6-1280.webp",
+            "width": 720,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 360,
+                "height": 640,
+                "bytes": 29146,
+                "file": "assets/services/matte-full/6-640.webp"
+              },
+              {
+                "width": 720,
+                "height": 1280,
+                "bytes": 84234,
+                "file": "assets/services/matte-full/6-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 7,
+            "file": "assets/services/matte-full/7-1280.webp",
+            "width": 720,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 360,
+                "height": 640,
+                "bytes": 16036,
+                "file": "assets/services/matte-full/7-640.webp"
+              },
+              {
+                "width": 720,
+                "height": 1280,
+                "bytes": 39376,
+                "file": "assets/services/matte-full/7-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 8,
+            "file": "assets/services/matte-full/8-719.webp",
+            "width": 719,
+            "height": 719,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 48606,
+                "file": "assets/services/matte-full/8-640.webp"
+              },
+              {
+                "width": 719,
+                "height": 719,
+                "bytes": 57600,
+                "file": "assets/services/matte-full/8-719.webp"
+              }
+            ]
+          },
+          {
+            "number": 9,
+            "file": "assets/services/matte-full/9-719.webp",
+            "width": 719,
+            "height": 719,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 45120,
+                "file": "assets/services/matte-full/9-640.webp"
+              },
+              {
+                "width": 719,
+                "height": 719,
+                "bytes": 53710,
+                "file": "assets/services/matte-full/9-719.webp"
+              }
+            ]
+          }
+        ],
+        "originalBytes": 1840020,
+        "outputBytes": 1163094
+      },
+      "color-full": {
+        "images": [
+          {
+            "number": 0,
+            "file": "assets/services/color-full/0-1280.webp",
+            "width": 720,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 360,
+                "height": 640,
+                "bytes": 31246,
+                "file": "assets/services/color-full/0-640.webp"
+              },
+              {
+                "width": 720,
+                "height": 1280,
+                "bytes": 78884,
+                "file": "assets/services/color-full/0-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "file": "assets/services/color-full/1-1280.webp",
+            "width": 720,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 360,
+                "height": 640,
+                "bytes": 26262,
+                "file": "assets/services/color-full/1-640.webp"
+              },
+              {
+                "width": 720,
+                "height": 1280,
+                "bytes": 68204,
+                "file": "assets/services/color-full/1-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "file": "assets/services/color-full/2-1280.webp",
+            "width": 720,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 360,
+                "height": 640,
+                "bytes": 31782,
+                "file": "assets/services/color-full/2-640.webp"
+              },
+              {
+                "width": 720,
+                "height": 1280,
+                "bytes": 107156,
+                "file": "assets/services/color-full/2-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "file": "assets/services/color-full/3-1280.webp",
+            "width": 720,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 360,
+                "height": 640,
+                "bytes": 31584,
+                "file": "assets/services/color-full/3-640.webp"
+              },
+              {
+                "width": 720,
+                "height": 1280,
+                "bytes": 85510,
+                "file": "assets/services/color-full/3-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 4,
+            "file": "assets/services/color-full/4-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 57612,
+                "file": "assets/services/color-full/4-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 160548,
+                "file": "assets/services/color-full/4-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 5,
+            "file": "assets/services/color-full/5-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 39330,
+                "file": "assets/services/color-full/5-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 101624,
+                "file": "assets/services/color-full/5-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 6,
+            "file": "assets/services/color-full/6-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 52662,
+                "file": "assets/services/color-full/6-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 136990,
+                "file": "assets/services/color-full/6-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 7,
+            "file": "assets/services/color-full/7-1280.webp",
+            "width": 960,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 480,
+                "height": 640,
+                "bytes": 9170,
+                "file": "assets/services/color-full/7-640.webp"
+              },
+              {
+                "width": 960,
+                "height": 1280,
+                "bytes": 68388,
+                "file": "assets/services/color-full/7-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 8,
+            "file": "assets/services/color-full/8-1280.webp",
+            "width": 720,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 360,
+                "height": 640,
+                "bytes": 21442,
+                "file": "assets/services/color-full/8-640.webp"
+              },
+              {
+                "width": 720,
+                "height": 1280,
+                "bytes": 56150,
+                "file": "assets/services/color-full/8-1280.webp"
+              }
+            ]
+          }
+        ],
+        "originalBytes": 2382324,
+        "outputBytes": 1164544
+      },
+      "risk-zones": {
+        "images": [
+          {
+            "number": 0,
+            "file": "assets/services/risk-zones/0-717.webp",
+            "width": 717,
+            "height": 717,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 38592,
+                "file": "assets/services/risk-zones/0-640.webp"
+              },
+              {
+                "width": 717,
+                "height": 717,
+                "bytes": 45952,
+                "file": "assets/services/risk-zones/0-717.webp"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "file": "assets/services/risk-zones/1-719.webp",
+            "width": 719,
+            "height": 719,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 27346,
+                "file": "assets/services/risk-zones/1-640.webp"
+              },
+              {
+                "width": 719,
+                "height": 719,
+                "bytes": 31790,
+                "file": "assets/services/risk-zones/1-719.webp"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "file": "assets/services/risk-zones/2-719.webp",
+            "width": 719,
+            "height": 719,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 53160,
+                "file": "assets/services/risk-zones/2-640.webp"
+              },
+              {
+                "width": 719,
+                "height": 719,
+                "bytes": 62374,
+                "file": "assets/services/risk-zones/2-719.webp"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "file": "assets/services/risk-zones/3-719.webp",
+            "width": 719,
+            "height": 719,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 20768,
+                "file": "assets/services/risk-zones/3-640.webp"
+              },
+              {
+                "width": 719,
+                "height": 719,
+                "bytes": 24398,
+                "file": "assets/services/risk-zones/3-719.webp"
+              }
+            ]
+          },
+          {
+            "number": 4,
+            "file": "assets/services/risk-zones/4-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 45572,
+                "file": "assets/services/risk-zones/4-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 122972,
+                "file": "assets/services/risk-zones/4-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 5,
+            "file": "assets/services/risk-zones/5-853.webp",
+            "width": 853,
+            "height": 853,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 34382,
+                "file": "assets/services/risk-zones/5-640.webp"
+              },
+              {
+                "width": 853,
+                "height": 853,
+                "bytes": 50224,
+                "file": "assets/services/risk-zones/5-853.webp"
+              }
+            ]
+          },
+          {
+            "number": 6,
+            "file": "assets/services/risk-zones/6-853.webp",
+            "width": 853,
+            "height": 853,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 19772,
+                "file": "assets/services/risk-zones/6-640.webp"
+              },
+              {
+                "width": 853,
+                "height": 853,
+                "bytes": 29118,
+                "file": "assets/services/risk-zones/6-853.webp"
+              }
+            ]
+          },
+          {
+            "number": 7,
+            "file": "assets/services/risk-zones/7-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 56128,
+                "file": "assets/services/risk-zones/7-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 137662,
+                "file": "assets/services/risk-zones/7-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 8,
+            "file": "assets/services/risk-zones/8-1279.webp",
+            "width": 1279,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 54142,
+                "file": "assets/services/risk-zones/8-640.webp"
+              },
+              {
+                "width": 1279,
+                "height": 1279,
+                "bytes": 134764,
+                "file": "assets/services/risk-zones/8-1279.webp"
+              }
+            ]
+          },
+          {
+            "number": 9,
+            "file": "assets/services/risk-zones/9-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 43212,
+                "file": "assets/services/risk-zones/9-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 108040,
+                "file": "assets/services/risk-zones/9-1280.webp"
+              }
+            ]
+          }
+        ],
+        "originalBytes": 1029694,
+        "outputBytes": 1140368
+      },
+      "sound-insulation": {
+        "images": [
+          {
+            "number": 0,
+            "file": "assets/services/sound-insulation/0-719.webp",
+            "width": 719,
+            "height": 719,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 72998,
+                "file": "assets/services/sound-insulation/0-640.webp"
+              },
+              {
+                "width": 719,
+                "height": 719,
+                "bytes": 86978,
+                "file": "assets/services/sound-insulation/0-719.webp"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "file": "assets/services/sound-insulation/1-1078.webp",
+            "width": 1078,
+            "height": 1077,
+            "variants": [
+              {
+                "width": 640,
+                "height": 639,
+                "bytes": 42028,
+                "file": "assets/services/sound-insulation/1-640.webp"
+              },
+              {
+                "width": 1078,
+                "height": 1077,
+                "bytes": 77420,
+                "file": "assets/services/sound-insulation/1-1078.webp"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "file": "assets/services/sound-insulation/2-1279.webp",
+            "width": 1279,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 49856,
+                "file": "assets/services/sound-insulation/2-640.webp"
+              },
+              {
+                "width": 1279,
+                "height": 1279,
+                "bytes": 120118,
+                "file": "assets/services/sound-insulation/2-1279.webp"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "file": "assets/services/sound-insulation/3-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 38788,
+                "file": "assets/services/sound-insulation/3-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 89788,
+                "file": "assets/services/sound-insulation/3-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 4,
+            "file": "assets/services/sound-insulation/4-960.webp",
+            "width": 960,
+            "height": 960,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 79598,
+                "file": "assets/services/sound-insulation/4-640.webp"
+              },
+              {
+                "width": 960,
+                "height": 960,
+                "bytes": 137854,
+                "file": "assets/services/sound-insulation/4-960.webp"
+              }
+            ]
+          },
+          {
+            "number": 5,
+            "file": "assets/services/sound-insulation/5-720.webp",
+            "width": 720,
+            "height": 720,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 88002,
+                "file": "assets/services/sound-insulation/5-640.webp"
+              },
+              {
+                "width": 720,
+                "height": 720,
+                "bytes": 102512,
+                "file": "assets/services/sound-insulation/5-720.webp"
+              }
+            ]
+          },
+          {
+            "number": 6,
+            "file": "assets/services/sound-insulation/6-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 98084,
+                "file": "assets/services/sound-insulation/6-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 293080,
+                "file": "assets/services/sound-insulation/6-1280.webp"
+              }
+            ]
+          }
+        ],
+        "originalBytes": 1045638,
+        "outputBytes": 1377104
+      },
+      "anti-chrome": {
+        "images": [
+          {
+            "number": 0,
+            "file": "assets/services/anti-chrome/0-1279.webp",
+            "width": 1279,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 34646,
+                "file": "assets/services/anti-chrome/0-640.webp"
+              },
+              {
+                "width": 1279,
+                "height": 1279,
+                "bytes": 94426,
+                "file": "assets/services/anti-chrome/0-1279.webp"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "file": "assets/services/anti-chrome/1-1279.webp",
+            "width": 1279,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 20702,
+                "file": "assets/services/anti-chrome/1-640.webp"
+              },
+              {
+                "width": 1279,
+                "height": 1279,
+                "bytes": 49746,
+                "file": "assets/services/anti-chrome/1-1279.webp"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "file": "assets/services/anti-chrome/2-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 42582,
+                "file": "assets/services/anti-chrome/2-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 105232,
+                "file": "assets/services/anti-chrome/2-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "file": "assets/services/anti-chrome/3-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 21020,
+                "file": "assets/services/anti-chrome/3-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 58636,
+                "file": "assets/services/anti-chrome/3-1280.webp"
+              }
+            ]
+          }
+        ],
+        "originalBytes": 470573,
+        "outputBytes": 426990
+      },
+      "soft-close": {
+        "images": [
+          {
+            "number": 0,
+            "file": "assets/services/soft-close/0-1279.webp",
+            "width": 1279,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 60370,
+                "file": "assets/services/soft-close/0-640.webp"
+              },
+              {
+                "width": 1279,
+                "height": 1279,
+                "bytes": 162542,
+                "file": "assets/services/soft-close/0-1279.webp"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "file": "assets/services/soft-close/1-1279.webp",
+            "width": 1279,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 36146,
+                "file": "assets/services/soft-close/1-640.webp"
+              },
+              {
+                "width": 1279,
+                "height": 1279,
+                "bytes": 90662,
+                "file": "assets/services/soft-close/1-1279.webp"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "file": "assets/services/soft-close/2-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 51926,
+                "file": "assets/services/soft-close/2-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 144500,
+                "file": "assets/services/soft-close/2-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "file": "assets/services/soft-close/3-853.webp",
+            "width": 853,
+            "height": 853,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 19474,
+                "file": "assets/services/soft-close/3-640.webp"
+              },
+              {
+                "width": 853,
+                "height": 853,
+                "bytes": 29218,
+                "file": "assets/services/soft-close/3-853.webp"
+              }
+            ]
+          },
+          {
+            "number": 4,
+            "file": "assets/services/soft-close/4-853.webp",
+            "width": 853,
+            "height": 853,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 44650,
+                "file": "assets/services/soft-close/4-640.webp"
+              },
+              {
+                "width": 853,
+                "height": 853,
+                "bytes": 65016,
+                "file": "assets/services/soft-close/4-853.webp"
+              }
+            ]
+          },
+          {
+            "number": 5,
+            "file": "assets/services/soft-close/5-1067.webp",
+            "width": 1067,
+            "height": 1067,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 46160,
+                "file": "assets/services/soft-close/5-640.webp"
+              },
+              {
+                "width": 1067,
+                "height": 1067,
+                "bytes": 86864,
+                "file": "assets/services/soft-close/5-1067.webp"
+              }
+            ]
+          }
+        ],
+        "originalBytes": 777998,
+        "outputBytes": 837528
+      },
+      "windshield-armor": {
+        "images": [
+          {
+            "number": 0,
+            "file": "assets/services/windshield-armor/0-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 47126,
+                "file": "assets/services/windshield-armor/0-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 111190,
+                "file": "assets/services/windshield-armor/0-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "file": "assets/services/windshield-armor/1-1280.webp",
+            "width": 1279,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 64134,
+                "file": "assets/services/windshield-armor/1-640.webp"
+              },
+              {
+                "width": 1279,
+                "height": 1280,
+                "bytes": 158542,
+                "file": "assets/services/windshield-armor/1-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "file": "assets/services/windshield-armor/2-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 39478,
+                "file": "assets/services/windshield-armor/2-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 94436,
+                "file": "assets/services/windshield-armor/2-1280.webp"
+              }
+            ]
+          }
+        ],
+        "originalBytes": 626226,
+        "outputBytes": 514906
+      },
+      "tinting": {
+        "images": [
+          {
+            "number": 0,
+            "file": "assets/services/tinting/0-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 63152,
+                "file": "assets/services/tinting/0-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 178306,
+                "file": "assets/services/tinting/0-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "file": "assets/services/tinting/1-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 20870,
+                "file": "assets/services/tinting/1-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 51760,
+                "file": "assets/services/tinting/1-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "file": "assets/services/tinting/2-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 39512,
+                "file": "assets/services/tinting/2-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 96824,
+                "file": "assets/services/tinting/2-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "file": "assets/services/tinting/3-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 50968,
+                "file": "assets/services/tinting/3-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 128512,
+                "file": "assets/services/tinting/3-1280.webp"
+              }
+            ]
+          }
+        ],
+        "originalBytes": 740646,
+        "outputBytes": 629904
+      }
+    }
+  }
+}

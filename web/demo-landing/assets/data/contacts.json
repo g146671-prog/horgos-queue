@@ -1,0 +1,57 @@
+{
+  "contacts": {
+    "phone": {
+      "label": "Телефон",
+      "value": "+7 (968) 382-44-44",
+      "href": "tel:+79683824444",
+      "icon": "phone",
+      "pending": false
+    },
+    "telegram": {
+      "label": "Telegram",
+      "value": "@GalaticaDetailing",
+      "href": "https://t.me/GalaticaDetailing",
+      "icon": "telegram",
+      "pending": false
+    },
+    "max": {
+      "label": "MAX",
+      "value": null,
+      "href": null,
+      "icon": "max",
+      "pending": true
+    },
+    "whatsapp": {
+      "label": "WhatsApp",
+      "value": null,
+      "href": null,
+      "icon": "whatsapp",
+      "pending": true
+    },
+    "address": {
+      "label": "Адрес",
+      "value": "Москва, район Богородское, микрорайон 18Б, въезд с ул. Богатырский мост",
+      "href": "https://yandex.com/maps/-/CXXimQLF",
+      "icon": "mapPin",
+      "pending": false,
+      "postalAddress": {
+        "streetAddress": "район Богородское, микрорайон 18Б, въезд с ул. Богатырский мост",
+        "addressLocality": "Москва",
+        "addressRegion": "Москва",
+        "addressCountry": "RU"
+      }
+    }
+  },
+  "headerContactOrder": [
+    "telegram",
+    "whatsapp",
+    "max"
+  ],
+  "contactBlockOrder": [
+    "phone",
+    "telegram",
+    "max",
+    "whatsapp",
+    "address"
+  ]
+}

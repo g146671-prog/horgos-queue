@@ -1,1085 +1,954 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIP ДЕТЕЙЛИНГ — оклейка авто, PPF и тонировка в Москве</title>
-<meta name="description" content="VIP ДЕТЕЙЛИНГ — премиальный детейлинг-центр оклейки автомобилей в Москве. Полная оклейка кузова, антигравийная защита, тонирование, полировка и химчистка салона.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307070B'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23A78BFA'/%3E%3Cstop offset='1' stop-color='%237DD3FC'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#07070B;
-  --bg-2:#0A0B11;
-  --panel:#0F1117;
-  --panel-2:#14161F;
-  --line:rgba(255,255,255,.08);
-  --line-strong:rgba(255,255,255,.16);
-  --text:#F4F5F9;
-  --muted:#9BA1B0;
-  --violet:#8B5CF6;
-  --violet-2:#C084FC;
-  --ice:#7DD3FC;
-  --grad:linear-gradient(115deg,#8B5CF6 0%,#C084FC 50%,#7DD3FC 100%);
-  --radius:18px;
-  --shadow:0 24px 60px -24px rgba(0,0,0,.9);
-  --font-display:'Unbounded','Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:var(--font-body);
-  font-size:16px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  background:
-    radial-gradient(60% 45% at 78% -6%, rgba(139,92,246,.20), transparent 70%),
-    radial-gradient(45% 40% at 8% 6%, rgba(125,211,252,.10), transparent 70%),
-    radial-gradient(70% 50% at 50% 108%, rgba(192,132,252,.10), transparent 70%);
-}
-img,svg{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1160px,100% - 48px);margin-inline:auto;position:relative;z-index:1}
-section{scroll-margin-top:96px}
-::selection{background:rgba(139,92,246,.42);color:#fff}
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#040911">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="canonical" href="https://g146671-prog.github.io/horgos-queue/demo-landing/">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Галактика — детейлинг-центр в Москве | Оклейка и дооснащение</title>
+    <meta name="description" content="Оклейка, детейлинг и дооснащение в Москве: антигравийная защита, тонирование, шумоизоляция, антихром и доводчики. Проверенные материалы и комфортные цены.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Галактика">
+    <meta property="og:title" content="Галактика — детейлинг-центр в Москве | Оклейка и дооснащение">
+    <meta property="og:description" content="Оклейка, детейлинг и дооснащение в Москве: антигравийная защита, тонирование, шумоизоляция, антихром и доводчики. Проверенные материалы и комфортные цены.">
+    <meta property="og:url" content="https://g146671-prog.github.io/horgos-queue/demo-landing/">
+    <meta property="og:image" content="https://g146671-prog.github.io/horgos-queue/demo-landing/assets/social/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Галактика — детейлинг-центр в Москве">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Галактика — детейлинг-центр в Москве | Оклейка и дооснащение">
+    <meta name="twitter:description" content="Оклейка, детейлинг и дооснащение в Москве: антигравийная защита, тонирование, шумоизоляция, антихром и доводчики. Проверенные материалы и комфортные цены.">
+    <meta name="twitter:image" content="https://g146671-prog.github.io/horgos-queue/demo-landing/assets/social/og-image.jpg">
+    <meta name="twitter:image:alt" content="Галактика — детейлинг-центр в Москве">
+    <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"AutomotiveBusiness","@id":"https://g146671-prog.github.io/horgos-queue/demo-landing/#business","name":"Галактика","description":"Оклейка, детейлинг и дооснащение в Москве: антигравийная защита, тонирование, шумоизоляция, антихром и доводчики. Проверенные материалы и комфортные цены.","url":"https://g146671-prog.github.io/horgos-queue/demo-landing/","image":["https://g146671-prog.github.io/horgos-queue/demo-landing/assets/social/og-image.jpg"],"logo":"https://g146671-prog.github.io/horgos-queue/demo-landing/assets/logo/logo-970.webp","telephone":"+79683824444","address":{"@type":"PostalAddress","streetAddress":"район Богородское, микрорайон 18Б, въезд с ул. Богатырский мост","addressLocality":"Москва","addressRegion":"Москва","addressCountry":"RU"},"hasMap":"https://yandex.com/maps/-/CXXimQLF","sameAs":["https://t.me/GalaticaDetailing"],"areaServed":{"@type":"City","name":"Москва"},"contactPoint":{"@type":"ContactPoint","telephone":"+79683824444","contactType":"customer service","availableLanguage":"Russian"}}</script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false"><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.8 5.9v5.3c0 4.4 3 7.7 7.2 9.8 4.2-2.1 7.2-5.4 7.2-9.8V5.9L12 3Z"/></symbol><symbol id="i-shieldPlus" viewBox="0 0 24 24"><path d="M12 3 4.8 5.9v5.3c0 4.4 3 7.7 7.2 9.8 4.2-2.1 7.2-5.4 7.2-9.8V5.9L12 3Z"/><path d="M12 8.2v5.6M9.2 11h5.6"/></symbol><symbol id="i-droplets" viewBox="0 0 24 24"><path d="M12 3.2c2.1 2.4 5 5.7 5 8.9a5 5 0 0 1-10 0c0-3.2 2.9-6.5 5-8.9Z"/><path d="M9.4 13.2c.1 1.5 1.1 2.7 2.6 2.9"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="m18.5 14 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2ZM5 15l.7 1.8 1.8.7-1.8.7L5 20l-.7-1.8-1.8-.7 1.8-.7L5 15Z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0 0 19 2.4 2.4 0 0 0 1.9-3.8 2.4 2.4 0 0 1 1.9-3.8h2a4 4 0 0 0 4-4c0-4.3-4.4-7.4-9.8-7.4Z"/><circle cx="7.2" cy="11.8" r="1"/><circle cx="9.2" cy="7.3" r="1"/><circle cx="13.7" cy="6.6" r="1"/><circle cx="17.1" cy="9.6" r="1"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-quiet" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 9 5 5M21 9l-5 5"/></symbol><symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c2.3-3.5 4.7-3.5 7 0s4.7 3.5 7 0 4.7-3.5 6 0"/><path d="M2 15c2.3-3.5 4.7-3.5 7 0s4.7 3.5 7 0 4.7-3.5 6 0"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.2 3.8c-3.5-1.7-7.5-.9-10.3 2L4 11.7V20h8.3l5.9-5.9c2.9-2.8 3.7-6.8 2-10.3Z"/><path d="M16 8 3.8 20.2"/><path d="M14 11H8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></symbol><symbol id="i-badgeCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.2 2.5 2.5 5-5"/></symbol><symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><path d="M14.5 12h.01"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.2 12s3.6-7 9.8-7 9.8 7 9.8 7-3.6 7-9.8 7-9.8-7-9.8-7Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-chevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-arrowLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-arrowRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-arrowUpRight" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.7 19.7 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.7 19.7 0 0 1 1.1 3.8 2 2 0 0 1 3.1 1.6h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L7 9.2a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 2 2Z"/></symbol><symbol id="i-mapPin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></symbol></svg>
 
-/* ---------- header ---------- */
-.header{
-  position:sticky;top:0;z-index:60;
-  background:rgba(7,7,11,.72);
-  backdrop-filter:blur(18px) saturate(140%);
-  -webkit-backdrop-filter:blur(18px) saturate(140%);
-  border-bottom:1px solid var(--line);
-}
-.header__in{display:flex;align-items:center;gap:24px;height:76px}
-.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.brand__mark{width:38px;height:38px;flex:none}
-.brand__name{
-  font-family:var(--font-display);
-  font-weight:700;
-  font-size:15px;
-  letter-spacing:.06em;
-  line-height:1.15;
-  text-transform:uppercase;
-}
-.brand__name span{display:block;font-size:9px;letter-spacing:.34em;color:var(--muted);font-weight:500;margin-top:3px}
-.nav{display:flex;gap:30px;margin-inline:auto}
-.nav a{
-  font-size:13.5px;font-weight:500;color:var(--muted);
-  padding:6px 0;position:relative;transition:color .25s;
-}
-.nav a::after{
-  content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;
-  background:var(--grad);transition:right .3s ease;
-}
-.nav a:hover{color:var(--text)}
-.nav a:hover::after{right:0}
-.header__phone{
-  display:inline-flex;align-items:center;gap:9px;
-  font-weight:600;font-size:14px;letter-spacing:.01em;
-  padding:11px 18px;border-radius:999px;
-  border:1px solid var(--line-strong);
-  background:rgba(255,255,255,.03);
-  transition:border-color .25s,background .25s,transform .25s;
-  white-space:nowrap;
-}
-.header__phone:hover{border-color:rgba(167,139,250,.55);background:rgba(139,92,246,.12);transform:translateY(-1px)}
-.header__phone svg{width:15px;height:15px;color:var(--violet-2)}
-
-/* ---------- hero ---------- */
-.hero{
-  position:relative;
-  padding:clamp(48px,7vw,96px) 0 clamp(28px,4vw,52px);
-  overflow:hidden;
-}
-.hero::before{
-  content:"";position:absolute;inset:-120px 0 auto;height:560px;z-index:0;pointer-events:none;
-  background-image:
-    radial-gradient(1.6px 1.6px at 12% 22%,rgba(255,255,255,.75),transparent),
-    radial-gradient(1.4px 1.4px at 28% 62%,rgba(255,255,255,.5),transparent),
-    radial-gradient(1.8px 1.8px at 46% 14%,rgba(255,255,255,.6),transparent),
-    radial-gradient(1.2px 1.2px at 63% 48%,rgba(255,255,255,.45),transparent),
-    radial-gradient(1.7px 1.7px at 78% 20%,rgba(255,255,255,.65),transparent),
-    radial-gradient(1.3px 1.3px at 90% 58%,rgba(255,255,255,.5),transparent),
-    radial-gradient(1.5px 1.5px at 54% 78%,rgba(255,255,255,.4),transparent),
-    radial-gradient(1.2px 1.2px at 8% 74%,rgba(255,255,255,.4),transparent);
-  opacity:.6;
-}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  font-size:10.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:22px;
-}
-.eyebrow::before{
-  content:"";width:34px;height:1px;
-  background:linear-gradient(90deg,var(--violet),var(--ice));
-}
-h1{
-  font-family:var(--font-display);
-  font-weight:600;
-  font-size:clamp(24px,5.1vw,54px);
-  line-height:1.1;
-  letter-spacing:-.025em;
-  margin:0 0 22px;
-  max-width:19ch;
-  text-wrap:balance;
-  overflow-wrap:break-word;
-}
-h1 em{
-  font-style:normal;
-  background:var(--grad);
-  -webkit-background-clip:text;background-clip:text;
-  color:transparent;
-}
-.hero__sub{max-width:48ch;color:var(--muted);font-size:clamp(14.5px,1.5vw,17px);margin:0 0 34px;position:relative}
-.hero__visual{
-  position:absolute;
-  right:-3%;bottom:6%;
-  width:min(48%,640px);
-  z-index:0;pointer-events:none;
-  color:#A78BFA;
-  opacity:.95;
-  filter:drop-shadow(0 40px 70px rgba(0,0,0,.85));
-  -webkit-mask-image:linear-gradient(95deg,transparent 2%,#000 30%,#000 100%);
-  mask-image:linear-gradient(95deg,transparent 2%,#000 30%,#000 100%);
-}
-.hero__visual svg{width:100%;height:auto}
-.hero__actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  font-family:var(--font-body);font-weight:600;font-size:14.5px;
-  padding:15px 26px;border-radius:14px;border:0;cursor:pointer;
-  transition:transform .25s,box-shadow .25s,background .25s,border-color .25s;
-  white-space:nowrap;
-}
-.btn--primary{
-  color:#fff;background:linear-gradient(120deg,#7C3AED,#A855F7 55%,#38BDF8 130%);
-  box-shadow:0 14px 34px -14px rgba(139,92,246,.85), inset 0 1px 0 rgba(255,255,255,.22);
-}
-.btn--primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px -14px rgba(139,92,246,.95)}
-.btn--ghost{
-  color:var(--text);background:rgba(255,255,255,.04);
-  border:1px solid var(--line-strong);
-}
-.btn--ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
-.hero__meta{
-  display:flex;flex-wrap:wrap;gap:10px;margin-top:38px;
-}
-.chip{
-  font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
-  color:var(--muted);padding:8px 14px;border-radius:999px;
-  border:1px solid var(--line);background:rgba(255,255,255,.02);
-}
-.chip b{color:var(--text);font-weight:600}
-
-/* ---------- sections ---------- */
-.section{padding:clamp(38px,5.5vw,72px) 0}
-.section__head{margin-bottom:clamp(28px,4vw,44px);max-width:60ch}
-.section__head h2{
-  font-family:var(--font-display);font-weight:600;
-  font-size:clamp(22px,3.2vw,34px);line-height:1.15;letter-spacing:-.02em;
-  margin:0 0 12px;
-}
-.section__head p{margin:0;color:var(--muted);font-size:15px}
-
-/* ---------- services ---------- */
-.services-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
-}
-.card{
-  position:relative;
-  display:flex;flex-direction:column;
-  background:linear-gradient(180deg,var(--panel-2),var(--panel));
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  overflow:hidden;
-  transition:transform .35s cubic-bezier(.2,.7,.3,1),border-color .35s,box-shadow .35s;
-}
-.card::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.06),transparent 60%);
-}
-.card:hover{
-  transform:translateY(-6px);
-  border-color:rgba(167,139,250,.4);
-  box-shadow:0 28px 50px -30px rgba(0,0,0,.95),0 0 0 1px rgba(167,139,250,.12);
-}
-.card__media{
-  position:relative;aspect-ratio:16/10;overflow:hidden;
-  background:
-    radial-gradient(70% 90% at 72% 26%,var(--glow,rgba(139,92,246,.28)),transparent 68%),
-    linear-gradient(165deg,#15171f 0%,#0b0c12 72%);
-}
-.card__media::before{
-  content:"";position:absolute;inset:auto 8% 0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
-}
-.card__media::after{
-  content:"";position:absolute;left:50%;top:12%;width:70%;aspect-ratio:1;
-  transform:translateX(-50%);
-  background:radial-gradient(circle,rgba(255,255,255,.09),transparent 62%);
-  filter:blur(6px);z-index:0;
-}
-.card__car{
-  position:absolute;left:50%;bottom:7%;width:92%;height:auto;z-index:1;
-  color:var(--accent,#A78BFA);
-  transform:translateX(-50%);
-  transition:transform .5s cubic-bezier(.2,.7,.3,1),filter .5s;
-  filter:drop-shadow(0 18px 26px rgba(0,0,0,.65));
-}
-.card:hover .card__car{transform:translateX(-50%) scale(1.035)}
-.card__body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:9px;flex:1}
-.card__head{display:flex;align-items:center;gap:12px}
-.ico{
-  flex:none;width:38px;height:38px;border-radius:11px;
-  display:grid;place-items:center;
-  color:var(--accent,#A78BFA);
-  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
-  border:1px solid var(--line);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
-}
-.ico svg{width:19px;height:19px}
-.card h3{
-  font-family:var(--font-body);
-  font-size:15px;font-weight:700;letter-spacing:-.01em;margin:0;line-height:1.3;
-}
-.card p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
-.card__num{
-  position:absolute;top:14px;right:16px;z-index:2;
-  font-family:var(--font-display);font-size:10.5px;font-weight:500;
-  letter-spacing:.14em;color:rgba(255,255,255,.34);
-}
-
-/* ---------- form ---------- */
-.booking{
-  display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,56px);
-  align-items:center;
-  padding:clamp(26px,3.4vw,44px);
-  border:1px solid var(--line);
-  border-radius:calc(var(--radius) + 6px);
-  background:
-    radial-gradient(70% 120% at 8% 0%,rgba(139,92,246,.16),transparent 62%),
-    linear-gradient(180deg,rgba(20,22,31,.9),rgba(10,11,17,.9));
-  box-shadow:var(--shadow);
-  position:relative;overflow:hidden;
-}
-.booking__info h2{
-  font-family:var(--font-display);font-weight:600;
-  font-size:clamp(22px,3vw,32px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px;
-}
-.booking__info p{color:var(--muted);font-size:14.5px;margin:0 0 24px;max-width:34ch}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.steps li{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:#C9CDD8}
-.steps span{
-  flex:none;width:22px;height:22px;border-radius:50%;
-  display:grid;place-items:center;font-size:10.5px;font-weight:700;
-  color:#fff;background:linear-gradient(140deg,rgba(139,92,246,.9),rgba(56,189,248,.75));
-  box-shadow:0 0 0 4px rgba(139,92,246,.10);
-}
-.form{position:relative}
-.field{position:relative;margin-bottom:14px}
-.field label{
-  display:block;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:8px;
-}
-.field input{
-  width:100%;padding:14px 16px;border-radius:12px;
-  color:var(--text);font-family:var(--font-body);font-size:14.5px;font-weight:500;
-  background:rgba(255,255,255,.035);
-  border:1px solid var(--line-strong);
-  outline:none;transition:border-color .25s,background .25s,box-shadow .25s;
-  appearance:none;
-}
-.field input::placeholder{color:#6C7280;font-weight:400}
-.field input:hover{border-color:rgba(255,255,255,.22)}
-.field input:focus{
-  border-color:rgba(167,139,250,.75);
-  background:rgba(139,92,246,.07);
-  box-shadow:0 0 0 4px rgba(139,92,246,.13);
-}
-.field.invalid input{border-color:rgba(248,113,113,.8);background:rgba(248,113,113,.06)}
-.field__err{
-  display:none;font-size:11.5px;color:#FCA5A5;margin-top:6px;letter-spacing:.01em;
-}
-.field.invalid .field__err{display:block}
-.form .btn--primary{width:100%;margin-top:6px;padding:16px 26px}
-.consent{
-  font-size:11px;line-height:1.5;color:#7C8291;margin:14px 0 0;text-align:center;
-}
-.consent a{color:#A9AEBD;text-decoration:underline;text-underline-offset:2px}
-.form__success{
-  display:none;flex-direction:column;align-items:flex-start;gap:14px;
-  padding:8px 4px;
-}
-.form.is-sent .form__fields{display:none}
-.form.is-sent .form__success{display:flex;animation:fadeUp .5s ease both}
-.form__success .ok{
-  width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(140deg,rgba(139,92,246,.95),rgba(56,189,248,.8));
-  box-shadow:0 0 0 8px rgba(139,92,246,.10);
-}
-.form__success .ok svg{width:24px;height:24px;color:#fff}
-.form__success h3{
-  font-family:var(--font-display);font-size:19px;font-weight:600;margin:0;letter-spacing:-.01em;
-}
-.form__success p{margin:0;color:var(--muted);font-size:13.5px;max-width:38ch}
-.form__success .link{
-  font-size:12.5px;font-weight:600;color:var(--violet-2);cursor:pointer;
-  background:none;border:0;padding:0;font-family:inherit;text-decoration:underline;
-  text-underline-offset:3px;
-}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-/* ---------- contacts ---------- */
-.contacts{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:stretch}
-.contact-card{
-  border:1px solid var(--line);border-radius:var(--radius);
-  padding:clamp(24px,3vw,36px);
-  background:linear-gradient(180deg,var(--panel-2),var(--panel));
-  display:flex;flex-direction:column;gap:22px;
-}
-.contact-row{display:flex;gap:14px;align-items:flex-start}
-.contact-row .ico{width:42px;height:42px;border-radius:12px}
-.contact-row .lbl{
-  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
-  font-weight:600;margin-bottom:4px;
-}
-.contact-row .val{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
-.contact-row .val a{transition:color .25s}
-.contact-row .val a:hover{color:var(--violet-2)}
-.contact-row .hint{font-size:12px;color:#7C8291;margin-top:3px}
-.map{
-  position:relative;border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;min-height:320px;
-  background:
-    radial-gradient(58% 58% at 63% 44%,rgba(139,92,246,.26),transparent 72%),
-    linear-gradient(160deg,#12151F,#07080D);
-}
-.map__grid{
-  position:absolute;inset:0;
-  background:
-    linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px) 0 0/54px 54px,
-    linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px) 0 0/54px 54px;
-  -webkit-mask-image:radial-gradient(130% 130% at 55% 50%,#000 45%,rgba(0,0,0,.25));
-  mask-image:radial-gradient(130% 130% at 55% 50%,#000 45%,rgba(0,0,0,.25));
-}
-.map__road{
-  position:absolute;display:block;
-  background:rgba(255,255,255,.045);
-  border-top:1px solid rgba(255,255,255,.09);
-  border-bottom:1px solid rgba(255,255,255,.09);
-}
-.map__block{
-  position:absolute;display:block;border-radius:9px;
-  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
-  border:1px solid rgba(255,255,255,.055);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
-}
-.map__route{position:absolute;inset:0;width:100%;height:100%}
-.map__pin{
-  position:absolute;left:63%;top:44%;transform:translate(-50%,-100%);
-  display:grid;place-items:center;z-index:2;
-}
-.map__pin .dot{
-  width:13px;height:13px;border-radius:50%;
-  background:linear-gradient(140deg,#C4B5FD,#7DD3FC);
-  box-shadow:0 0 0 6px rgba(139,92,246,.18),0 0 26px rgba(139,92,246,.85);
-  animation:pulse 2.8s ease-in-out infinite;
-}
-.map__pin .ring{
-  position:absolute;bottom:-6px;width:86px;height:22px;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(139,92,246,.5),transparent 70%);
-}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 6px rgba(139,92,246,.16),0 0 22px rgba(139,92,246,.6)}50%{box-shadow:0 0 0 14px rgba(139,92,246,.05),0 0 36px rgba(139,92,246,.9)}}
-.map__label{
-  position:absolute;left:14px;bottom:14px;right:14px;
-  padding:13px 16px;border-radius:12px;
-  background:rgba(9,10,15,.78);
-  border:1px solid var(--line-strong);
-  backdrop-filter:blur(10px);
-  font-size:12.5px;font-weight:600;letter-spacing:.02em;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
-.map__label span{color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-
-/* ---------- footer ---------- */
-.footer{
-  border-top:1px solid var(--line);
-  padding:30px 0 40px;margin-top:clamp(40px,6vw,72px);
-}
-.footer__in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer small{color:#6F7583;font-size:11.5px;letter-spacing:.01em}
-.footer__brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#B9BECD}
-.footer__brand svg{width:24px;height:24px}
-
-/* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
-.reveal.in{opacity:1;transform:none}
-
-/* ---------- responsive ---------- */
-@media (max-width:1180px){
-  .hero__visual{display:none}
-}
-@media (max-width:1000px){
-  .services-grid{grid-template-columns:repeat(2,1fr)}
-  .booking{grid-template-columns:1fr;gap:30px}
-  .contacts{grid-template-columns:1fr}
-  .map{min-height:220px}
-}
-@media (max-width:820px){
-  .nav{display:none}
-  .header__in{height:70px;justify-content:space-between}
-  .header__phone{padding:10px 14px;font-size:13px}
-}
-@media (max-width:620px){
-  .wrap{width:min(1160px,100% - 32px)}
-  .services-grid{grid-template-columns:1fr;gap:14px}
-  .card__media{aspect-ratio:16/9}
-  .header__phone span{display:none}
-  .header__phone{padding:10px 12px}
-  h1{max-width:100%}
-  .hero h1 br{display:none}
-  .hero{padding-top:40px}
-  .hero__sub{font-size:14px}
-  .hero__meta{gap:8px;margin-top:28px}
-  .chip{font-size:10.5px;padding:7px 12px}
-  .booking{padding:22px}
-  .map{min-height:240px}
-  .map__label{font-size:11.5px}
-  .footer__in{flex-direction:column;align-items:flex-start}
-}
-@media (max-width:520px){
-  .hero__actions{flex-direction:column;align-items:stretch;gap:10px}
-  .hero__actions .btn{width:100%}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
-  .reveal{opacity:1;transform:none}
-}
-</style>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
-</head>
-<body>
-
-<!-- ================= SVG SPRITE ================= -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0.35" y2="1">
-      <stop offset="0" stop-color="#E7E9F0"/>
-      <stop offset="0.32" stop-color="#9DA3B4"/>
-      <stop offset="0.62" stop-color="#5A5F70"/>
-      <stop offset="1" stop-color="#2A2D37"/>
-    </linearGradient>
-    <linearGradient id="glassGrad" x1="0" y1="0" x2="0.4" y2="1">
-      <stop offset="0" stop-color="#3C4A63"/>
-      <stop offset="0.45" stop-color="#1B2233"/>
-      <stop offset="1" stop-color="#0B0F18"/>
-    </linearGradient>
-    <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#DDE1EA"/>
-      <stop offset="0.5" stop-color="#8A90A1"/>
-      <stop offset="1" stop-color="#4A4F5E"/>
-    </linearGradient>
-    <radialGradient id="tireGrad" cx="0.35" cy="0.3" r="0.85">
-      <stop offset="0" stop-color="#33363F"/>
-      <stop offset="0.7" stop-color="#15171D"/>
-      <stop offset="1" stop-color="#08090C"/>
-    </radialGradient>
-    <radialGradient id="shadowGrad" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="rgba(0,0,0,.85)"/>
-      <stop offset="0.55" stop-color="rgba(0,0,0,.42)"/>
-      <stop offset="1" stop-color="rgba(0,0,0,0)"/>
-    </radialGradient>
-    <linearGradient id="skirtGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="rgba(255,255,255,.16)"/>
-      <stop offset="1" stop-color="rgba(255,255,255,0)"/>
-    </linearGradient>
-    <filter id="accentGlow" x="-200%" y="-200%" width="500%" height="500%">
-      <feGaussianBlur stdDeviation="6" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-
-    <!-- premium coupe, studio side view -->
-    <symbol id="car-art" viewBox="0 0 900 420">
-      <!-- floor shadow -->
-      <ellipse cx="455" cy="352" rx="330" ry="30" fill="url(#shadowGrad)"/>
-
-      <!-- body -->
-      <path d="M92 302 C84 268 96 246 126 238 C160 229 186 226 214 222 L238 219
-               C266 188 306 172 352 168 L500 166 C540 166 566 176 592 194 L642 226
-               C700 236 748 244 780 254 C812 264 822 278 820 298 C819 304 814 306 806 306
-               L104 306 C96 306 93 305 92 302 Z"
-            fill="url(#bodyGrad)"/>
-
-      <!-- lower body shading -->
-      <path d="M104 306 L806 306 C760 296 600 290 455 290 C310 290 150 296 104 306 Z"
-            fill="#14161D" opacity=".55"/>
-
-      <!-- greenhouse -->
-      <path d="M252 214 C280 186 318 172 356 169 L498 167 C536 167 560 176 584 192
-               L628 220 C560 226 480 228 400 226 C340 224 292 220 252 214 Z"
-            fill="url(#glassGrad)"/>
-      <!-- glass highlight -->
-      <path d="M268 208 C296 184 330 175 364 172 L470 170 C452 182 408 196 350 204 C318 208 290 209 268 208 Z"
-            fill="rgba(255,255,255,.14)"/>
-      <!-- pillars -->
-      <path d="M430 171 L428 224" stroke="#6E7484" stroke-width="7" stroke-linecap="round" opacity=".75"/>
-      <path d="M584 192 L628 220" stroke="#8C92A2" stroke-width="6" stroke-linecap="round" opacity=".55"/>
-
-      <!-- rim light along roof -->
-      <path d="M266 190 C306 171 350 164 400 163 L498 161 C540 161 566 172 590 189"
-            fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
-
-      <!-- hood / shoulder highlight -->
-      <path d="M646 228 C700 238 748 246 780 256" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"/>
-      <path d="M126 240 C158 232 186 229 214 225" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
-
-      <!-- doors -->
-      <path d="M300 224 C304 254 302 280 298 300" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="2"/>
-      <path d="M470 228 C474 256 472 280 468 300" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
-      <!-- handles -->
-      <rect x="336" y="238" width="42" height="7" rx="3.5" fill="rgba(255,255,255,.30)"/>
-      <rect x="492" y="240" width="34" height="7" rx="3.5" fill="rgba(255,255,255,.22)"/>
-      <!-- mirror -->
-      <path d="M600 198 L630 190 L638 202 L606 208 Z" fill="#8A90A1"/>
-      <path d="M602 200 L628 193" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>
-
-      <!-- side skirt -->
-      <path d="M150 298 L780 298" stroke="url(#skirtGrad)" stroke-width="3"/>
-
-      <!-- headlight -->
-      <path d="M772 258 L806 264 L808 280 L770 274 Z" fill="currentColor" filter="url(#accentGlow)" opacity=".95"/>
-      <path d="M776 262 L802 267" stroke="rgba(255,255,255,.85)" stroke-width="2.4" stroke-linecap="round"/>
-      <!-- taillight -->
-      <rect x="96" y="256" width="11" height="26" rx="5" fill="#FF4D6D" opacity=".9"/>
-      <rect x="99" y="260" width="5" height="18" rx="2.5" fill="rgba(255,255,255,.7)"/>
-
-      <!-- wheels -->
-      <g>
-        <circle cx="212" cy="300" r="60" fill="url(#tireGrad)"/>
-        <circle cx="212" cy="300" r="60" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
-        <circle cx="212" cy="300" r="38" fill="url(#rimGrad)"/>
-        <circle cx="212" cy="300" r="29" fill="#14161C"/>
-        <g stroke="#C9CEDA" stroke-width="4.5" stroke-linecap="round" opacity=".85">
-          <path d="M212 272 L212 300"/><path d="M212 300 L236 288"/><path d="M212 300 L240 314"/>
-          <path d="M212 300 L184 314"/><path d="M212 300 L188 288"/>
-        </g>
-        <circle cx="212" cy="300" r="7" fill="#2A2D37" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
-      </g>
-      <g>
-        <circle cx="708" cy="300" r="60" fill="url(#tireGrad)"/>
-        <circle cx="708" cy="300" r="60" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
-        <circle cx="708" cy="300" r="38" fill="url(#rimGrad)"/>
-        <circle cx="708" cy="300" r="29" fill="#14161C"/>
-        <g stroke="#C9CEDA" stroke-width="4.5" stroke-linecap="round" opacity=".85">
-          <path d="M708 272 L708 300"/><path d="M708 300 L732 288"/><path d="M708 300 L736 314"/>
-          <path d="M708 300 L680 314"/><path d="M708 300 L684 288"/>
-        </g>
-        <circle cx="708" cy="300" r="7" fill="#2A2D37" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
-      </g>
-
-      <!-- accent reflection on floor -->
-      <ellipse cx="455" cy="356" rx="150" ry="10" fill="currentColor" opacity=".18" filter="url(#accentGlow)"/>
-    </symbol>
-  </defs>
-</svg>
-
-<!-- ================= HEADER ================= -->
-<header class="header">
-  <div class="wrap header__in">
-    <a class="brand" href="#top" aria-label="VIP ДЕТЕЙЛИНГ — на главную">
-      <svg class="brand__mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <circle cx="24" cy="24" r="21" stroke="url(#brandGrad)" stroke-width="1.2" opacity=".55"/>
-        <ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(-28 24 24)" stroke="url(#brandGrad)" stroke-width="1.4"/>
-        <circle cx="24" cy="24" r="9.5" fill="url(#brandGrad)" opacity=".22"/>
-        <circle cx="24" cy="24" r="6" fill="url(#brandGrad)"/>
-        <circle cx="37" cy="13" r="2.2" fill="#C084FC"/>
-        <defs>
-          <linearGradient id="brandGrad" x1="6" y1="6" x2="42" y2="42">
-            <stop stop-color="#A78BFA"/><stop offset="1" stop-color="#7DD3FC"/>
-          </linearGradient>
-        </defs>
-      </svg>
-      <span class="brand__name">VIP ДЕТЕЙЛИНГ<span>Detailing studio</span></span>
-    </a>
-    <nav class="nav" aria-label="Навигация">
-      <a href="#services">Услуги</a>
-      <a href="#booking">Запись</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <a class="header__phone" href="tel:+71111111111" aria-label="Позвонить: +7 (111) 111-11-11">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h1.2c.6 0 1.1.4 1.3 1l.8 2.6c.2.6 0 1.2-.5 1.6l-1 .8a12 12 0 0 0 5.7 5.7l.8-1c.4-.5 1-.7 1.6-.5l2.6.8c.6.2 1 .7 1 1.3v1.2A2.5 2.5 0 0 1 18.5 20C10.5 20 4 13.5 4 5.5Z" stroke-linejoin="round"/>
-      </svg>
-      <span>+7 (111) 111-11-11</span>
-    </a>
-  </div>
-</header>
-
-<main id="top">
-
-  <!-- ================= HERO ================= -->
-  <section class="hero">
-    <div class="hero__visual" aria-hidden="true">
-      <svg viewBox="0 0 900 420"><use href="#car-art"/></svg>
-    </div>
-    <div class="wrap">
-      <div class="eyebrow">Детейлинг-центр оклейки авто · Москва</div>
-      <h1>Оклейка и детейлинг, <br>которые <em>держат уровень</em></h1>
-      <p class="hero__sub">
-        Премиальные плёнки, ручной монтаж и студийный подход к каждому автомобилю.
-        Защищаем кузов, меняем характер и сохраняем заводской блеск.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="#booking">
-          Записаться на оклейку
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+    <header class="site-header" data-header>
+      <div class="container site-header__inner">
+        <a class="brand" href="#top" aria-label="Галактика — в начало страницы">
+          <img
+            class="brand__logo"
+            src="assets/logo/logo-640.webp"
+            srcset="assets/logo/logo-640.webp 640w, assets/logo/logo-970.webp 970w"
+            sizes="(max-width: 600px) 118px, 156px"
+            width="640"
+            height="330"
+            alt="Галактика"
+          >
         </a>
-        <a class="btn btn--ghost" href="#services">Смотреть услуги</a>
+        <nav class="header-contacts" aria-label="Мессенджеры">
+          <a class="contact-button" href="https://t.me/GalaticaDetailing" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><img src="assets/icons/brand/telegram.svg" alt="" width="24" height="24"></a>
+          <span class="contact-button contact-button--pending" role="img" aria-label="WhatsApp — ссылка скоро появится" title="WhatsApp — ссылка скоро появится"><img src="assets/icons/brand/whatsapp.svg" alt="" width="24" height="24"></span>
+          <span class="contact-button contact-button--pending" role="img" aria-label="MAX — ссылка скоро появится" title="MAX — ссылка скоро появится"><img src="assets/icons/brand/max.svg" alt="" width="24" height="24"></span>
+        </nav>
       </div>
-      <div class="hero__meta">
-        <span class="chip"><b>Оклейка</b> кузова</span>
-        <span class="chip"><b>PPF</b> защита</span>
-        <span class="chip"><b>Тонировка</b></span>
-        <span class="chip"><b>Полировка</b> и керамика</span>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- ================= SERVICES ================= -->
-  <section class="section" id="services">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <div class="eyebrow">Популярные услуги</div>
-        <h2>Что чаще всего выбирают</h2>
-        <p>Шесть направлений, с которых начинается знакомство с детейлинг-центром.</p>
-      </div>
-
-      <div class="services-grid">
-
-        <article class="card reveal" style="--accent:#A78BFA;--glow:rgba(139,92,246,.34)">
-          <span class="card__num">01</span>
-          <div class="card__media">
-            <svg class="card__car" viewBox="0 0 900 420" aria-hidden="true"><use href="#car-art"/></svg>
-          </div>
-          <div class="card__body">
-            <div class="card__head">
-              <span class="ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z" stroke-linejoin="round"/>
-                  <path d="M4 8.5 12 13l8-4.5M12 13v7" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <h3>Полная оклейка кузова</h3>
-            </div>
-            <p>Смена цвета и защита в одном слое: глянец, сатин и матовая керамика.</p>
-          </div>
-        </article>
-
-        <article class="card reveal" style="--accent:#7DD3FC;--glow:rgba(56,189,248,.30)">
-          <span class="card__num">02</span>
-          <div class="card__media">
-            <svg class="card__car" viewBox="0 0 900 420" aria-hidden="true"><use href="#car-art"/></svg>
-          </div>
-          <div class="card__body">
-            <div class="card__head">
-              <span class="ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <path d="M12 3 5 6v6c0 4.4 3 7.7 7 9 4-1.3 7-4.6 7-9V6l-7-3Z" stroke-linejoin="round"/>
-                  <path d="m9 12 2.2 2.2L15.5 10" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <h3>Антигравийная защита</h3>
-            </div>
-            <p>Прозрачная броня на зоны риска: капот, бампер, зеркала и пороги.</p>
-          </div>
-        </article>
-
-        <article class="card reveal" style="--accent:#C084FC;--glow:rgba(192,132,252,.32)">
-          <span class="card__num">03</span>
-          <div class="card__media">
-            <svg class="card__car" viewBox="0 0 900 420" aria-hidden="true"><use href="#car-art"/></svg>
-          </div>
-          <div class="card__body">
-            <div class="card__head">
-              <span class="ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <rect x="3.5" y="6" width="17" height="12" rx="2.5"/>
-                  <path d="M8 6v12M12 6v12M16 6v12" opacity=".55"/>
-                </svg>
-              </span>
-              <h3>Тонирование стёкол</h3>
-            </div>
-            <p>Атермальные и керамические плёнки с аккуратным заводским монтажом.</p>
-          </div>
-        </article>
-
-        <article class="card reveal" style="--accent:#F0ABFC;--glow:rgba(240,171,252,.28)">
-          <span class="card__num">04</span>
-          <div class="card__media">
-            <svg class="card__car" viewBox="0 0 900 420" aria-hidden="true"><use href="#car-art"/></svg>
-          </div>
-          <div class="card__body">
-            <div class="card__head">
-              <span class="ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <rect x="3" y="3" width="8" height="8" rx="1.6"/>
-                  <rect x="13" y="3" width="8" height="8" rx="1.6" opacity=".6"/>
-                  <rect x="3" y="13" width="8" height="8" rx="1.6" opacity=".6"/>
-                  <rect x="13" y="13" width="8" height="8" rx="1.6"/>
-                </svg>
-              </span>
-              <h3>Оклейка крыши и деталей</h3>
-            </div>
-            <p>Карбон, «антихром» и точечные акценты, которые меняют силуэт.</p>
-          </div>
-        </article>
-
-        <article class="card reveal" style="--accent:#67E8F9;--glow:rgba(103,232,249,.26)">
-          <span class="card__num">05</span>
-          <div class="card__media">
-            <svg class="card__car" viewBox="0 0 900 420" aria-hidden="true"><use href="#car-art"/></svg>
-          </div>
-          <div class="card__body">
-            <div class="card__head">
-              <span class="ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <path d="M12 3.5 14.2 9l5.8.5-4.4 3.8 1.3 5.7L12 16l-4.9 3 1.3-5.7L4 9.5 9.8 9 12 3.5Z" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <h3>Полировка и керамика</h3>
-            </div>
-            <p>Убираем паутинку и закрепляем глубину цвета защитным составом.</p>
-          </div>
-        </article>
-
-        <article class="card reveal" style="--accent:#A5B4FC;--glow:rgba(165,180,252,.28)">
-          <span class="card__num">06</span>
-          <div class="card__media">
-            <svg class="card__car" viewBox="0 0 900 420" aria-hidden="true"><use href="#car-art"/></svg>
-          </div>
-          <div class="card__body">
-            <div class="card__head">
-              <span class="ico">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <path d="M5 19V9.5A3.5 3.5 0 0 1 8.5 6h7A3.5 3.5 0 0 1 19 9.5V19" stroke-linecap="round"/>
-                  <path d="M5 13h14M9 6V4.5M15 6V4.5" stroke-linecap="round"/>
-                </svg>
-              </span>
-              <h3>Химчистка салона</h3>
-            </div>
-            <p>Глубокая чистка ткани и кожи, деликатные составы и антибактериальная обработка.</p>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= BOOKING ================= -->
-  <section class="section" id="booking">
-    <div class="wrap">
-      <div class="booking reveal">
-        <div class="booking__info">
-          <div class="eyebrow">Обратная связь</div>
-          <h2>Оставьте заявку<br>на оклейку</h2>
-          <p>Подберём плёнку под ваш автомобиль, рассчитаем стоимость и предложим удобное время.</p>
-          <ul class="steps">
-            <li><span>1</span>Оставляете имя, автомобиль и телефон</li>
-            <li><span>2</span>Мастер уточняет задачу и материалы</li>
-            <li><span>3</span>Согласуем дату и забронируем бокс</li>
-          </ul>
+    <main id="main">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero__backdrop" aria-hidden="true">
+          <video
+            class="hero__video hero__video--mobile"
+            data-hero-video="mobile"
+            data-src="assets/video/hero-mobile.mp4"
+            poster="assets/video/hero-mobile-poster.webp"
+            muted
+            loop
+            playsinline
+            preload="none"
+            tabindex="-1"
+            aria-hidden="true"
+          ></video>
+          <div class="hero__scrim"></div>
         </div>
 
-        <div class="form" id="form">
-          <form class="form__fields" novalidate>
-            <div class="field" data-field="name">
-              <label for="name">Ваше имя</label>
-              <input id="name" name="name" type="text" placeholder="Константин" autocomplete="name" required>
-              <div class="field__err">Укажите имя — минимум 2 буквы</div>
+        <button class="hero__video-toggle hero__video-toggle--inline" type="button" data-video-toggle aria-label="Приостановить видео" title="Приостановить видео">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg>
+        </button>
+
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="eyebrow">Детейлинг-центр «Галактика»</p>
+            <h1 id="hero-title">Оклейка, детейлинг и дооснащение в Москве</h1>
+            <p class="hero__mission">Наша миссия - это предоставлять высокое качество, проверенные материалы, сохраняя комфортную стоимость для Вас. У нас Вы платите за услугу ровно столько, сколько она стоит, а не за бренд</p>
+            <div class="hero__actions">
+              <a class="btn" href="#contacts">
+                <span>Бесплатная консультация</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowUpRight"></use></svg>
+              </a>
             </div>
-            <div class="field" data-field="car">
-              <label for="car">Название автомобиля</label>
-              <input id="car" name="car" type="text" placeholder="Porsche 911 Carrera" autocomplete="off" required>
-              <div class="field__err">Напишите марку и модель</div>
+          </div>
+
+          <div class="hero__media">
+            <div class="hero__video-frame">
+              <video
+                class="hero__video hero__video--desktop"
+                data-hero-video="desktop"
+                data-src="assets/video/hero-vertical.mp4"
+                poster="assets/video/hero-vertical-poster.webp"
+                muted
+                loop
+                playsinline
+                preload="none"
+                tabindex="-1"
+                aria-hidden="true"
+              ></video>
+              <div class="hero__video-fade" aria-hidden="true"></div>
+              <button class="hero__video-toggle hero__video-toggle--frame" type="button" data-video-toggle aria-label="Приостановить видео" title="Приостановить видео">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg>
+              </button>
             </div>
-            <div class="field" data-field="phone">
-              <label for="phone">Телефон</label>
-              <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel" required>
-              <div class="field__err">Введите номер полностью</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
+        <div class="container">
+          <header class="section-heading section-heading--split contacts__heading">
+            <div>
+              <p class="eyebrow">Связаться</p>
+              <h2 id="contacts-title">Контакты</h2>
             </div>
-            <button class="btn btn--primary" type="submit">
-              Отправить
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+            <p class="section-lead">Позвоните, напишите в мессенджер или откройте адрес на Яндекс Картах.</p>
+          </header>
+          <div class="contact-cards">
+      <a class="contact-card contact-card--phone" href="tel:+79683824444">
+        <span class="contact-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg></span>
+        <span class="contact-card__body">
+          <span class="contact-card__label">Телефон</span>
+          <span class="contact-card__value">+7 (968) 382-44-44</span>
+        </span>
+        <svg class="icon contact-card__arrow" aria-hidden="true" focusable="false"><use href="#i-arrowUpRight"></use></svg>
+      </a>
+      <a class="contact-card contact-card--telegram" href="https://t.me/GalaticaDetailing" target="_blank" rel="noopener noreferrer">
+        <span class="contact-card__icon" aria-hidden="true"><img src="assets/icons/brand/telegram.svg" alt="" width="24" height="24"></span>
+        <span class="contact-card__body">
+          <span class="contact-card__label">Telegram</span>
+          <span class="contact-card__value">@GalaticaDetailing</span>
+        </span>
+        <svg class="icon contact-card__arrow" aria-hidden="true" focusable="false"><use href="#i-arrowUpRight"></use></svg>
+      </a>
+      <div class="contact-card contact-card--max contact-card--pending" aria-disabled="true">
+        <span class="contact-card__icon" aria-hidden="true"><img src="assets/icons/brand/max.svg" alt="" width="24" height="24"></span>
+        <span class="contact-card__body">
+          <span class="contact-card__label">MAX</span>
+          <span class="contact-card__value">Ссылка скоро появится</span>
+        </span>
+      </div>
+      <div class="contact-card contact-card--whatsapp contact-card--pending" aria-disabled="true">
+        <span class="contact-card__icon" aria-hidden="true"><img src="assets/icons/brand/whatsapp.svg" alt="" width="24" height="24"></span>
+        <span class="contact-card__body">
+          <span class="contact-card__label">WhatsApp</span>
+          <span class="contact-card__value">Ссылка скоро появится</span>
+        </span>
+      </div>
+      <a class="contact-card contact-card--address" href="https://yandex.com/maps/-/CXXimQLF" target="_blank" rel="noopener noreferrer">
+        <span class="contact-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mapPin"></use></svg></span>
+        <span class="contact-card__body">
+          <span class="contact-card__label">Адрес</span>
+          <span class="contact-card__value">Москва, район Богородское, микрорайон 18Б, въезд с ул. Богатырский мост</span>
+        </span>
+        <svg class="icon contact-card__arrow" aria-hidden="true" focusable="false"><use href="#i-arrowUpRight"></use></svg>
+      </a>
+    </div>
+        </div>
+      </section>
+
+      <section class="section services" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <header class="section-heading section-heading--split">
+            <div>
+              <p class="eyebrow">Направления</p>
+              <h2 id="services-title">Услуги</h2>
+            </div>
+            <p class="section-lead">Девять услуг для нового автомобиля: фотографии, цены и подробное описание в каждой карточке.</p>
+          </header>
+          <div class="tabs" role="tablist" aria-label="Подборки услуг" data-tabs>
+          <button class="tab is-active" type="button" role="tab" id="services-tab-new" aria-selected="true" aria-controls="services-panel-new" tabindex="0">Что чаще выбирают для нового авто</button>
+          <button class="tab" type="button" role="tab" id="services-tab-old" aria-selected="false" aria-controls="services-panel-old" tabindex="-1">Что чаще выбирают для авто от 5 лет</button>
+        </div>
+      <div class="tab-panel" id="services-panel-new" role="tabpanel" aria-labelledby="services-tab-new">
+        <ol class="service-list">
+            <li class="service-item" data-service data-service-id="gloss-full">
+        <div class="service-item__media">
+          <span class="service-item__index" aria-hidden="true">01</span>
+          <div class="service-carousel" data-carousel role="group" aria-roledescription="карусель" aria-label="Фото услуги «Оклейка кузова целиком глянцевой антигравийной плёнкой»">
+            <div class="service-carousel__viewport" data-carousel-viewport tabindex="0" role="group" aria-label="Прокрутка фотографий услуги «Оклейка кузова целиком глянцевой антигравийной плёнкой»">
+              <div class="service-carousel__track">
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 1 из 6">
+              <img class="service-carousel__image" src="assets/services/gloss-full/0-1280.webp" srcset="assets/services/gloss-full/0-640.webp 640w, assets/services/gloss-full/0-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Оклейка кузова целиком глянцевой антигравийной плёнкой — фото 1" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 2 из 6">
+              <img class="service-carousel__image" src="assets/services/gloss-full/1-1280.webp" srcset="assets/services/gloss-full/1-640.webp 640w, assets/services/gloss-full/1-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Оклейка кузова целиком глянцевой антигравийной плёнкой — фото 2" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 3 из 6">
+              <img class="service-carousel__image" src="assets/services/gloss-full/2-1280.webp" srcset="assets/services/gloss-full/2-640.webp 640w, assets/services/gloss-full/2-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Оклейка кузова целиком глянцевой антигравийной плёнкой — фото 3" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 4 из 6">
+              <img class="service-carousel__image" src="assets/services/gloss-full/3-1280.webp" srcset="assets/services/gloss-full/3-640.webp 640w, assets/services/gloss-full/3-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Оклейка кузова целиком глянцевой антигравийной плёнкой — фото 4" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 5 из 6">
+              <img class="service-carousel__image" src="assets/services/gloss-full/4-1280.webp" srcset="assets/services/gloss-full/4-640.webp 640w, assets/services/gloss-full/4-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Оклейка кузова целиком глянцевой антигравийной плёнкой — фото 5" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 6 из 6">
+              <img class="service-carousel__image" src="assets/services/gloss-full/5-1280.webp" srcset="assets/services/gloss-full/5-640.webp 640w, assets/services/gloss-full/5-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Оклейка кузова целиком глянцевой антигравийной плёнкой — фото 6" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+              </div>
+            </div>
+            <button class="service-carousel__button service-carousel__button--prev" type="button" data-carousel-prev aria-label="Предыдущее фото услуги «Оклейка кузова целиком глянцевой антигравийной плёнкой»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowLeft"></use></svg>
             </button>
-            <p class="consent">Нажимая «Отправить», вы соглашаетесь на обработку персональных данных.</p>
-          </form>
-
-          <div class="form__success" role="status" aria-live="polite">
-            <div class="ok">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                <path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+            <button class="service-carousel__button service-carousel__button--next" type="button" data-carousel-next aria-label="Следующее фото услуги «Оклейка кузова целиком глянцевой антигравийной плёнкой»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowRight"></use></svg>
+            </button>
+            <div class="service-carousel__dots" role="group" aria-label="Выбор фото">
+              <button class="service-carousel__dot is-active" type="button" tabindex="-1" data-carousel-dot="0" aria-label="Фото 1 из 6" aria-current="true"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="1" aria-label="Фото 2 из 6"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="2" aria-label="Фото 3 из 6"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="3" aria-label="Фото 4 из 6"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="4" aria-label="Фото 5 из 6"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="5" aria-label="Фото 6 из 6"></button>
             </div>
-            <h3>Заявка отправлена</h3>
-            <p>Спасибо! Мастер детейлинг-центра свяжется с вами в течение рабочего дня и уточнит детали.</p>
-            <button class="link" type="button" id="form-again">Отправить ещё одну заявку</button>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= CONTACTS ================= -->
-  <section class="section" id="contacts">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <div class="eyebrow">Контакты</div>
-        <h2>Приезжайте в студию</h2>
-        <p>Работаем по предварительной записи — так каждый автомобиль получает свой бокс и время.</p>
-      </div>
-
-      <div class="contacts">
-        <div class="contact-card reveal">
-          <div class="contact-row">
-            <span class="ico" style="--accent:#A78BFA;--glow:rgba(139,92,246,.3)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h1.2c.6 0 1.1.4 1.3 1l.8 2.6c.2.6 0 1.2-.5 1.6l-1 .8a12 12 0 0 0 5.7 5.7l.8-1c.4-.5 1-.7 1.6-.5l2.6.8c.6.2 1 .7 1 1.3v1.2A2.5 2.5 0 0 1 18.5 20C10.5 20 4 13.5 4 5.5Z" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <div>
-              <div class="lbl">Телефон</div>
-              <div class="val"><a href="tel:+71111111111">+7 (111) 111-11-11</a></div>
-              <div class="hint">Звонки и запись на оклейку</div>
+        <div class="service-item__body">
+          <h3 class="service-item__heading">
+            <button class="service-item__summary" type="button" aria-expanded="false" aria-controls="service-panel-gloss-full">
+              <span class="service-item__title">Оклейка кузова целиком глянцевой антигравийной плёнкой</span>
+              <span class="service-item__price">от 196 000 ₽</span>
+              <span class="service-item__more">
+                <span class="service-item__more-label">Подробнее</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevronDown"></use></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="service-item__panel" id="service-panel-gloss-full" hidden>
+            <ul class="service-benefits" aria-label="Ключевые преимущества">
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span>
+                <span class="service-benefit__label">Защита от сколов</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-droplets"></use></svg></span>
+                <span class="service-benefit__label">Гидрофобный эффект</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"></use></svg></span>
+                <span class="service-benefit__label">Глубина и блеск</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"></use></svg></span>
+                <span class="service-benefit__label">Сохраняет ЛКП</span>
+              </li>
+            </ul>
+            <div class="service-description">
+              <p>Для оклейки вашего автомобиля мы используем материалы с мягким, средним и жёстким топ-слоем. Линейку прозрачной полиуретановой плёнки подбираем, опираясь на цвет вашего ЛКП, для максимальной эффективности и долговечности.</p>
+              <p>Оклейка — это не просто защита, а комплексный подход к уходу за автомобилем.</p>
+              <p>Свойства полиуретановой антигравийной плёнки:</p>
+              <ul><li>Скрывает актуальные риски и микроцарапины (эффект полировки).</li><li>Придаёт глубину, блеск и насыщенность цвету, делая авто визуально дороже.</li><li>Верхний слой (Top Coat) минимизирует риск коррозии, отталкивая химию, соли, реагенты и т. д.</li><li>Гидрофобные свойства: отталкивает влагу, грязь налипает значительно меньше, за счёт чего автомобиль всегда презентабельнее.</li><li>Упрощает процесс мойки и сушки, не позволяет снегу и льду так сильно налипать — опять же из-за гидрофобности.</li><li>Защита кузова от внешних механических воздействий: пескоструй, сколы, лёгкие притёртости.</li><li>Повышает ликвидность автомобиля при продаже за счёт сохранения идеального заводского ЛКП без окрасов.</li></ul>
             </div>
-          </div>
-
-          <div class="contact-row">
-            <span class="ico" style="--accent:#7DD3FC;--glow:rgba(56,189,248,.3)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke-linejoin="round"/>
-                <circle cx="12" cy="10" r="2.6"/>
-              </svg>
-            </span>
-            <div>
-              <div class="lbl">Адрес</div>
-              <div class="val">Москва, Красная площадь, д. 1</div>
-              <div class="hint">Въезд в бокс — по записи</div>
-            </div>
-          </div>
-
-          <div class="contact-row">
-            <span class="ico" style="--accent:#C084FC;--glow:rgba(192,132,252,.3)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <circle cx="12" cy="12" r="8.5"/>
-                <path d="M12 7.5V12l3 2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <div>
-              <div class="lbl">Режим работы</div>
-              <div class="val">Ежедневно, по записи</div>
-              <div class="hint">Согласуем удобное окно при заявке</div>
-            </div>
-          </div>
-
-          <a class="btn btn--primary" href="#booking" style="margin-top:auto">
-            Записаться в детейлинг-центр
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
-
-        <div class="map reveal" aria-label="Схема расположения студии">
-          <div class="map__grid"></div>
-          <span class="map__road" style="left:-20%;top:58%;width:150%;height:46px;transform:rotate(-13deg)"></span>
-          <span class="map__road" style="left:53%;top:-25%;width:26px;height:160%;transform:rotate(7deg)"></span>
-          <span class="map__block" style="left:7%;top:12%;width:26%;height:24%"></span>
-          <span class="map__block" style="left:11%;top:68%;width:19%;height:19%"></span>
-          <span class="map__block" style="left:66%;top:62%;width:23%;height:20%"></span>
-          <span class="map__block" style="left:73%;top:9%;width:15%;height:17%"></span>
-
-          <svg class="map__route" viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M-20 296 C 110 292 150 226 252 206 C 322 192 350 168 372 150"
-                  fill="none" stroke="url(#routeGrad)" stroke-width="2.4"
-                  stroke-linecap="round" stroke-dasharray="2 9" opacity=".85"/>
-            <defs>
-              <linearGradient id="routeGrad" x1="0" y1="1" x2="1" y2="0">
-                <stop stop-color="rgba(125,211,252,.15)"/>
-                <stop offset="1" stop-color="#C4B5FD"/>
-              </linearGradient>
-            </defs>
-          </svg>
-
-          <div class="map__pin">
-            <span class="ring"></span>
-            <span class="dot"></span>
-          </div>
-
-          <div class="map__label">
-            <div>Красная площадь, д. 1<span>Москва · VIP ДЕТЕЙЛИНГ</span></div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="1.8" aria-hidden="true">
-              <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
           </div>
         </div>
+      </li>
+            <li class="service-item" data-service data-service-id="matte-full">
+        <div class="service-item__media">
+          <span class="service-item__index" aria-hidden="true">02</span>
+          <div class="service-carousel" data-carousel role="group" aria-roledescription="карусель" aria-label="Фото услуги «Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой»">
+            <div class="service-carousel__viewport" data-carousel-viewport tabindex="0" role="group" aria-label="Прокрутка фотографий услуги «Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой»">
+              <div class="service-carousel__track">
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 1 из 10">
+              <img class="service-carousel__image" src="assets/services/matte-full/0-1280.webp" srcset="assets/services/matte-full/0-640.webp 640w, assets/services/matte-full/0-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой — фото 1" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 2 из 10">
+              <img class="service-carousel__image" src="assets/services/matte-full/1-1280.webp" srcset="assets/services/matte-full/1-640.webp 640w, assets/services/matte-full/1-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой — фото 2" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 3 из 10">
+              <img class="service-carousel__image" src="assets/services/matte-full/2-1280.webp" srcset="assets/services/matte-full/2-640.webp 640w, assets/services/matte-full/2-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой — фото 3" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 4 из 10">
+              <img class="service-carousel__image" src="assets/services/matte-full/3-1280.webp" srcset="assets/services/matte-full/3-640.webp 640w, assets/services/matte-full/3-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой — фото 4" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 5 из 10">
+              <img class="service-carousel__image" src="assets/services/matte-full/4-853.webp" srcset="assets/services/matte-full/4-640.webp 640w, assets/services/matte-full/4-853.webp 853w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="853" height="853" alt="Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой — фото 5" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 6 из 10">
+              <img class="service-carousel__image" src="assets/services/matte-full/5-853.webp" srcset="assets/services/matte-full/5-640.webp 640w, assets/services/matte-full/5-853.webp 853w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="853" height="853" alt="Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой — фото 6" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 7 из 10">
+              <img class="service-carousel__image" src="assets/services/matte-full/6-1280.webp" srcset="assets/services/matte-full/6-640.webp 360w, assets/services/matte-full/6-1280.webp 720w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="720" height="1280" alt="Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой — фото 7" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 8 из 10">
+              <img class="service-carousel__image" src="assets/services/matte-full/7-1280.webp" srcset="assets/services/matte-full/7-640.webp 360w, assets/services/matte-full/7-1280.webp 720w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="720" height="1280" alt="Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой — фото 8" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 9 из 10">
+              <img class="service-carousel__image" src="assets/services/matte-full/8-719.webp" srcset="assets/services/matte-full/8-640.webp 640w, assets/services/matte-full/8-719.webp 719w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="719" height="719" alt="Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой — фото 9" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 10 из 10">
+              <img class="service-carousel__image" src="assets/services/matte-full/9-719.webp" srcset="assets/services/matte-full/9-640.webp 640w, assets/services/matte-full/9-719.webp 719w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="719" height="719" alt="Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой — фото 10" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+              </div>
+            </div>
+            <button class="service-carousel__button service-carousel__button--prev" type="button" data-carousel-prev aria-label="Предыдущее фото услуги «Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowLeft"></use></svg>
+            </button>
+            <button class="service-carousel__button service-carousel__button--next" type="button" data-carousel-next aria-label="Следующее фото услуги «Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowRight"></use></svg>
+            </button>
+            <div class="service-carousel__dots" role="group" aria-label="Выбор фото">
+              <button class="service-carousel__dot is-active" type="button" tabindex="-1" data-carousel-dot="0" aria-label="Фото 1 из 10" aria-current="true"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="1" aria-label="Фото 2 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="2" aria-label="Фото 3 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="3" aria-label="Фото 4 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="4" aria-label="Фото 5 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="5" aria-label="Фото 6 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="6" aria-label="Фото 7 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="7" aria-label="Фото 8 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="8" aria-label="Фото 9 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="9" aria-label="Фото 10 из 10"></button>
+            </div>
+          </div>
+        </div>
+        <div class="service-item__body">
+          <h3 class="service-item__heading">
+            <button class="service-item__summary" type="button" aria-expanded="false" aria-controls="service-panel-matte-full">
+              <span class="service-item__title">Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой</span>
+              <span class="service-item__price">от 223 000 ₽</span>
+              <span class="service-item__more">
+                <span class="service-item__more-label">Подробнее</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevronDown"></use></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="service-item__panel" id="service-panel-matte-full" hidden>
+            <ul class="service-benefits" aria-label="Ключевые преимущества">
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span>
+                <span class="service-benefit__label">Защита от сколов</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-droplets"></use></svg></span>
+                <span class="service-benefit__label">Гидрофобный эффект</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"></use></svg></span>
+                <span class="service-benefit__label">Бархатная фактура</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"></use></svg></span>
+                <span class="service-benefit__label">Сохраняет ЛКП</span>
+              </li>
+            </ul>
+            <div class="service-description">
+              <p>Матовая плёнка придаст родному цвету кузова бархатный матовый оттенок и подчеркнёт острые грани.</p>
+              <p>Для оклейки вашего автомобиля мы подбираем линейку матового материала, опираясь на цвет вашего ЛКП и желаемый результат. Это нужно для максимальной эффективности, долговечности и стопроцентного совпадения ваших ожиданий с реальностью.</p>
+              <p>Оклейка — это не просто защита, а комплексный подход к уходу за автомобилем.</p>
+              <p>Свойства полиуретановой антигравийной плёнки:</p>
+              <ul><li>Скрывает актуальные риски и микроцарапины (эффект полировки).</li><li>Придаёт глубину и насыщенность цвету, делая авто визуально дороже.</li><li>Верхний слой (Top Coat) минимизирует риск коррозии, отталкивая химию, соли, реагенты и т. д.</li><li>Гидрофобные свойства: отталкивает влагу, грязь налипает значительно меньше, за счёт чего автомобиль всегда презентабельнее.</li><li>Упрощает процесс мойки и сушки, не позволяет снегу и льду так сильно налипать — опять же из-за гидрофобности.</li><li>Защита кузова от внешних механических воздействий: пескоструй, сколы, лёгкие притёртости.</li><li>Повышает ликвидность автомобиля при продаже за счёт сохранения идеального заводского ЛКП без окрасов.</li></ul>
+            </div>
+          </div>
+        </div>
+      </li>
+            <li class="service-item" data-service data-service-id="color-full">
+        <div class="service-item__media">
+          <span class="service-item__index" aria-hidden="true">03</span>
+          <div class="service-carousel" data-carousel role="group" aria-roledescription="карусель" aria-label="Фото услуги «Оклейка кузова целиком цветной антигравийной плёнкой»">
+            <div class="service-carousel__viewport" data-carousel-viewport tabindex="0" role="group" aria-label="Прокрутка фотографий услуги «Оклейка кузова целиком цветной антигравийной плёнкой»">
+              <div class="service-carousel__track">
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 1 из 9">
+              <img class="service-carousel__image" src="assets/services/color-full/0-1280.webp" srcset="assets/services/color-full/0-640.webp 360w, assets/services/color-full/0-1280.webp 720w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="720" height="1280" alt="Оклейка кузова целиком цветной антигравийной плёнкой — фото 1" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 2 из 9">
+              <img class="service-carousel__image" src="assets/services/color-full/1-1280.webp" srcset="assets/services/color-full/1-640.webp 360w, assets/services/color-full/1-1280.webp 720w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="720" height="1280" alt="Оклейка кузова целиком цветной антигравийной плёнкой — фото 2" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 3 из 9">
+              <img class="service-carousel__image" src="assets/services/color-full/2-1280.webp" srcset="assets/services/color-full/2-640.webp 360w, assets/services/color-full/2-1280.webp 720w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="720" height="1280" alt="Оклейка кузова целиком цветной антигравийной плёнкой — фото 3" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 4 из 9">
+              <img class="service-carousel__image" src="assets/services/color-full/3-1280.webp" srcset="assets/services/color-full/3-640.webp 360w, assets/services/color-full/3-1280.webp 720w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="720" height="1280" alt="Оклейка кузова целиком цветной антигравийной плёнкой — фото 4" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 5 из 9">
+              <img class="service-carousel__image" src="assets/services/color-full/4-1280.webp" srcset="assets/services/color-full/4-640.webp 640w, assets/services/color-full/4-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Оклейка кузова целиком цветной антигравийной плёнкой — фото 5" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 6 из 9">
+              <img class="service-carousel__image" src="assets/services/color-full/5-1280.webp" srcset="assets/services/color-full/5-640.webp 640w, assets/services/color-full/5-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Оклейка кузова целиком цветной антигравийной плёнкой — фото 6" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 7 из 9">
+              <img class="service-carousel__image" src="assets/services/color-full/6-1280.webp" srcset="assets/services/color-full/6-640.webp 640w, assets/services/color-full/6-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Оклейка кузова целиком цветной антигравийной плёнкой — фото 7" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 8 из 9">
+              <img class="service-carousel__image" src="assets/services/color-full/7-1280.webp" srcset="assets/services/color-full/7-640.webp 480w, assets/services/color-full/7-1280.webp 960w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="960" height="1280" alt="Оклейка кузова целиком цветной антигравийной плёнкой — фото 8" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 9 из 9">
+              <img class="service-carousel__image" src="assets/services/color-full/8-1280.webp" srcset="assets/services/color-full/8-640.webp 360w, assets/services/color-full/8-1280.webp 720w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="720" height="1280" alt="Оклейка кузова целиком цветной антигравийной плёнкой — фото 9" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+              </div>
+            </div>
+            <button class="service-carousel__button service-carousel__button--prev" type="button" data-carousel-prev aria-label="Предыдущее фото услуги «Оклейка кузова целиком цветной антигравийной плёнкой»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowLeft"></use></svg>
+            </button>
+            <button class="service-carousel__button service-carousel__button--next" type="button" data-carousel-next aria-label="Следующее фото услуги «Оклейка кузова целиком цветной антигравийной плёнкой»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowRight"></use></svg>
+            </button>
+            <div class="service-carousel__dots" role="group" aria-label="Выбор фото">
+              <button class="service-carousel__dot is-active" type="button" tabindex="-1" data-carousel-dot="0" aria-label="Фото 1 из 9" aria-current="true"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="1" aria-label="Фото 2 из 9"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="2" aria-label="Фото 3 из 9"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="3" aria-label="Фото 4 из 9"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="4" aria-label="Фото 5 из 9"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="5" aria-label="Фото 6 из 9"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="6" aria-label="Фото 7 из 9"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="7" aria-label="Фото 8 из 9"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="8" aria-label="Фото 9 из 9"></button>
+            </div>
+          </div>
+        </div>
+        <div class="service-item__body">
+          <h3 class="service-item__heading">
+            <button class="service-item__summary" type="button" aria-expanded="false" aria-controls="service-panel-color-full">
+              <span class="service-item__title">Оклейка кузова целиком цветной антигравийной плёнкой</span>
+              <span class="service-item__price">от 255 000 ₽</span>
+              <span class="service-item__more">
+                <span class="service-item__more-label">Подробнее</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevronDown"></use></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="service-item__panel" id="service-panel-color-full" hidden>
+            <ul class="service-benefits" aria-label="Ключевые преимущества">
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-palette"></use></svg></span>
+                <span class="service-benefit__label">Смена цвета</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+                <span class="service-benefit__label">Самовосстановление</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span>
+                <span class="service-benefit__label">Защита от сколов</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-droplets"></use></svg></span>
+                <span class="service-benefit__label">Гидрофобный эффект</span>
+              </li>
+            </ul>
+            <div class="service-description">
+              <p>Полиуретановая цветная плёнка позволяет не только сменить цвет кузова, но и получить все преимущества защитной плёнки:</p>
+              <ul><li>Имеет эффект самозаживления от тепла: мелкие риски и царапины затягиваются под солнцем.</li><li>Имеет гидрофобные свойства: отталкивает влагу, грязь, лёд и снег меньше налипают, упрощается процесс мойки.</li><li>Защищает кузов от внешних воздействий: притёртостей, сколов, пескоструя, химии и реагентов.</li><li>Минимизирует риск коррозии.</li><li>Даёт автомобилю глубокий интересный цвет, которого зачастую не добиться при покраске, и позволяет выделиться в потоке.</li></ul>
+            </div>
+          </div>
+        </div>
+      </li>
+            <li class="service-item" data-service data-service-id="risk-zones">
+        <div class="service-item__media">
+          <span class="service-item__index" aria-hidden="true">04</span>
+          <div class="service-carousel" data-carousel role="group" aria-roledescription="карусель" aria-label="Фото услуги «Оклейка зон риска антигравийной плёнкой»">
+            <div class="service-carousel__viewport" data-carousel-viewport tabindex="0" role="group" aria-label="Прокрутка фотографий услуги «Оклейка зон риска антигравийной плёнкой»">
+              <div class="service-carousel__track">
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 1 из 10">
+              <img class="service-carousel__image" src="assets/services/risk-zones/0-717.webp" srcset="assets/services/risk-zones/0-640.webp 640w, assets/services/risk-zones/0-717.webp 717w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="717" height="717" alt="Оклейка зон риска антигравийной плёнкой — фото 1" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 2 из 10">
+              <img class="service-carousel__image" src="assets/services/risk-zones/1-719.webp" srcset="assets/services/risk-zones/1-640.webp 640w, assets/services/risk-zones/1-719.webp 719w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="719" height="719" alt="Оклейка зон риска антигравийной плёнкой — фото 2" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 3 из 10">
+              <img class="service-carousel__image" src="assets/services/risk-zones/2-719.webp" srcset="assets/services/risk-zones/2-640.webp 640w, assets/services/risk-zones/2-719.webp 719w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="719" height="719" alt="Оклейка зон риска антигравийной плёнкой — фото 3" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 4 из 10">
+              <img class="service-carousel__image" src="assets/services/risk-zones/3-719.webp" srcset="assets/services/risk-zones/3-640.webp 640w, assets/services/risk-zones/3-719.webp 719w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="719" height="719" alt="Оклейка зон риска антигравийной плёнкой — фото 4" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 5 из 10">
+              <img class="service-carousel__image" src="assets/services/risk-zones/4-1280.webp" srcset="assets/services/risk-zones/4-640.webp 640w, assets/services/risk-zones/4-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Оклейка зон риска антигравийной плёнкой — фото 5" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 6 из 10">
+              <img class="service-carousel__image" src="assets/services/risk-zones/5-853.webp" srcset="assets/services/risk-zones/5-640.webp 640w, assets/services/risk-zones/5-853.webp 853w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="853" height="853" alt="Оклейка зон риска антигравийной плёнкой — фото 6" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 7 из 10">
+              <img class="service-carousel__image" src="assets/services/risk-zones/6-853.webp" srcset="assets/services/risk-zones/6-640.webp 640w, assets/services/risk-zones/6-853.webp 853w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="853" height="853" alt="Оклейка зон риска антигравийной плёнкой — фото 7" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 8 из 10">
+              <img class="service-carousel__image" src="assets/services/risk-zones/7-1280.webp" srcset="assets/services/risk-zones/7-640.webp 640w, assets/services/risk-zones/7-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Оклейка зон риска антигравийной плёнкой — фото 8" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 9 из 10">
+              <img class="service-carousel__image" src="assets/services/risk-zones/8-1279.webp" srcset="assets/services/risk-zones/8-640.webp 640w, assets/services/risk-zones/8-1279.webp 1279w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1279" height="1279" alt="Оклейка зон риска антигравийной плёнкой — фото 9" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 10 из 10">
+              <img class="service-carousel__image" src="assets/services/risk-zones/9-1280.webp" srcset="assets/services/risk-zones/9-640.webp 640w, assets/services/risk-zones/9-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Оклейка зон риска антигравийной плёнкой — фото 10" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+              </div>
+            </div>
+            <button class="service-carousel__button service-carousel__button--prev" type="button" data-carousel-prev aria-label="Предыдущее фото услуги «Оклейка зон риска антигравийной плёнкой»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowLeft"></use></svg>
+            </button>
+            <button class="service-carousel__button service-carousel__button--next" type="button" data-carousel-next aria-label="Следующее фото услуги «Оклейка зон риска антигравийной плёнкой»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowRight"></use></svg>
+            </button>
+            <div class="service-carousel__dots" role="group" aria-label="Выбор фото">
+              <button class="service-carousel__dot is-active" type="button" tabindex="-1" data-carousel-dot="0" aria-label="Фото 1 из 10" aria-current="true"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="1" aria-label="Фото 2 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="2" aria-label="Фото 3 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="3" aria-label="Фото 4 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="4" aria-label="Фото 5 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="5" aria-label="Фото 6 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="6" aria-label="Фото 7 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="7" aria-label="Фото 8 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="8" aria-label="Фото 9 из 10"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="9" aria-label="Фото 10 из 10"></button>
+            </div>
+          </div>
+        </div>
+        <div class="service-item__body">
+          <h3 class="service-item__heading">
+            <button class="service-item__summary" type="button" aria-expanded="false" aria-controls="service-panel-risk-zones">
+              <span class="service-item__title">Оклейка зон риска антигравийной плёнкой</span>
+              <span class="service-item__price">от 64 000 ₽</span>
+              <span class="service-item__more">
+                <span class="service-item__more-label">Подробнее</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevronDown"></use></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="service-item__panel" id="service-panel-risk-zones" hidden>
+            <ul class="service-benefits" aria-label="Ключевые преимущества">
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span>
+                <span class="service-benefit__label">Защита зон риска</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"></use></svg></span>
+                <span class="service-benefit__label">Капот, бампер, крылья</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-droplets"></use></svg></span>
+                <span class="service-benefit__label">Гидрофобный эффект</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"></use></svg></span>
+                <span class="service-benefit__label">Сохраняет ЛКП</span>
+              </li>
+            </ul>
+            <div class="service-description">
+              <p>Комплекс защиты зон риска — это минимальный рекомендуемый пакет защиты автомобиля, который включает наиболее уязвимые зоны, подверженные внешним воздействиям при эксплуатации:</p>
+              <ul><li>Бампер</li><li>Капот</li><li>Передние крылья</li><li>Зеркала</li><li>Стойки лобового стекла</li><li>Полоса на крышу</li><li>Зона под ручками (или сами ручки, если они выдвижные)</li></ul>
+              <p>Оклейка — это не просто защита, а комплексный подход к уходу за автомобилем.</p>
+              <p>Свойства полиуретановой антигравийной плёнки:</p>
+              <ul><li>Скрывает актуальные риски и микроцарапины (эффект полировки).</li><li>Придаёт глубину, блеск и насыщенность цвету, делая авто визуально дороже.</li><li>Верхний слой (Top Coat) минимизирует риск коррозии, отталкивая химию, соли, реагенты и т. д.</li><li>Гидрофобные свойства: отталкивает влагу, грязь налипает значительно меньше, за счёт чего автомобиль всегда презентабельнее.</li><li>Упрощает процесс мойки и сушки, не позволяет снегу и льду так сильно налипать — опять же из-за гидрофобности.</li><li>Защита кузова от внешних механических воздействий: пескоструй, сколы, лёгкие притёртости.</li><li>Повышает ликвидность автомобиля при продаже за счёт сохранения идеального заводского ЛКП без окрасов.</li></ul>
+            </div>
+          </div>
+        </div>
+      </li>
+            <li class="service-item" data-service data-service-id="sound-insulation">
+        <div class="service-item__media">
+          <span class="service-item__index" aria-hidden="true">05</span>
+          <div class="service-carousel" data-carousel role="group" aria-roledescription="карусель" aria-label="Фото услуги «Шумоизоляция»">
+            <div class="service-carousel__viewport" data-carousel-viewport tabindex="0" role="group" aria-label="Прокрутка фотографий услуги «Шумоизоляция»">
+              <div class="service-carousel__track">
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 1 из 7">
+              <img class="service-carousel__image" src="assets/services/sound-insulation/0-719.webp" srcset="assets/services/sound-insulation/0-640.webp 640w, assets/services/sound-insulation/0-719.webp 719w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="719" height="719" alt="Шумоизоляция — фото 1" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 2 из 7">
+              <img class="service-carousel__image" src="assets/services/sound-insulation/1-1078.webp" srcset="assets/services/sound-insulation/1-640.webp 640w, assets/services/sound-insulation/1-1078.webp 1078w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1078" height="1077" alt="Шумоизоляция — фото 2" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 3 из 7">
+              <img class="service-carousel__image" src="assets/services/sound-insulation/2-1279.webp" srcset="assets/services/sound-insulation/2-640.webp 640w, assets/services/sound-insulation/2-1279.webp 1279w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1279" height="1279" alt="Шумоизоляция — фото 3" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 4 из 7">
+              <img class="service-carousel__image" src="assets/services/sound-insulation/3-1280.webp" srcset="assets/services/sound-insulation/3-640.webp 640w, assets/services/sound-insulation/3-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Шумоизоляция — фото 4" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 5 из 7">
+              <img class="service-carousel__image" src="assets/services/sound-insulation/4-960.webp" srcset="assets/services/sound-insulation/4-640.webp 640w, assets/services/sound-insulation/4-960.webp 960w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="960" height="960" alt="Шумоизоляция — фото 5" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 6 из 7">
+              <img class="service-carousel__image" src="assets/services/sound-insulation/5-720.webp" srcset="assets/services/sound-insulation/5-640.webp 640w, assets/services/sound-insulation/5-720.webp 720w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="720" height="720" alt="Шумоизоляция — фото 6" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 7 из 7">
+              <img class="service-carousel__image" src="assets/services/sound-insulation/6-1280.webp" srcset="assets/services/sound-insulation/6-640.webp 640w, assets/services/sound-insulation/6-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Шумоизоляция — фото 7" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+              </div>
+            </div>
+            <button class="service-carousel__button service-carousel__button--prev" type="button" data-carousel-prev aria-label="Предыдущее фото услуги «Шумоизоляция»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowLeft"></use></svg>
+            </button>
+            <button class="service-carousel__button service-carousel__button--next" type="button" data-carousel-next aria-label="Следующее фото услуги «Шумоизоляция»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowRight"></use></svg>
+            </button>
+            <div class="service-carousel__dots" role="group" aria-label="Выбор фото">
+              <button class="service-carousel__dot is-active" type="button" tabindex="-1" data-carousel-dot="0" aria-label="Фото 1 из 7" aria-current="true"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="1" aria-label="Фото 2 из 7"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="2" aria-label="Фото 3 из 7"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="3" aria-label="Фото 4 из 7"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="4" aria-label="Фото 5 из 7"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="5" aria-label="Фото 6 из 7"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="6" aria-label="Фото 7 из 7"></button>
+            </div>
+          </div>
+        </div>
+        <div class="service-item__body">
+          <h3 class="service-item__heading">
+            <button class="service-item__summary" type="button" aria-expanded="false" aria-controls="service-panel-sound-insulation">
+              <span class="service-item__title">Шумоизоляция</span>
+              <span class="service-item__price">от 25 000 ₽</span>
+              <span class="service-item__more">
+                <span class="service-item__more-label">Подробнее</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevronDown"></use></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="service-item__panel" id="service-panel-sound-insulation" hidden>
+            <ul class="service-benefits" aria-label="Ключевые преимущества">
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quiet"></use></svg></span>
+                <span class="service-benefit__label">Тишина в салоне</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wave"></use></svg></span>
+                <span class="service-benefit__label">Меньше вибраций</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-music"></use></svg></span>
+                <span class="service-benefit__label">Объёмнее звук</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-feather"></use></svg></span>
+                <span class="service-benefit__label">Без перегруза веса</span>
+              </li>
+            </ul>
+            <div class="service-description">
+              <p>Шумоизоляция — это в первую очередь повышение вашего комфорта при передвижении на автомобиле.</p>
+              <p>В основе используем материал бренда ComfortMat, линейку Aerospace.</p>
+              <p>Материал обладает следующими свойствами:</p>
+              <ul><li>Снижение внешних шумов.</li><li>Снижение вибраций.</li><li>Антикоррозионные свойства: материал обладает ингибитором коррозии.</li><li>Делает звучание штатной музыки объёмнее и интереснее.</li><li>Автомобиль становится безопаснее при боковом столкновении за счёт повышения жёсткости дверей из-за «слоенной» конструкции шумоизоляции.</li><li>Элементы салона станут сидеть плотнее, за счёт чего уменьшится количество скрипов.</li></ul>
+              <p>Все комплексы сформированы так, чтобы не перегружать вес автомобиля, чтобы элементы салона защёлкивались корректно на свои места, а риск провисания дверных петель был минимальным.</p>
+            </div>
+          </div>
+        </div>
+      </li>
+            <li class="service-item" data-service data-service-id="anti-chrome">
+        <div class="service-item__media">
+          <span class="service-item__index" aria-hidden="true">06</span>
+          <div class="service-carousel" data-carousel role="group" aria-roledescription="карусель" aria-label="Фото услуги «Антихром»">
+            <div class="service-carousel__viewport" data-carousel-viewport tabindex="0" role="group" aria-label="Прокрутка фотографий услуги «Антихром»">
+              <div class="service-carousel__track">
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 1 из 4">
+              <img class="service-carousel__image" src="assets/services/anti-chrome/0-1279.webp" srcset="assets/services/anti-chrome/0-640.webp 640w, assets/services/anti-chrome/0-1279.webp 1279w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1279" height="1279" alt="Антихром — фото 1" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 2 из 4">
+              <img class="service-carousel__image" src="assets/services/anti-chrome/1-1279.webp" srcset="assets/services/anti-chrome/1-640.webp 640w, assets/services/anti-chrome/1-1279.webp 1279w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1279" height="1279" alt="Антихром — фото 2" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 3 из 4">
+              <img class="service-carousel__image" src="assets/services/anti-chrome/2-1280.webp" srcset="assets/services/anti-chrome/2-640.webp 640w, assets/services/anti-chrome/2-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Антихром — фото 3" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 4 из 4">
+              <img class="service-carousel__image" src="assets/services/anti-chrome/3-1280.webp" srcset="assets/services/anti-chrome/3-640.webp 640w, assets/services/anti-chrome/3-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Антихром — фото 4" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+              </div>
+            </div>
+            <button class="service-carousel__button service-carousel__button--prev" type="button" data-carousel-prev aria-label="Предыдущее фото услуги «Антихром»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowLeft"></use></svg>
+            </button>
+            <button class="service-carousel__button service-carousel__button--next" type="button" data-carousel-next aria-label="Следующее фото услуги «Антихром»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowRight"></use></svg>
+            </button>
+            <div class="service-carousel__dots" role="group" aria-label="Выбор фото">
+              <button class="service-carousel__dot is-active" type="button" tabindex="-1" data-carousel-dot="0" aria-label="Фото 1 из 4" aria-current="true"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="1" aria-label="Фото 2 из 4"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="2" aria-label="Фото 3 из 4"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="3" aria-label="Фото 4 из 4"></button>
+            </div>
+          </div>
+        </div>
+        <div class="service-item__body">
+          <h3 class="service-item__heading">
+            <button class="service-item__summary" type="button" aria-expanded="false" aria-controls="service-panel-anti-chrome">
+              <span class="service-item__title">Антихром</span>
+              <span class="service-item__price">от 8 000 ₽</span>
+              <span class="service-item__more">
+                <span class="service-item__more-label">Подробнее</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevronDown"></use></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="service-item__panel" id="service-panel-anti-chrome" hidden>
+            <ul class="service-benefits" aria-label="Ключевые преимущества">
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-palette"></use></svg></span>
+                <span class="service-benefit__label">Стиль под вас</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"></use></svg></span>
+                <span class="service-benefit__label">Чёрный глянец</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span>
+                <span class="service-benefit__label">Защита от коррозии</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"></use></svg></span>
+                <span class="service-benefit__label">Плёнка или окрас</span>
+              </li>
+            </ul>
+            <div class="service-description">
+              <p>Комплекс смены цвета хромированных накладок автомобиля (чаще всего на чёрный глянец) путём оклейки виниловой плёнкой KPMF или полноценной окраской с предварительным вытравливанием хрома в нашем малярном цехе.</p>
+              <p>Позволяет стилизовать автомобиль под ваши вкусовые предпочтения и минимизировать риск коррозии на хромированных элементах.</p>
+            </div>
+          </div>
+        </div>
+      </li>
+            <li class="service-item" data-service data-service-id="soft-close">
+        <div class="service-item__media">
+          <span class="service-item__index" aria-hidden="true">07</span>
+          <div class="service-carousel" data-carousel role="group" aria-roledescription="карусель" aria-label="Фото услуги «Установка доводчиков»">
+            <div class="service-carousel__viewport" data-carousel-viewport tabindex="0" role="group" aria-label="Прокрутка фотографий услуги «Установка доводчиков»">
+              <div class="service-carousel__track">
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 1 из 6">
+              <img class="service-carousel__image" src="assets/services/soft-close/0-1279.webp" srcset="assets/services/soft-close/0-640.webp 640w, assets/services/soft-close/0-1279.webp 1279w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1279" height="1279" alt="Установка доводчиков — фото 1" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 2 из 6">
+              <img class="service-carousel__image" src="assets/services/soft-close/1-1279.webp" srcset="assets/services/soft-close/1-640.webp 640w, assets/services/soft-close/1-1279.webp 1279w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1279" height="1279" alt="Установка доводчиков — фото 2" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 3 из 6">
+              <img class="service-carousel__image" src="assets/services/soft-close/2-1280.webp" srcset="assets/services/soft-close/2-640.webp 640w, assets/services/soft-close/2-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Установка доводчиков — фото 3" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 4 из 6">
+              <img class="service-carousel__image" src="assets/services/soft-close/3-853.webp" srcset="assets/services/soft-close/3-640.webp 640w, assets/services/soft-close/3-853.webp 853w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="853" height="853" alt="Установка доводчиков — фото 4" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 5 из 6">
+              <img class="service-carousel__image" src="assets/services/soft-close/4-853.webp" srcset="assets/services/soft-close/4-640.webp 640w, assets/services/soft-close/4-853.webp 853w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="853" height="853" alt="Установка доводчиков — фото 5" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 6 из 6">
+              <img class="service-carousel__image" src="assets/services/soft-close/5-1067.webp" srcset="assets/services/soft-close/5-640.webp 640w, assets/services/soft-close/5-1067.webp 1067w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1067" height="1067" alt="Установка доводчиков — фото 6" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+              </div>
+            </div>
+            <button class="service-carousel__button service-carousel__button--prev" type="button" data-carousel-prev aria-label="Предыдущее фото услуги «Установка доводчиков»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowLeft"></use></svg>
+            </button>
+            <button class="service-carousel__button service-carousel__button--next" type="button" data-carousel-next aria-label="Следующее фото услуги «Установка доводчиков»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowRight"></use></svg>
+            </button>
+            <div class="service-carousel__dots" role="group" aria-label="Выбор фото">
+              <button class="service-carousel__dot is-active" type="button" tabindex="-1" data-carousel-dot="0" aria-label="Фото 1 из 6" aria-current="true"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="1" aria-label="Фото 2 из 6"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="2" aria-label="Фото 3 из 6"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="3" aria-label="Фото 4 из 6"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="4" aria-label="Фото 5 из 6"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="5" aria-label="Фото 6 из 6"></button>
+            </div>
+          </div>
+        </div>
+        <div class="service-item__body">
+          <h3 class="service-item__heading">
+            <button class="service-item__summary" type="button" aria-expanded="false" aria-controls="service-panel-soft-close">
+              <span class="service-item__title">Установка доводчиков</span>
+              <span class="service-item__price">от 110 000 ₽</span>
+              <span class="service-item__more">
+                <span class="service-item__more-label">Подробнее</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevronDown"></use></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="service-item__panel" id="service-panel-soft-close" hidden>
+            <ul class="service-benefits" aria-label="Ключевые преимущества">
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg></span>
+                <span class="service-benefit__label">Штатный замок</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-badgeCheck"></use></svg></span>
+                <span class="service-benefit__label">Дилерская гарантия</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-door"></use></svg></span>
+                <span class="service-benefit__label">Комфорт закрытия</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg></span>
+                <span class="service-benefit__label">Срок службы петель</span>
+              </li>
+            </ul>
+            <div class="service-description">
+              <p>Мы дорабатываем штатный замок механизмом доведения, а не меняем полностью комплект замков на неоригинальные китайские.</p>
+              <p>Это позволяет сохранить дилерскую гарантию и визуально оставить всё в штатном виде. Такой способ установки считается самым надёжным и долговечным.</p>
+              <p>Что даёт данная услуга:</p>
+              <ul><li>Повышает комфорт при пользовании дверями.</li><li>Позволяет двери закрываться плотнее, что повышает её герметичность.</li><li>Продлевает срок службы дверных петель за счёт отсутствия хлопков.</li></ul>
+            </div>
+          </div>
+        </div>
+      </li>
+            <li class="service-item" data-service data-service-id="windshield-armor">
+        <div class="service-item__media">
+          <span class="service-item__index" aria-hidden="true">08</span>
+          <div class="service-carousel" data-carousel role="group" aria-roledescription="карусель" aria-label="Фото услуги «Бронирование лобового стекла»">
+            <div class="service-carousel__viewport" data-carousel-viewport tabindex="0" role="group" aria-label="Прокрутка фотографий услуги «Бронирование лобового стекла»">
+              <div class="service-carousel__track">
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 1 из 3">
+              <img class="service-carousel__image" src="assets/services/windshield-armor/0-1280.webp" srcset="assets/services/windshield-armor/0-640.webp 640w, assets/services/windshield-armor/0-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Бронирование лобового стекла — фото 1" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 2 из 3">
+              <img class="service-carousel__image" src="assets/services/windshield-armor/1-1280.webp" srcset="assets/services/windshield-armor/1-640.webp 640w, assets/services/windshield-armor/1-1280.webp 1279w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1279" height="1280" alt="Бронирование лобового стекла — фото 2" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 3 из 3">
+              <img class="service-carousel__image" src="assets/services/windshield-armor/2-1280.webp" srcset="assets/services/windshield-armor/2-640.webp 640w, assets/services/windshield-armor/2-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Бронирование лобового стекла — фото 3" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+              </div>
+            </div>
+            <button class="service-carousel__button service-carousel__button--prev" type="button" data-carousel-prev aria-label="Предыдущее фото услуги «Бронирование лобового стекла»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowLeft"></use></svg>
+            </button>
+            <button class="service-carousel__button service-carousel__button--next" type="button" data-carousel-next aria-label="Следующее фото услуги «Бронирование лобового стекла»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowRight"></use></svg>
+            </button>
+            <div class="service-carousel__dots" role="group" aria-label="Выбор фото">
+              <button class="service-carousel__dot is-active" type="button" tabindex="-1" data-carousel-dot="0" aria-label="Фото 1 из 3" aria-current="true"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="1" aria-label="Фото 2 из 3"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="2" aria-label="Фото 3 из 3"></button>
+            </div>
+          </div>
+        </div>
+        <div class="service-item__body">
+          <h3 class="service-item__heading">
+            <button class="service-item__summary" type="button" aria-expanded="false" aria-controls="service-panel-windshield-armor">
+              <span class="service-item__title">Бронирование лобового стекла</span>
+              <span class="service-item__price">от 27 000 ₽</span>
+              <span class="service-item__more">
+                <span class="service-item__more-label">Подробнее</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevronDown"></use></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="service-item__panel" id="service-panel-windshield-armor" hidden>
+            <ul class="service-benefits" aria-label="Ключевые преимущества">
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span>
+                <span class="service-benefit__label">Защита от сколов</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shieldPlus"></use></svg></span>
+                <span class="service-benefit__label">Прочность стекла ×2</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-droplets"></use></svg></span>
+                <span class="service-benefit__label">Эффект антидождя</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+                <span class="service-benefit__label">Атермальный эффект</span>
+              </li>
+            </ul>
+            <div class="service-description">
+              <p>Для бронирования лобового стекла мы используем плёнку бренда Rayno USA линейки CrystalShield.</p>
+              <p>Материал имеет следующие свойства:</p>
+              <ul><li>Минимизирует риск появления сколов и трещин.</li><li>Предотвращает осыпание остекления в салон при ДТП.</li><li>Увеличивает прочность лобового стекла в 2 раза.</li><li>Имеет стопроцентную оптическую прозрачность.</li><li>Имеет эффект антидождя.</li><li>Имеет лёгкий атермальный эффект.</li><li>По заявлениям производителя, останавливает металлический шарик весом 300 граммов на скорости 70 км/ч.</li></ul>
+            </div>
+          </div>
+        </div>
+      </li>
+            <li class="service-item" data-service data-service-id="tinting">
+        <div class="service-item__media">
+          <span class="service-item__index" aria-hidden="true">09</span>
+          <div class="service-carousel" data-carousel role="group" aria-roledescription="карусель" aria-label="Фото услуги «Тонирование»">
+            <div class="service-carousel__viewport" data-carousel-viewport tabindex="0" role="group" aria-label="Прокрутка фотографий услуги «Тонирование»">
+              <div class="service-carousel__track">
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 1 из 4">
+              <img class="service-carousel__image" src="assets/services/tinting/0-1280.webp" srcset="assets/services/tinting/0-640.webp 640w, assets/services/tinting/0-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Тонирование — фото 1" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 2 из 4">
+              <img class="service-carousel__image" src="assets/services/tinting/1-1280.webp" srcset="assets/services/tinting/1-640.webp 640w, assets/services/tinting/1-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1280" alt="Тонирование — фото 2" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 3 из 4">
+              <img class="service-carousel__image" src="assets/services/tinting/2-1280.webp" srcset="assets/services/tinting/2-640.webp 640w, assets/services/tinting/2-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Тонирование — фото 3" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+            <div class="service-carousel__slide" role="group" aria-roledescription="слайд" aria-label="Фото 4 из 4">
+              <img class="service-carousel__image" src="assets/services/tinting/3-1280.webp" srcset="assets/services/tinting/3-640.webp 640w, assets/services/tinting/3-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 56px), 250px" width="1280" height="1279" alt="Тонирование — фото 4" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+            </div>
+              </div>
+            </div>
+            <button class="service-carousel__button service-carousel__button--prev" type="button" data-carousel-prev aria-label="Предыдущее фото услуги «Тонирование»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowLeft"></use></svg>
+            </button>
+            <button class="service-carousel__button service-carousel__button--next" type="button" data-carousel-next aria-label="Следующее фото услуги «Тонирование»">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrowRight"></use></svg>
+            </button>
+            <div class="service-carousel__dots" role="group" aria-label="Выбор фото">
+              <button class="service-carousel__dot is-active" type="button" tabindex="-1" data-carousel-dot="0" aria-label="Фото 1 из 4" aria-current="true"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="1" aria-label="Фото 2 из 4"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="2" aria-label="Фото 3 из 4"></button>
+              <button class="service-carousel__dot" type="button" tabindex="-1" data-carousel-dot="3" aria-label="Фото 4 из 4"></button>
+            </div>
+          </div>
+        </div>
+        <div class="service-item__body">
+          <h3 class="service-item__heading">
+            <button class="service-item__summary" type="button" aria-expanded="false" aria-controls="service-panel-tinting">
+              <span class="service-item__title">Тонирование</span>
+              <span class="service-item__price">от 5 000 ₽</span>
+              <span class="service-item__more">
+                <span class="service-item__more-label">Подробнее</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevronDown"></use></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="service-item__panel" id="service-panel-tinting" hidden>
+            <ul class="service-benefits" aria-label="Ключевые преимущества">
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg></span>
+                <span class="service-benefit__label">Меньше нагрева</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span>
+                <span class="service-benefit__label">Защита от УФ</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg></span>
+                <span class="service-benefit__label">Приватность</span>
+              </li>
+              <li class="service-benefit">
+                <span class="service-benefit__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"></use></svg></span>
+                <span class="service-benefit__label">Два типа плёнок</span>
+              </li>
+            </ul>
+            <div class="service-description">
+              <p>Используем тонировочную и атермальную плёнки брендов Ultravision USA и ISF.</p>
+              <p>Эти материалы снижают нагрев салона от солнца, поглощают УФ-лучи и скрывают салон от лишних глаз.</p>
+            </div>
+          </div>
+        </div>
+      </li>
+          </ol>
       </div>
-    </div>
-  </section>
-</main>
+      <div class="tab-panel" id="services-panel-old" role="tabpanel" aria-labelledby="services-tab-old" hidden>
+        <div class="services-empty">
+            <span class="services-empty__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"></use></svg></span>
+            <h3>Раздел пополняется</h3>
+            <p>Услуги для автомобилей от 5 лет скоро появятся.</p>
+          </div>
+      </div>
+        </div>
+      </section>
+    </main>
 
-<footer class="footer">
-  <div class="wrap footer__in">
-    <div class="footer__brand">
-      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <circle cx="24" cy="24" r="21" stroke="url(#brandGrad2)" stroke-width="1.2" opacity=".55"/>
-        <ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(-28 24 24)" stroke="url(#brandGrad2)" stroke-width="1.4"/>
-        <circle cx="24" cy="24" r="6" fill="url(#brandGrad2)"/>
-        <defs>
-          <linearGradient id="brandGrad2" x1="6" y1="6" x2="42" y2="42">
-            <stop stop-color="#A78BFA"/><stop offset="1" stop-color="#7DD3FC"/>
-          </linearGradient>
-        </defs>
-      </svg>
-      VIP ДЕТЕЙЛИНГ
-    </div>
-    <small>© 2026 VIP ДЕТЕЙЛИНГ · Москва, Красная площадь, д. 1 · +7 (111) 111-11-11</small>
-  </div>
-</footer>
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span>© 2026 «Галактика»</span>
+        <span>Детейлинг-центр в Москве</span>
+      </div>
+    </footer>
 
-<script>
-(function () {
-  'use strict';
-
-  /* ---- reveal on scroll ---- */
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    revealEls.forEach(function (el, i) {
-      el.style.transitionDelay = (Math.min(i, 5) * 60) + 'ms';
-      io.observe(el);
-    });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  /* ---- phone mask ---- */
-  var phone = document.getElementById('phone');
-  function formatPhone(digits) {
-    var d = digits.replace(/\D/g, '');
-    if (!d) return '';
-    if (d[0] === '8') d = '7' + d.slice(1);
-    if (d[0] !== '7') d = '7' + d;
-    d = d.slice(0, 11);
-    var out = '+7';
-    if (d.length > 1) out += ' (' + d.slice(1, 4);
-    if (d.length >= 5) out += ') ' + d.slice(4, 7);
-    if (d.length >= 8) out += '-' + d.slice(7, 9);
-    if (d.length >= 10) out += '-' + d.slice(9, 11);
-    return out;
-  }
-  if (phone) {
-    phone.addEventListener('input', function () {
-      var atEnd = phone.selectionStart === phone.value.length;
-      phone.value = formatPhone(phone.value);
-      if (atEnd) { try { phone.setSelectionRange(phone.value.length, phone.value.length); } catch (e) {} }
-      clearError(phone.closest('.field'));
-    });
-    phone.addEventListener('focus', function () {
-      if (!phone.value) phone.value = '+7 (';
-    });
-    phone.addEventListener('blur', function () {
-      if (phone.value.replace(/\D/g, '').length <= 1) phone.value = '';
-    });
-  }
-
-  /* ---- validation ---- */
-  function setError(field) { if (field) field.classList.add('invalid'); }
-  function clearError(field) { if (field) field.classList.remove('invalid'); }
-
-  var form = document.getElementById('form');
-  var formInner = form.querySelector('form');
-  var nameInput = document.getElementById('name');
-  var carInput = document.getElementById('car');
-
-  [nameInput, carInput].forEach(function (input) {
-    input.addEventListener('input', function () { clearError(input.closest('.field')); });
-  });
-
-  formInner.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var ok = true;
-
-    if (nameInput.value.trim().replace(/[^A-Za-zА-Яа-яЁё]/g, '').length < 2) {
-      setError(nameInput.closest('.field')); ok = false;
-    }
-    if (carInput.value.trim().length < 2) {
-      setError(carInput.closest('.field')); ok = false;
-    }
-    if (phone.value.replace(/\D/g, '').length !== 11) {
-      setError(phone.closest('.field')); ok = false;
-    }
-
-    if (!ok) {
-      var firstInvalid = formInner.querySelector('.field.invalid input');
-      if (firstInvalid) firstInvalid.focus({ preventScroll: false });
-      return;
-    }
-    form.classList.add('is-sent');
-    var success = form.querySelector('.form__success');
-    if (success) success.setAttribute('tabindex', '-1');
-  });
-
-  document.getElementById('form-again').addEventListener('click', function () {
-    formInner.reset();
-    form.classList.remove('is-sent');
-    formInner.querySelectorAll('.field').forEach(clearError);
-    nameInput.focus();
-  });
-
-  /* ---- subtle parallax on car art (pointer devices only) ---- */
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.card').forEach(function (card) {
-      var car = card.querySelector('.card__car');
-      card.addEventListener('pointermove', function (e) {
-        var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        car.style.transform = 'translateX(-50%) translate(' + (x * 10).toFixed(1) + 'px,' + (y * 6).toFixed(1) + 'px) scale(1.04)';
-      });
-      card.addEventListener('pointerleave', function () {
-        car.style.transform = '';
-      });
-    });
-  }
-})();
-</script>
-</body>
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
 </html>
