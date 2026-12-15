@@ -584,6 +584,32 @@ a.contact-button:hover {
   }
 }
 
+/* Телефонный портретный первый экран: шапка чуть заходит на видео,
+   заголовок уменьшен на 30%, миссия и CTA уходят ниже первого экрана. */
+@media (max-width: 767px) and (orientation: portrait) and (max-aspect-ratio: 1 / 2) {
+  .hero {
+    --hero-phone-video-lift: 10.6667vw;
+    padding-top: calc(var(--header-height) + 8px - var(--hero-phone-video-lift));
+  }
+
+  .hero__backdrop .hero__video {
+    filter: brightness(0.93);
+  }
+
+  .hero__video-toggle--inline {
+    top: calc(var(--hero-phone-video-lift) + 1px);
+  }
+
+  .hero__content h1 {
+    font-size: clamp(1.435rem, 2.8vw, 2.45rem);
+  }
+
+  .hero__mission {
+    margin-top: clamp(56px, 7vh, 80px);
+    margin-top: clamp(56px, 7svh, 80px);
+  }
+}
+
 .hero__video-toggle--frame {
   position: absolute;
   top: 12px;
