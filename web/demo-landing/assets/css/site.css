@@ -585,11 +585,20 @@ a.contact-button:hover {
 }
 
 /* Телефонный портретный первый экран: шапка чуть заходит на видео,
-   заголовок уменьшен на 30%, миссия и CTA уходят ниже первого экрана. */
-@media (max-width: 767px) and (orientation: portrait) and (max-aspect-ratio: 1 / 2) {
+   заголовок уменьшен на 30%, миссия и CTA уходят ниже первого экрана.
+   Высота ролика ограничена реальной видимой высотой экрана (с учётом
+   адресной строки), чтобы h1 помещался без прокрутки. */
+@media (max-width: 767px) and (orientation: portrait) {
   .hero {
-    --hero-phone-video-lift: 10.6667vw;
+    --hero-phone-video-height: min(calc(100vw * 16 / 9), calc(100vh - 160px));
+    --hero-phone-video-height: min(calc(100vw * 16 / 9), calc(100svh - 160px));
+    --hero-phone-video-lift: calc(var(--hero-phone-video-height) * 0.06);
     padding-top: calc(var(--header-height) + 8px - var(--hero-phone-video-lift));
+  }
+
+  .hero__backdrop {
+    aspect-ratio: auto;
+    height: var(--hero-phone-video-height);
   }
 
   .hero__backdrop .hero__video {
