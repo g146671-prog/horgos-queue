@@ -61,7 +61,7 @@
 
     <main id="main">
       <section class="hero" id="hero" aria-labelledby="hero-title">
-        <div class="hero__backdrop" aria-hidden="true">
+        <div class="hero__backdrop">
           <video
             class="hero__video hero__video--mobile"
             data-hero-video="mobile"
@@ -74,16 +74,14 @@
             tabindex="-1"
             aria-hidden="true"
           ></video>
-          <div class="hero__scrim"></div>
+          <div class="hero__scrim" aria-hidden="true"></div>
+          <button class="hero__video-toggle hero__video-toggle--inline" type="button" data-video-toggle aria-label="Приостановить видео" title="Приостановить видео">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg>
+          </button>
         </div>
-
-        <button class="hero__video-toggle hero__video-toggle--inline" type="button" data-video-toggle aria-label="Приостановить видео" title="Приостановить видео">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg>
-        </button>
 
         <div class="container hero__inner">
           <div class="hero__content">
-            <p class="eyebrow">Детейлинг-центр «Галактика»</p>
             <h1 id="hero-title">Оклейка, детейлинг и дооснащение в Москве</h1>
             <p class="hero__mission">Наша миссия - это предоставлять высокое качество, проверенные материалы, сохраняя комфортную стоимость для Вас. У нас Вы платите за услугу ровно столько, сколько она стоит, а не за бренд</p>
             <div class="hero__actions">
