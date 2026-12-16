@@ -352,6 +352,17 @@ button {
   backdrop-filter: blur(18px) saturate(130%);
 }
 
+/* На мобильной вёрстке шапка остаётся полностью прозрачной на всей высоте:
+   под ней видно видео, а при прокрутке — контент. */
+@media (max-width: 1023px) {
+  .site-header.is-scrolled {
+    border-bottom-color: transparent;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 .site-header__inner {
   display: flex;
   align-items: center;
@@ -584,21 +595,24 @@ a.contact-button:hover {
   }
 }
 
-/* Телефонный портретный первый экран: шапка чуть заходит на видео,
-   заголовок уменьшен на 30%, миссия и CTA уходят ниже первого экрана.
-   Высота ролика ограничена реальной видимой высотой экрана (с учётом
-   адресной строки), чтобы h1 помещался без прокрутки. */
+/* Телефонный портретный первый экран: ролик начинается от верхнего края
+   и уходит под всю шапку, заголовок уменьшен на 30%, миссия и CTA уходят
+   ниже первого экрана. Высота ролика ограничена реальной видимой высотой
+   экрана (с учётом адресной строки), чтобы h1 помещался без прокрутки.
+   Текстовый блок сохраняет подъём на 6% высоты ролика: его верхняя позиция
+   не меняется, а верхняя часть ролика продолжается до края экрана. */
 @media (max-width: 767px) and (orientation: portrait) {
   .hero {
     --hero-phone-video-height: min(calc(100vw * 16 / 9), calc(100vh - 160px));
     --hero-phone-video-height: min(calc(100vw * 16 / 9), calc(100svh - 160px));
     --hero-phone-video-lift: calc(var(--hero-phone-video-height) * 0.06);
-    padding-top: calc(var(--header-height) + 8px - var(--hero-phone-video-lift));
+    --hero-phone-video-offset: calc(var(--header-height) + 8px - var(--hero-phone-video-lift));
+    padding-top: 0;
   }
 
   .hero__backdrop {
     aspect-ratio: auto;
-    height: var(--hero-phone-video-height);
+    height: calc(var(--hero-phone-video-height) + var(--hero-phone-video-offset));
   }
 
   .hero__backdrop .hero__video {
@@ -606,7 +620,7 @@ a.contact-button:hover {
   }
 
   .hero__video-toggle--inline {
-    top: calc(var(--hero-phone-video-lift) + 1px);
+    top: calc(var(--header-height) + 9px);
   }
 
   .hero__content h1 {

@@ -2,18 +2,10 @@ document.documentElement.classList.add('js');
 
 const header = document.querySelector('[data-header]');
 const desktopQuery = window.matchMedia('(min-width: 1024px) and (min-aspect-ratio: 1/1)');
-const headerHeroVideos = [...document.querySelectorAll('[data-hero-video]')];
 
 function updateHeader() {
   if (!header) return;
-  let videoUnderHeader = false;
-  if (!desktopQuery.matches) {
-    const headerHeight = header.getBoundingClientRect().height;
-    const activeVideo = headerHeroVideos.find((video) => video.getAttribute('src'));
-    const videoRect = activeVideo?.getBoundingClientRect();
-    videoUnderHeader = Boolean(videoRect && videoRect.bottom > 0 && videoRect.top < headerHeight);
-  }
-  header.classList.toggle('is-scrolled', window.scrollY > 24 && !videoUnderHeader);
+  header.classList.toggle('is-scrolled', window.scrollY > 24);
 }
 
 updateHeader();
@@ -94,7 +86,6 @@ function prepareActiveVideo() {
   }
   active.load();
   syncPlayback();
-  updateHeader();
 }
 
 for (const button of videoToggles) {
