@@ -15,17 +15,21 @@ tmp=$base/data/stats.json.tmp
   $2 == "/open"  { open[day]++; if ($6 == 1) link[day]++ }
   $2 == "/hit"   { hit[day]++; hours[hr]++; if ($4 == 1) uniq[day]++; if ($3 == 1) nw[day]++; if ($5 != "-") cat[$5]++ }
   $2 == "/share" { share[day]++ }
+  $2 == "/ad"    { ad[day]++; if ($5 != "-") ads[$5]++ }
   END {
     printf "\"days\":["
     first = 1
     for (k in days) {
       if (!first) printf ","
       first = 0
-      printf "{\"d\":\"%s\",\"open\":%d,\"hit\":%d,\"uniq\":%d,\"new\":%d,\"link\":%d,\"share\":%d}", k, open[k], hit[k], uniq[k], nw[k], link[k], share[k]
+      printf "{\"d\":\"%s\",\"open\":%d,\"hit\":%d,\"uniq\":%d,\"new\":%d,\"link\":%d,\"share\":%d,\"ad\":%d}", k, open[k], hit[k], uniq[k], nw[k], link[k], share[k], ad[k]
     }
     printf "],\"cats\":{"
     first = 1
     for (c in cat) { if (!first) printf ","; first = 0; printf "\"%s\":%d", c, cat[c] }
+    printf "},\"ads\":{"
+    first = 1
+    for (b in ads) { if (!first) printf ","; first = 0; printf "\"%s\":%d", b, ads[b] }
     printf "},\"hours\":["
     for (h = 0; h < 24; h++) { if (h) printf ","; printf "%d", hours[h] }
     printf "]}\n"

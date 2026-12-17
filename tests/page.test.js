@@ -27,11 +27,12 @@ function makeEl(id) {
     hidden: false,
     className: "",
     value: "",
-    dataset: {},
+    dataset: id === "ad-link" ? { ad: "tiavto" } : {},
     style: {},
     classList: { toggle() {}, add() {}, remove() {} },
     appendChild(child) { (this.children = this.children || []).push(child); return child; },
-    addEventListener() {},
+    listeners: {},
+    addEventListener(type, fn) { (this.listeners[type] = this.listeners[type] || []).push(fn); },
     getBoundingClientRect() { return { x: 0, y: 0, width: 0, height: 0 }; }
   };
 }
@@ -183,6 +184,16 @@ test("page: устаревший ответ перезапрашивается �
   }, "#" + AHEAD_CODE);
   await wait(300);
   assert.equal(page.byId("r-ahead").textContent, "70");
+});
+
+test("page: клик по рекламному баннеру шлёт событие /ad с его id", async () => {
+  const page = render(() => Promise.reject(new Error("no queue")), "");
+  await wait();
+  const link = page.byId("ad-link");
+  assert.equal(link.dataset.ad, "tiavto");
+  assert.ok(link.listeners.click && link.listeners.click.length > 0);
+  link.listeners.click.forEach((fn) => fn({}));
+  assert.ok(page.calls.some((u) => u.includes("/collect/ad") && u.includes("b=tiavto")));
 });
 
 test("page: старый ответ таможни подписывается возрастом", async () => {

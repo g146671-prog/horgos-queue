@@ -68,28 +68,35 @@
     <div class="cats" id="cats"></div>
   </div>
 
-  <div class="sub">«Уник.» — устройства, нажавшие в этот день впервые; «Новых» — нажавшие впервые вообще. Это устройства, а не люди: очистка браузера или второй телефон дают нового.</div>
+  <div class="card">
+    <h2>Переходы по баннерам</h2>
+    <div class="cats" id="ads"></div>
+  </div>
+
+  <div class="sub">«Уник.» — устройства, нажавшие в этот день впервые; «Новых» — нажавшие впервые вообще. Это устройства, а не люди: очистка браузера или второй телефон дают нового. «Баннер» — клики по рекламному баннеру на странице.</div>
 </main>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var fmt = new Intl.NumberFormat("ru-RU");
   var fmtDay = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "short", timeZone: "UTC" });
-  function sum(a, k) { return a.reduce(function (s, x) { return s + x[k]; }, 0); }
+  function sum(a, k) { return a.reduce(function (s, x) { return s + (x[k] || 0); }, 0); }
   function dayLabel(d) { return fmtDay.format(new Date(d + "T00:00:00Z")); }
 
   function render(s) {
     var days = s.days.slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; });
     var today = new Date().toISOString().slice(0, 10);
-    var t = days.filter(function (x) { return x.d === today; })[0] || { open: 0, hit: 0, uniq: 0, new: 0 };
-    var hits = sum(days, "hit"), opens = sum(days, "open");
+    var t = days.filter(function (x) { return x.d === today; })[0] || { open: 0, hit: 0, uniq: 0, new: 0, ad: 0 };
+    var hits = sum(days, "hit"), opens = sum(days, "open"), ads = sum(days, "ad");
     var kpis = [
       [fmt.format(t.hit), "нажатий сегодня"],
       [fmt.format(t.uniq), "уникальных сегодня"],
       [fmt.format(hits + s.old_clicks), "нажатий всего" + (s.old_clicks ? " (с учётом " + fmt.format(s.old_clicks) + " до подробной статистики)" : "")],
       [fmt.format(sum(days, "new")), "новых устройств с начала подробной статистики"],
       [fmt.format(opens), "открытий страницы"],
-      [opens ? Math.round(100 * hits / opens) + "%" : "—", "нажатий на открытие"]
+      [opens ? Math.round(100 * hits / opens) + "%" : "—", "нажатий на открытие"],
+      [fmt.format(t.ad || 0), "переходов по баннеру сегодня"],
+      [fmt.format(ads), "переходов по баннеру всего"]
     ];
     $("kpi").innerHTML = kpis.map(function (k) { return '<div class="card kpi"><b>' + k[0] + "</b><span>" + k[1] + "</span></div>"; }).join("");
 
@@ -97,9 +104,9 @@
     $("chart").innerHTML = last.map(function (x) { return '<div title="' + dayLabel(x.d) + ": " + x.hit + '" style="height:' + Math.max(2, 100 * x.hit / max) + '%"></div>'; }).join("");
     if (last.length) { $("ax1").textContent = dayLabel(last[0].d); $("ax2").textContent = dayLabel(last[last.length - 1].d); }
 
-    $("tbl").innerHTML = "<tr><th>День</th><th>Откр.</th><th>Нажатий</th><th>Уник.</th><th>Новых</th><th>По ссыл.</th><th>Копий</th></tr>" +
+    $("tbl").innerHTML = "<tr><th>День</th><th>Откр.</th><th>Нажатий</th><th>Уник.</th><th>Новых</th><th>По ссыл.</th><th>Копий</th><th>Баннер</th></tr>" +
       days.slice().reverse().slice(0, 30).map(function (x) {
-        return "<tr><td>" + dayLabel(x.d) + "</td><td>" + x.open + "</td><td>" + x.hit + "</td><td>" + x.uniq + "</td><td>" + x.new + "</td><td>" + x.link + "</td><td>" + x.share + "</td></tr>";
+        return "<tr><td>" + dayLabel(x.d) + "</td><td>" + x.open + "</td><td>" + x.hit + "</td><td>" + x.uniq + "</td><td>" + x.new + "</td><td>" + x.link + "</td><td>" + x.share + "</td><td>" + (x.ad || 0) + "</td></tr>";
       }).join("");
 
     var mskH = new Array(24).fill(0);
@@ -109,6 +116,9 @@
 
     var cats = Object.keys(s.cats).sort(function (a, b) { return s.cats[b] - s.cats[a]; });
     $("cats").innerHTML = cats.length ? cats.map(function (c) { return "<span>" + c + ": <b>" + s.cats[c] + "</b></span>"; }).join("") : "пока нет данных";
+
+    var adNames = Object.keys(s.ads || {}).sort(function (a, b) { return s.ads[b] - s.ads[a]; });
+    $("ads").innerHTML = adNames.length ? adNames.map(function (b) { return "<span>" + b + ": <b>" + fmt.format(s.ads[b]) + "</b></span>"; }).join("") : "пока нет данных";
 
     var ago = Math.max(0, Math.round((Date.now() - Date.parse(s.updated)) / 60000));
     $("upd").textContent = "Обновлено " + ago + " мин назад · данные пересчитываются раз в 5 минут";
@@ -124,7 +134,7 @@
     $("upd").textContent = "";
     $("err").textContent = msg || "";
     $("err").hidden = !msg;
-    ["kpi", "chart", "tbl", "hours", "cats"].forEach(function (id) { $(id).innerHTML = ""; });
+    ["kpi", "chart", "tbl", "hours", "cats", "ads"].forEach(function (id) { $(id).innerHTML = ""; });
   }
 
   function load() {

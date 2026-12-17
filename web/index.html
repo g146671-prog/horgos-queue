@@ -56,8 +56,9 @@
   .foot a { color: inherit; }
   .author { font-size: 13px; color: var(--muted); margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
   .author a { color: var(--accent); font-weight: 600; text-decoration: none; }
-  .ad-banner { background: var(--card); border: 1px dashed var(--line); border-radius: 14px;
-    padding: 14px 16px; margin-bottom: 14px; text-align: center; color: var(--muted); font-size: 14px; }
+  .ad-slot { display: block; margin-bottom: 14px; border-radius: 14px; overflow: hidden; line-height: 0;
+    text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .ad-slot img { display: block; width: 100%; height: auto; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -78,7 +79,16 @@
     </form>
   </section>
 
-  <div class="ad-banner">Место для вашей рекламы</div>
+  <a class="ad-slot" id="ad-link" data-ad="tiavto" href="https://tiavto.kz/russification" target="_blank" rel="noopener noreferrer sponsored">
+    <picture>
+      <source type="image/webp" media="(max-width: 560px)" srcset="banner/tiavto-mobile.webp 1x, banner/tiavto-mobile@2x.webp 2x">
+      <source media="(max-width: 560px)" srcset="banner/tiavto-mobile.png 1x, banner/tiavto-mobile@2x.png 2x">
+      <source type="image/webp" srcset="banner/tiavto-desktop.webp 1x, banner/tiavto-desktop@2x.webp 2x">
+      <img src="banner/tiavto-desktop.png" srcset="banner/tiavto-desktop@2x.png 2x"
+           alt="TIAVTO.kz — русификация китайских авто: качественно, быстро, просто"
+           width="1200" height="272" decoding="async">
+    </picture>
+  </a>
 
   <section class="card" id="result" hidden>
     <div class="k" id="r-cat"></div>
@@ -452,6 +462,12 @@
     var done = function () { $("share").textContent = "Ссылка скопирована"; setTimeout(function () { $("share").textContent = "Скопировать ссылку на мой прогноз"; }, 2000); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt("Скопируйте ссылку:", url); });
     else prompt("Скопируйте ссылку:", url);
+  });
+
+  // Переход по рекламному баннеру — отдельное событие /ad, без номера брони.
+  var adLink = $("ad-link");
+  if (adLink) adLink.addEventListener("click", function () {
+    ping("ad", { b: adLink.dataset ? adLink.dataset.ad : "" });
   });
 
   function load() {

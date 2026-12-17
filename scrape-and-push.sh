@@ -78,6 +78,23 @@ if [ -n "$QUEUE_HASH" ] && [ "$(cat "$QUEUE_STAMP" 2>/dev/null)" != "$QUEUE_HASH
   fi
 fi
 
+# Приёмник статистики и его страница тоже обновляются из репозитория:
+# копируем в /opt/q05-stats и перезапускаем q05-stats.service.
+STATS_STAMP="$REPO_DIR/logs/.q05-stats.sha"
+STATS_HASH=$(cat "$REPO_DIR/collector/collector.py" "$REPO_DIR/collector/stats/index.html" | sha256sum | cut -d' ' -f1)
+if [ -n "$STATS_HASH" ] && [ "$(cat "$STATS_STAMP" 2>/dev/null)" != "$STATS_HASH" ]; then
+  if [ -d /opt/q05-stats ] && \
+     cp "$REPO_DIR/collector/collector.py" /opt/q05-stats/collector.py && \
+     mkdir -p /opt/q05-stats/stats && \
+     cp "$REPO_DIR/collector/stats/index.html" /opt/q05-stats/stats/index.html && \
+     sudo -n systemctl restart q05-stats.service 2>/dev/null; then
+    printf '%s\n' "$STATS_HASH" > "$STATS_STAMP"
+    echo "$LOG stats collector updated"
+  else
+    echo "$LOG stats collector update failed"
+  fi
+fi
+
 if git diff --quiet -- web/data/data.json; then
   echo "$LOG no change"
   exit 0

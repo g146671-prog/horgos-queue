@@ -4,7 +4,9 @@
 Слушает только localhost; наружу его отдаёт Caddy на VPS через SSH-туннель.
 Пишет те же события, что раньше писал nginx:
 
-    время(UTC) /open|/hit|/share n d p h
+    время(UTC) /open|/hit|/share|/ad n d p h
+
+У /ad пятое поле — идентификатор баннера (например, tiavto), у остальных — категория брони.
 
 Без IP, User-Agent и номера брони. Страница /stats/ — та же, что в web/stats/.
 """
@@ -28,6 +30,7 @@ PORT = int(os.environ.get("Q05_STATS_PORT", "8091"))
 QUEUE_API = os.environ.get("Q05_QUEUE_API", "http://127.0.0.1:8092/queue")
 
 PREFIX_RE = re.compile(r"^[A-Z]{3}$")
+BANNER_RE = re.compile(r"^[a-z0-9_-]{1,24}$")
 LOCK = threading.Lock()
 KEY = ""
 
@@ -50,13 +53,18 @@ def category(qs):
     return p if PREFIX_RE.match(p) else "-"
 
 
+def banner(qs):
+    b = qs.get("b", [""])[0].lower()
+    return b if BANNER_RE.match(b) else "-"
+
+
 def log_event(path, qs):
     line = "%s %s %s %s %s %s\n" % (
         datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00"),
         path,
         flag(qs, "n"),
         flag(qs, "d"),
-        category(qs),
+        banner(qs) if path == "/ad" else category(qs),
         flag(qs, "h"),
     )
     with LOCK:
@@ -126,7 +134,7 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         path = u.path
 
-        if path in ("/open", "/hit", "/share"):
+        if path in ("/open", "/hit", "/share", "/ad"):
             log_event(path, parse_qs(u.query))
             self.send_headers(204, extra={"Access-Control-Allow-Origin": "*"})
             return
