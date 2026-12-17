@@ -465,9 +465,15 @@
   });
 
   // Переход по рекламному баннеру — отдельное событие /ad, без номера брони.
+  // Уникальность — как у «Посчитать»: первое нажатие на устройстве и за день.
   var adLink = $("ad-link");
   if (adLink) adLink.addEventListener("click", function () {
-    ping("ad", { b: adLink.dataset ? adLink.dataset.ad : "" });
+    var adDay = new Date().toISOString().slice(0, 10);
+    ping("ad", {
+      b: adLink.dataset ? adLink.dataset.ad : "",
+      n: once(localStorage, "q05-ad-seen", "1") ? "1" : "",
+      d: once(localStorage, "q05-ad-day", adDay) ? "1" : ""
+    });
   });
 
   function load() {

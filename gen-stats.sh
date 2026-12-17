@@ -15,14 +15,14 @@ tmp=$base/data/stats.json.tmp
   $2 == "/open"  { open[day]++; if ($6 == 1) link[day]++ }
   $2 == "/hit"   { hit[day]++; hours[hr]++; if ($4 == 1) uniq[day]++; if ($3 == 1) nw[day]++; if ($5 != "-") cat[$5]++ }
   $2 == "/share" { share[day]++ }
-  $2 == "/ad"    { ad[day]++; if ($5 != "-") ads[$5]++ }
+  $2 == "/ad"    { ad[day]++; if ($4 == 1) adu[day]++; if ($3 == 1) adn[day]++; if ($5 != "-") ads[$5]++ }
   END {
     printf "\"days\":["
     first = 1
     for (k in days) {
       if (!first) printf ","
       first = 0
-      printf "{\"d\":\"%s\",\"open\":%d,\"hit\":%d,\"uniq\":%d,\"new\":%d,\"link\":%d,\"share\":%d,\"ad\":%d}", k, open[k], hit[k], uniq[k], nw[k], link[k], share[k], ad[k]
+      printf "{\"d\":\"%s\",\"open\":%d,\"hit\":%d,\"uniq\":%d,\"new\":%d,\"link\":%d,\"share\":%d,\"ad\":%d,\"adu\":%d,\"adn\":%d}", k, open[k], hit[k], uniq[k], nw[k], link[k], share[k], ad[k], adu[k], adn[k]
     }
     printf "],\"cats\":{"
     first = 1

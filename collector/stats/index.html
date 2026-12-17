@@ -73,7 +73,7 @@
     <div class="cats" id="ads"></div>
   </div>
 
-  <div class="sub">«Уник.» — устройства, нажавшие в этот день впервые; «Новых» — нажавшие впервые вообще. Это устройства, а не люди: очистка браузера или второй телефон дают нового. «Баннер» — клики по рекламному баннеру на странице.</div>
+  <div class="sub">«Уник.» — устройства, нажавшие в этот день впервые; «Новых» — нажавшие впервые вообще. Это устройства, а не люди: очистка браузера или второй телефон дают нового. «Баннер» — клики по рекламному баннеру, «Уник. бан.» — устройства, впервые кликнувшие по нему в этот день.</div>
 </main>
 <script>
 (function () {
@@ -96,7 +96,9 @@
       [fmt.format(opens), "открытий страницы"],
       [opens ? Math.round(100 * hits / opens) + "%" : "—", "нажатий на открытие"],
       [fmt.format(t.ad || 0), "переходов по баннеру сегодня"],
-      [fmt.format(ads), "переходов по баннеру всего"]
+      [fmt.format(ads), "переходов по баннеру всего"],
+      [fmt.format(t.adu || 0), "уникальных по баннеру сегодня"],
+      [fmt.format(sum(days, "adn")), "уникальных по баннеру всего"]
     ];
     $("kpi").innerHTML = kpis.map(function (k) { return '<div class="card kpi"><b>' + k[0] + "</b><span>" + k[1] + "</span></div>"; }).join("");
 
@@ -104,9 +106,9 @@
     $("chart").innerHTML = last.map(function (x) { return '<div title="' + dayLabel(x.d) + ": " + x.hit + '" style="height:' + Math.max(2, 100 * x.hit / max) + '%"></div>'; }).join("");
     if (last.length) { $("ax1").textContent = dayLabel(last[0].d); $("ax2").textContent = dayLabel(last[last.length - 1].d); }
 
-    $("tbl").innerHTML = "<tr><th>День</th><th>Откр.</th><th>Нажатий</th><th>Уник.</th><th>Новых</th><th>По ссыл.</th><th>Копий</th><th>Баннер</th></tr>" +
+    $("tbl").innerHTML = "<tr><th>День</th><th>Откр.</th><th>Нажатий</th><th>Уник.</th><th>Новых</th><th>По ссыл.</th><th>Копий</th><th>Баннер</th><th>Уник. бан.</th></tr>" +
       days.slice().reverse().slice(0, 30).map(function (x) {
-        return "<tr><td>" + dayLabel(x.d) + "</td><td>" + x.open + "</td><td>" + x.hit + "</td><td>" + x.uniq + "</td><td>" + x.new + "</td><td>" + x.link + "</td><td>" + x.share + "</td><td>" + (x.ad || 0) + "</td></tr>";
+        return "<tr><td>" + dayLabel(x.d) + "</td><td>" + x.open + "</td><td>" + x.hit + "</td><td>" + x.uniq + "</td><td>" + x.new + "</td><td>" + x.link + "</td><td>" + x.share + "</td><td>" + (x.ad || 0) + "</td><td>" + (x.adu || 0) + "</td></tr>";
       }).join("");
 
     var mskH = new Array(24).fill(0);

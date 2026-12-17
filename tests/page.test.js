@@ -186,14 +186,24 @@ test("page: устаревший ответ перезапрашивается �
   assert.equal(page.byId("r-ahead").textContent, "70");
 });
 
-test("page: клик по рекламному баннеру шлёт событие /ad с его id", async () => {
+test("page: клик по рекламному баннеру шлёт событие /ad с его id и флагами уникальности", async () => {
   const page = render(() => Promise.reject(new Error("no queue")), "");
   await wait();
   const link = page.byId("ad-link");
   assert.equal(link.dataset.ad, "tiavto");
   assert.ok(link.listeners.click && link.listeners.click.length > 0);
   link.listeners.click.forEach((fn) => fn({}));
-  assert.ok(page.calls.some((u) => u.includes("/collect/ad") && u.includes("b=tiavto")));
+  const first = page.calls.filter((u) => u.includes("/collect/ad"));
+  assert.equal(first.length, 1);
+  assert.match(first[0], /b=tiavto/);
+  assert.match(first[0], /&n=1/);
+  assert.match(first[0], /&d=1/);
+  // повторный клик в тот же день — уже не первый раз
+  link.listeners.click.forEach((fn) => fn({}));
+  const again = page.calls.filter((u) => u.includes("/collect/ad"));
+  assert.equal(again.length, 2);
+  assert.doesNotMatch(again[1], /&n=1/);
+  assert.doesNotMatch(again[1], /&d=1/);
 });
 
 test("page: старый ответ таможни подписывается возрастом", async () => {
