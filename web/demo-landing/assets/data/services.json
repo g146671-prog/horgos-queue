@@ -1,7 +1,7 @@
 [
   {
     "id": "gloss-full",
-    "folder": "1 Оклейка кузова кузова целиком глянцевой антигравийной пленкой",
+    "folder": "new-cars/1 Оклейка кузова кузова целиком глянцевой антигравийной пленкой",
     "title": "Оклейка кузова целиком глянцевой антигравийной плёнкой",
     "priceFrom": 196000,
     "tab": "new",
@@ -60,13 +60,13 @@
           {
             "width": 640,
             "height": 640,
-            "bytes": 74748,
+            "bytes": 81380,
             "file": "assets/services/gloss-full/0-640.webp"
           },
           {
             "width": 1280,
             "height": 1280,
-            "bytes": 172730,
+            "bytes": 273388,
             "file": "assets/services/gloss-full/0-1280.webp"
           }
         ]
@@ -80,13 +80,13 @@
           {
             "width": 640,
             "height": 640,
-            "bytes": 55022,
+            "bytes": 56764,
             "file": "assets/services/gloss-full/1-640.webp"
           },
           {
             "width": 1280,
             "height": 1280,
-            "bytes": 138282,
+            "bytes": 143160,
             "file": "assets/services/gloss-full/1-1280.webp"
           }
         ]
@@ -100,13 +100,13 @@
           {
             "width": 640,
             "height": 640,
-            "bytes": 85256,
+            "bytes": 74748,
             "file": "assets/services/gloss-full/2-640.webp"
           },
           {
             "width": 1280,
             "height": 1280,
-            "bytes": 199308,
+            "bytes": 172730,
             "file": "assets/services/gloss-full/2-1280.webp"
           }
         ]
@@ -120,13 +120,13 @@
           {
             "width": 640,
             "height": 640,
-            "bytes": 51966,
+            "bytes": 55022,
             "file": "assets/services/gloss-full/3-640.webp"
           },
           {
             "width": 1280,
             "height": 1280,
-            "bytes": 134486,
+            "bytes": 138282,
             "file": "assets/services/gloss-full/3-1280.webp"
           }
         ]
@@ -140,13 +140,13 @@
           {
             "width": 640,
             "height": 640,
-            "bytes": 56764,
+            "bytes": 85256,
             "file": "assets/services/gloss-full/4-640.webp"
           },
           {
             "width": 1280,
             "height": 1280,
-            "bytes": 143160,
+            "bytes": 199308,
             "file": "assets/services/gloss-full/4-1280.webp"
           }
         ]
@@ -160,13 +160,13 @@
           {
             "width": 640,
             "height": 640,
-            "bytes": 81380,
+            "bytes": 51966,
             "file": "assets/services/gloss-full/5-640.webp"
           },
           {
             "width": 1280,
             "height": 1280,
-            "bytes": 273388,
+            "bytes": 134486,
             "file": "assets/services/gloss-full/5-1280.webp"
           }
         ]
@@ -175,7 +175,7 @@
   },
   {
     "id": "matte-full",
-    "folder": "2 Оклейка кузова кузова целиком матовойсатиновой антигравийной пленкой",
+    "folder": "new-cars/2 Оклейка кузова кузова целиком матовойсатиновой антигравийной пленкой",
     "title": "Оклейка кузова целиком матовой или сатиновой антигравийной плёнкой",
     "priceFrom": 223000,
     "tab": "new",
@@ -433,7 +433,7 @@
   },
   {
     "id": "color-full",
-    "folder": "3 Оклейка кузова кузова целиком цветной антигравийной пленкой",
+    "folder": "new-cars/3 Оклейка кузова кузова целиком цветной антигравийной пленкой",
     "title": "Оклейка кузова целиком цветной антигравийной плёнкой",
     "priceFrom": 255000,
     "tab": "new",
@@ -657,7 +657,7 @@
   },
   {
     "id": "risk-zones",
-    "folder": "4 Оклейка зон риска антигравийной пленкой",
+    "folder": "new-cars/4 Оклейка зон риска антигравийной пленкой",
     "title": "Оклейка зон риска антигравийной плёнкой",
     "priceFrom": 64000,
     "tab": "new",
@@ -923,7 +923,7 @@
   },
   {
     "id": "sound-insulation",
-    "folder": "5 Шумоизоляция",
+    "folder": "new-cars/5 Шумоизоляция",
     "title": "Шумоизоляция",
     "priceFrom": 25000,
     "tab": "new",
@@ -978,27 +978,7 @@
     "images": [
       {
         "number": 0,
-        "file": "assets/services/sound-insulation/0-719.webp",
-        "width": 719,
-        "height": 719,
-        "variants": [
-          {
-            "width": 640,
-            "height": 640,
-            "bytes": 72998,
-            "file": "assets/services/sound-insulation/0-640.webp"
-          },
-          {
-            "width": 719,
-            "height": 719,
-            "bytes": 86978,
-            "file": "assets/services/sound-insulation/0-719.webp"
-          }
-        ]
-      },
-      {
-        "number": 1,
-        "file": "assets/services/sound-insulation/1-1078.webp",
+        "file": "assets/services/sound-insulation/0-1078.webp",
         "width": 1078,
         "height": 1077,
         "variants": [
@@ -1006,13 +986,33 @@
             "width": 640,
             "height": 639,
             "bytes": 42028,
-            "file": "assets/services/sound-insulation/1-640.webp"
+            "file": "assets/services/sound-insulation/0-640.webp"
           },
           {
             "width": 1078,
             "height": 1077,
             "bytes": 77420,
-            "file": "assets/services/sound-insulation/1-1078.webp"
+            "file": "assets/services/sound-insulation/0-1078.webp"
+          }
+        ]
+      },
+      {
+        "number": 1,
+        "file": "assets/services/sound-insulation/1-719.webp",
+        "width": 719,
+        "height": 719,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 72998,
+            "file": "assets/services/sound-insulation/1-640.webp"
+          },
+          {
+            "width": 719,
+            "height": 719,
+            "bytes": 86978,
+            "file": "assets/services/sound-insulation/1-719.webp"
           }
         ]
       },
@@ -1120,7 +1120,7 @@
   },
   {
     "id": "anti-chrome",
-    "folder": "6 Антихром",
+    "folder": "new-cars/6 Антихром",
     "title": "Антихром",
     "priceFrom": 8000,
     "tab": "new",
@@ -1233,12 +1233,72 @@
             "file": "assets/services/anti-chrome/3-1280.webp"
           }
         ]
+      },
+      {
+        "number": 4,
+        "file": "assets/services/anti-chrome/4-1279.webp",
+        "width": 1279,
+        "height": 1279,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 60370,
+            "file": "assets/services/anti-chrome/4-640.webp"
+          },
+          {
+            "width": 1279,
+            "height": 1279,
+            "bytes": 162542,
+            "file": "assets/services/anti-chrome/4-1279.webp"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "file": "assets/services/anti-chrome/5-1279.webp",
+        "width": 1279,
+        "height": 1279,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 36146,
+            "file": "assets/services/anti-chrome/5-640.webp"
+          },
+          {
+            "width": 1279,
+            "height": 1279,
+            "bytes": 90662,
+            "file": "assets/services/anti-chrome/5-1279.webp"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "file": "assets/services/anti-chrome/6-1280.webp",
+        "width": 1280,
+        "height": 1279,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 51926,
+            "file": "assets/services/anti-chrome/6-640.webp"
+          },
+          {
+            "width": 1280,
+            "height": 1279,
+            "bytes": 144500,
+            "file": "assets/services/anti-chrome/6-1280.webp"
+          }
+        ]
       }
     ]
   },
   {
     "id": "soft-close",
-    "folder": "7 Установка доводчиков",
+    "folder": "new-cars/7 Установка доводчиков",
     "title": "Установка доводчиков",
     "priceFrom": 110000,
     "tab": "new",
@@ -1286,87 +1346,7 @@
     "images": [
       {
         "number": 0,
-        "file": "assets/services/soft-close/0-1279.webp",
-        "width": 1279,
-        "height": 1279,
-        "variants": [
-          {
-            "width": 640,
-            "height": 640,
-            "bytes": 60370,
-            "file": "assets/services/soft-close/0-640.webp"
-          },
-          {
-            "width": 1279,
-            "height": 1279,
-            "bytes": 162542,
-            "file": "assets/services/soft-close/0-1279.webp"
-          }
-        ]
-      },
-      {
-        "number": 1,
-        "file": "assets/services/soft-close/1-1279.webp",
-        "width": 1279,
-        "height": 1279,
-        "variants": [
-          {
-            "width": 640,
-            "height": 640,
-            "bytes": 36146,
-            "file": "assets/services/soft-close/1-640.webp"
-          },
-          {
-            "width": 1279,
-            "height": 1279,
-            "bytes": 90662,
-            "file": "assets/services/soft-close/1-1279.webp"
-          }
-        ]
-      },
-      {
-        "number": 2,
-        "file": "assets/services/soft-close/2-1280.webp",
-        "width": 1280,
-        "height": 1279,
-        "variants": [
-          {
-            "width": 640,
-            "height": 640,
-            "bytes": 51926,
-            "file": "assets/services/soft-close/2-640.webp"
-          },
-          {
-            "width": 1280,
-            "height": 1279,
-            "bytes": 144500,
-            "file": "assets/services/soft-close/2-1280.webp"
-          }
-        ]
-      },
-      {
-        "number": 3,
-        "file": "assets/services/soft-close/3-853.webp",
-        "width": 853,
-        "height": 853,
-        "variants": [
-          {
-            "width": 640,
-            "height": 640,
-            "bytes": 19474,
-            "file": "assets/services/soft-close/3-640.webp"
-          },
-          {
-            "width": 853,
-            "height": 853,
-            "bytes": 29218,
-            "file": "assets/services/soft-close/3-853.webp"
-          }
-        ]
-      },
-      {
-        "number": 4,
-        "file": "assets/services/soft-close/4-853.webp",
+        "file": "assets/services/soft-close/0-853.webp",
         "width": 853,
         "height": 853,
         "variants": [
@@ -1374,19 +1354,39 @@
             "width": 640,
             "height": 640,
             "bytes": 44650,
-            "file": "assets/services/soft-close/4-640.webp"
+            "file": "assets/services/soft-close/0-640.webp"
           },
           {
             "width": 853,
             "height": 853,
             "bytes": 65016,
-            "file": "assets/services/soft-close/4-853.webp"
+            "file": "assets/services/soft-close/0-853.webp"
           }
         ]
       },
       {
-        "number": 5,
-        "file": "assets/services/soft-close/5-1067.webp",
+        "number": 1,
+        "file": "assets/services/soft-close/1-853.webp",
+        "width": 853,
+        "height": 853,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 19474,
+            "file": "assets/services/soft-close/1-640.webp"
+          },
+          {
+            "width": 853,
+            "height": 853,
+            "bytes": 29218,
+            "file": "assets/services/soft-close/1-853.webp"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "file": "assets/services/soft-close/2-1067.webp",
         "width": 1067,
         "height": 1067,
         "variants": [
@@ -1394,13 +1394,13 @@
             "width": 640,
             "height": 640,
             "bytes": 46160,
-            "file": "assets/services/soft-close/5-640.webp"
+            "file": "assets/services/soft-close/2-640.webp"
           },
           {
             "width": 1067,
             "height": 1067,
             "bytes": 86864,
-            "file": "assets/services/soft-close/5-1067.webp"
+            "file": "assets/services/soft-close/2-1067.webp"
           }
         ]
       }
@@ -1408,7 +1408,7 @@
   },
   {
     "id": "windshield-armor",
-    "folder": "8 Бронирвоание лобового",
+    "folder": "new-cars/8 Бронирвоание лобового",
     "title": "Бронирование лобового стекла",
     "priceFrom": 27000,
     "tab": "new",
@@ -1518,7 +1518,7 @@
   },
   {
     "id": "tinting",
-    "folder": "9 Тонирование",
+    "folder": "new-cars/9 Тонирование",
     "title": "Тонирование",
     "priceFrom": 5000,
     "tab": "new",
@@ -1629,6 +1629,328 @@
             "height": 1279,
             "bytes": 128512,
             "file": "assets/services/tinting/3-1280.webp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ceramic-polish",
+    "folder": "old-cars/1 Полировка и нанесение керамического состава",
+    "title": "Полировка и нанесение керамического состава",
+    "priceFrom": 25000,
+    "tab": "old",
+    "description": [
+      {
+        "type": "p",
+        "text": "Комплекс, который поможет устранить большую часть царапин и рисок на автомобиле, восстановить цвет и его насыщенность."
+      },
+      {
+        "type": "p",
+        "text": "Керамический состав обладает защитными свойствами от реагентов, химии и солей, тем самым минимизирует риск коррозии. Также придаёт кузову гидрофобные свойства: грязь меньше налипает, автомобиль выглядит презентабельнее, а процесс мойки упрощается."
+      },
+      {
+        "type": "p",
+        "text": "Этапы работ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Глубокая мойка кузова в 4 этапа.",
+          "Устранение инородных тел из ЛКП глиной.",
+          "Обезжиривание.",
+          "Полировка средним поролоновым кругом для удаления крупной риски и средних царапин.",
+          "Полировка антигалограммной пастой и безабразивным кругом для удаления голограмм и придания дополнительного блеска.",
+          "Удаление пасты с кузова, обезжиривание.",
+          "Нанесение профессионального состава керамики (2 слоя).",
+          "Располировка состава микрофиброй.",
+          "Сушка."
+        ]
+      }
+    ],
+    "benefits": [
+      {
+        "icon": "sparkles",
+        "label": "Глубина цвета и блеск"
+      },
+      {
+        "icon": "droplets",
+        "label": "Гидрофобный эффект"
+      },
+      {
+        "icon": "shield",
+        "label": "Защита от реагентов"
+      },
+      {
+        "icon": "layers",
+        "label": "Керамика в 2 слоя"
+      }
+    ],
+    "priceLabel": "от 25 000 ₽",
+    "images": [
+      {
+        "number": 0,
+        "file": "assets/services/ceramic-polish/0-1078.webp",
+        "width": 1078,
+        "height": 1078,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 47516,
+            "file": "assets/services/ceramic-polish/0-640.webp"
+          },
+          {
+            "width": 1078,
+            "height": 1078,
+            "bytes": 88740,
+            "file": "assets/services/ceramic-polish/0-1078.webp"
+          }
+        ]
+      },
+      {
+        "number": 1,
+        "file": "assets/services/ceramic-polish/1-1280.webp",
+        "width": 1280,
+        "height": 1279,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 93104,
+            "file": "assets/services/ceramic-polish/1-640.webp"
+          },
+          {
+            "width": 1280,
+            "height": 1279,
+            "bytes": 282830,
+            "file": "assets/services/ceramic-polish/1-1280.webp"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "file": "assets/services/ceramic-polish/2-1280.webp",
+        "width": 1280,
+        "height": 1280,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 46834,
+            "file": "assets/services/ceramic-polish/2-640.webp"
+          },
+          {
+            "width": 1280,
+            "height": 1280,
+            "bytes": 116410,
+            "file": "assets/services/ceramic-polish/2-1280.webp"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "file": "assets/services/ceramic-polish/3-1280.webp",
+        "width": 1280,
+        "height": 1280,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 46972,
+            "file": "assets/services/ceramic-polish/3-640.webp"
+          },
+          {
+            "width": 1280,
+            "height": 1280,
+            "bytes": 123866,
+            "file": "assets/services/ceramic-polish/3-1280.webp"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "file": "assets/services/ceramic-polish/4-1280.webp",
+        "width": 1280,
+        "height": 1280,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 45780,
+            "file": "assets/services/ceramic-polish/4-640.webp"
+          },
+          {
+            "width": 1280,
+            "height": 1280,
+            "bytes": 115030,
+            "file": "assets/services/ceramic-polish/4-1280.webp"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "file": "assets/services/ceramic-polish/5-1280.webp",
+        "width": 1280,
+        "height": 1280,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 50638,
+            "file": "assets/services/ceramic-polish/5-640.webp"
+          },
+          {
+            "width": 1280,
+            "height": 1280,
+            "bytes": 128846,
+            "file": "assets/services/ceramic-polish/5-1280.webp"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "file": "assets/services/ceramic-polish/6-1280.webp",
+        "width": 1280,
+        "height": 1280,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 62158,
+            "file": "assets/services/ceramic-polish/6-640.webp"
+          },
+          {
+            "width": 1280,
+            "height": 1280,
+            "bytes": 179704,
+            "file": "assets/services/ceramic-polish/6-1280.webp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pdr",
+    "folder": "old-cars/2 PDR выпрямления вмятин",
+    "title": "PDR (выпрямление вмятин)",
+    "priceFrom": 5000,
+    "tab": "old",
+    "description": [
+      {
+        "type": "p",
+        "text": "PDR — это метод выпрямления вмятин без покраски путём выравнивания металла и сохранения заводского покрытия."
+      },
+      {
+        "type": "p",
+        "text": "Как это работает:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Выдавливание изнутри: мастер подбирается к обратной стороне детали (через технологические отверстия, снятый подкрылок или обшивку) и выталкивает вмятину специальными крючками и рычагами.",
+          "Вытягивание снаружи: если изнутри не подлезть, на лак приклеивают пистон и аккуратно тянут вмятину минилифтером или обратным молотком, а затем убирают клей.",
+          "Осадка: лишние микробугорки осаживают тефлоновыми стержнями и молоточком под специальной лампой с полосами, чтобы рельеф был ровным."
+        ]
+      }
+    ],
+    "benefits": [
+      {
+        "icon": "target",
+        "label": "Точно в вмятину"
+      },
+      {
+        "icon": "shield",
+        "label": "Без покраски"
+      },
+      {
+        "icon": "badgeCheck",
+        "label": "Заводское покрытие"
+      },
+      {
+        "icon": "sparkles",
+        "label": "Ровный рельеф"
+      }
+    ],
+    "priceLabel": "от 5 000 ₽",
+    "images": [
+      {
+        "number": 0,
+        "file": "assets/services/pdr/0-1280.webp",
+        "width": 1280,
+        "height": 1279,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 60086,
+            "file": "assets/services/pdr/0-640.webp"
+          },
+          {
+            "width": 1280,
+            "height": 1279,
+            "bytes": 150290,
+            "file": "assets/services/pdr/0-1280.webp"
+          }
+        ]
+      },
+      {
+        "number": 1,
+        "file": "assets/services/pdr/1-1280.webp",
+        "width": 1280,
+        "height": 1280,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 45376,
+            "file": "assets/services/pdr/1-640.webp"
+          },
+          {
+            "width": 1280,
+            "height": 1280,
+            "bytes": 110958,
+            "file": "assets/services/pdr/1-1280.webp"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "file": "assets/services/pdr/2-1280.webp",
+        "width": 1280,
+        "height": 1280,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 43510,
+            "file": "assets/services/pdr/2-640.webp"
+          },
+          {
+            "width": 1280,
+            "height": 1280,
+            "bytes": 111652,
+            "file": "assets/services/pdr/2-1280.webp"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "file": "assets/services/pdr/3-1280.webp",
+        "width": 1280,
+        "height": 1279,
+        "variants": [
+          {
+            "width": 640,
+            "height": 640,
+            "bytes": 45004,
+            "file": "assets/services/pdr/3-640.webp"
+          },
+          {
+            "width": 1280,
+            "height": 1279,
+            "bytes": 111794,
+            "file": "assets/services/pdr/3-1280.webp"
           }
         ]
       }

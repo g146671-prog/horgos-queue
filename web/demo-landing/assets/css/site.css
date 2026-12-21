@@ -2,37 +2,37 @@
 :root {
   color-scheme: dark;
 
-  --bg-0: #040911;
-  --bg-1: #07111c;
-  --bg-2: #0b1828;
-  --bg-panel: rgba(9, 22, 37, 0.72);
-  --bg-panel-strong: rgba(8, 19, 32, 0.92);
+  --bg-0: #080512;
+  --bg-1: #0f0920;
+  --bg-2: #180f2e;
+  --bg-panel: rgba(20, 12, 42, 0.72);
+  --bg-panel-strong: rgba(17, 10, 36, 0.92);
 
-  --text: #f3f8ff;
-  --text-soft: #c8d7e7;
-  --text-muted: #90a6bc;
-  --text-faint: #667d94;
+  --text: #f7f3ff;
+  --text-soft: #dcd1ef;
+  --text-muted: #b0a1c8;
+  --text-faint: #80729b;
 
-  --cyan-100: #d6f9ff;
-  --cyan-200: #a9f0ff;
-  --cyan-300: #7be7ff;
-  --cyan-400: #4ed5f5;
-  --cyan-500: #20b6dd;
-  --cyan-600: #0f8aae;
+  --violet-100: #f0e6ff;
+  --violet-200: #dcc4ff;
+  --violet-300: #c7a2ff;
+  --violet-400: #aa74ff;
+  --violet-500: #8b4bf0;
+  --violet-600: #682ec7;
 
-  --accent-ink: #03131d;
-  --border: rgba(125, 224, 255, 0.16);
-  --border-strong: rgba(125, 224, 255, 0.34);
+  --accent-ink: #160622;
+  --border: rgba(186, 150, 255, 0.16);
+  --border-strong: rgba(186, 150, 255, 0.34);
   --border-soft: rgba(255, 255, 255, 0.07);
 
-  --glass: rgba(8, 21, 35, 0.62);
-  --glass-strong: rgba(8, 21, 35, 0.86);
+  --glass: rgba(19, 11, 40, 0.62);
+  --glass-strong: rgba(19, 11, 40, 0.86);
 
-  --glow: 0 0 40px rgba(80, 213, 245, 0.22);
+  --glow: 0 0 40px rgba(168, 122, 255, 0.24);
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
   --shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.24);
 
-  --gradient-cyan: linear-gradient(135deg, #b9f6ff 0%, #60e0fb 44%, #2abbe1 100%);
+  --gradient-violet: linear-gradient(135deg, #ecdfff 0%, #c79dff 44%, #9156ee 100%);
 
   --font-display: "Unbounded Variable", "Unbounded", system-ui, sans-serif;
   --font-body: "Manrope Variable", "Manrope", system-ui, sans-serif;
@@ -111,9 +111,9 @@ body {
   min-height: 100svh;
   overflow-x: clip;
   background:
-    radial-gradient(60% 46% at 80% 0%, rgba(66, 198, 255, 0.13), transparent 68%),
-    radial-gradient(42% 38% at 0% 22%, rgba(54, 105, 226, 0.1), transparent 70%),
-    linear-gradient(180deg, #050c16 0%, var(--bg-0) 38%, #03070d 100%);
+    radial-gradient(60% 46% at 80% 0%, rgba(168, 122, 255, 0.15), transparent 68%),
+    radial-gradient(42% 38% at 0% 22%, rgba(124, 77, 232, 0.12), transparent 70%),
+    linear-gradient(180deg, #0c071a 0%, var(--bg-0) 38%, #06040d 100%);
   color: var(--text);
   font-family: var(--font-body);
   font-size: clamp(16px, 0.35vw + 15px, 17px);
@@ -132,11 +132,11 @@ body::before {
   opacity: 0.52;
   background-image:
     radial-gradient(1px 1px at 12% 16%, rgba(255, 255, 255, 0.65) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 76% 8%, rgba(164, 238, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 76% 8%, rgba(214, 190, 255, 0.6) 50%, transparent 51%),
     radial-gradient(1px 1px at 38% 27%, rgba(255, 255, 255, 0.42) 50%, transparent 51%),
-    radial-gradient(1px 1px at 91% 38%, rgba(180, 240, 255, 0.46) 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 38%, rgba(214, 190, 255, 0.46) 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 6% 64%, rgba(255, 255, 255, 0.3) 50%, transparent 51%),
-    radial-gradient(1px 1px at 61% 74%, rgba(180, 240, 255, 0.34) 50%, transparent 51%),
+    radial-gradient(1px 1px at 61% 74%, rgba(214, 190, 255, 0.34) 50%, transparent 51%),
     radial-gradient(1px 1px at 25% 91%, rgba(255, 255, 255, 0.3) 50%, transparent 51%);
   background-repeat: no-repeat;
 }
@@ -188,13 +188,13 @@ h3 {
 }
 
 a {
-  color: var(--cyan-300);
+  color: var(--violet-300);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--cyan-100);
+  color: var(--violet-100);
 }
 
 img,
@@ -216,13 +216,13 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--cyan-300);
+  outline: 2px solid var(--violet-300);
   outline-offset: 4px;
   border-radius: 6px;
 }
 
 ::selection {
-  background: rgba(86, 220, 250, 0.34);
+  background: rgba(167, 120, 255, 0.38);
   color: #fff;
 }
 
@@ -244,7 +244,7 @@ button {
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
-  color: var(--cyan-300);
+  color: var(--violet-300);
   font-family: var(--font-body);
   font-size: 0.7rem;
   font-weight: 700;
@@ -306,7 +306,7 @@ button {
   z-index: 100;
   padding: 10px 16px;
   border-radius: var(--radius-sm);
-  background: var(--cyan-300);
+  background: var(--violet-300);
   color: var(--accent-ink);
   font-weight: 700;
   transform: translateY(-200%);
@@ -347,7 +347,7 @@ button {
 
 .site-header.is-scrolled {
   border-bottom-color: var(--border-soft);
-  background: rgba(4, 9, 17, 0.82);
+  background: rgba(8, 5, 18, 0.82);
   -webkit-backdrop-filter: blur(18px) saturate(130%);
   backdrop-filter: blur(18px) saturate(130%);
 }
@@ -382,7 +382,7 @@ button {
 .brand__logo {
   width: clamp(118px, 11vw, 156px);
   height: auto;
-  filter: drop-shadow(0 0 18px rgba(86, 220, 250, 0.2));
+  filter: drop-shadow(0 0 18px rgba(186, 140, 255, 0.22));
 }
 
 .header-contacts {
@@ -399,7 +399,7 @@ button {
   height: 48px;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: linear-gradient(145deg, rgba(16, 37, 58, 0.82), rgba(5, 14, 24, 0.86));
+  background: linear-gradient(145deg, rgba(30, 18, 56, 0.82), rgba(10, 7, 22, 0.86));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   color: var(--text);
   text-decoration: none;
@@ -424,7 +424,7 @@ a.contact-button:hover {
   transform: translateY(-2px);
   border-color: var(--border-strong);
   box-shadow:
-    0 0 0 4px rgba(76, 212, 244, 0.06),
+    0 0 0 4px rgba(167, 120, 255, 0.08),
     0 12px 30px rgba(0, 0, 0, 0.28);
 }
 
@@ -438,9 +438,9 @@ a.contact-button:hover {
   padding: 14px 28px;
   border: 0;
   border-radius: var(--pill);
-  background: var(--gradient-cyan);
+  background: var(--gradient-violet);
   box-shadow:
-    0 14px 40px rgba(43, 188, 225, 0.28),
+    0 14px 40px rgba(139, 75, 240, 0.30),
     inset 0 1px 0 rgba(255, 255, 255, 0.48);
   color: var(--accent-ink);
   font-family: var(--font-body);
@@ -459,7 +459,7 @@ a.contact-button:hover {
   color: var(--accent-ink);
   filter: brightness(1.04);
   box-shadow:
-    0 20px 50px rgba(43, 188, 225, 0.34),
+    0 20px 50px rgba(139, 75, 240, 0.38),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
   transform: translateY(-2px);
 }
@@ -491,7 +491,7 @@ a.contact-button:hover {
   width: 100%;
   aspect-ratio: 9 / 16;
   overflow: hidden;
-  background: #040911;
+  background: #080512;
 }
 
 .hero__backdrop .hero__video {
@@ -505,7 +505,7 @@ a.contact-button:hover {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(4, 9, 17, 0.28) 0%, rgba(4, 9, 17, 0.04) 18%, rgba(4, 9, 17, 0) 55%, rgba(4, 9, 17, 0.55) 88%, #040911 100%);
+    linear-gradient(180deg, rgba(8, 5, 18, 0.28) 0%, rgba(8, 5, 18, 0.04) 18%, rgba(8, 5, 18, 0) 55%, rgba(8, 5, 18, 0.55) 88%, #080512 100%);
   pointer-events: none;
 }
 
@@ -556,7 +556,7 @@ a.contact-button:hover {
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: rgba(4, 14, 25, 0.62);
+  background: rgba(12, 8, 26, 0.62);
   color: var(--text);
   cursor: pointer;
   -webkit-backdrop-filter: blur(12px);
@@ -570,8 +570,8 @@ a.contact-button:hover {
 
 .hero__video-toggle:hover {
   border-color: var(--border-strong);
-  background: rgba(10, 28, 45, 0.88);
-  color: var(--cyan-100);
+  background: rgba(22, 14, 44, 0.88);
+  color: var(--violet-100);
   transform: translateY(-1px);
 }
 
@@ -646,7 +646,7 @@ a.contact-button:hover {
 @media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
   .hero {
     padding-top: 0;
-    background: #040911;
+    background: #080512;
   }
 
   .hero::before {
@@ -667,8 +667,8 @@ a.contact-button:hover {
     inset: 0;
     z-index: 0;
     background:
-      radial-gradient(90% 70% at 72% 28%, rgba(57, 196, 230, 0.16), transparent 60%),
-      linear-gradient(180deg, rgba(4, 9, 17, 0.76) 0%, rgba(4, 9, 17, 0.58) 36%, rgba(4, 9, 17, 0.86) 76%, #040911 100%);
+      radial-gradient(90% 70% at 72% 28%, rgba(150, 95, 255, 0.18), transparent 60%),
+      linear-gradient(180deg, rgba(8, 5, 18, 0.76) 0%, rgba(8, 5, 18, 0.58) 36%, rgba(8, 5, 18, 0.86) 76%, #080512 100%);
     pointer-events: none;
   }
 
@@ -715,10 +715,10 @@ a.contact-button:hover {
     overflow: hidden;
     border: 1px solid var(--border-strong);
     border-radius: clamp(24px, 2.2vw, 34px);
-    background: #040911;
+    background: #080512;
     box-shadow:
       0 30px 90px rgba(0, 0, 0, 0.52),
-      0 0 80px rgba(72, 210, 245, 0.16);
+      0 0 80px rgba(160, 110, 255, 0.18);
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, rgba(0, 0, 0, 0.76) 86%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 0%, #000 74%, rgba(0, 0, 0, 0.76) 86%, transparent 100%);
   }
@@ -733,7 +733,7 @@ a.contact-button:hover {
   .hero__video-fade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(4, 9, 17, 0) 0%, rgba(4, 9, 17, 0) 62%, rgba(4, 9, 17, 0.42) 84%, #040911 100%);
+    background: linear-gradient(180deg, rgba(8, 5, 18, 0) 0%, rgba(8, 5, 18, 0) 62%, rgba(8, 5, 18, 0.42) 84%, #080512 100%);
     pointer-events: none;
   }
 }
@@ -764,7 +764,7 @@ a.contact-button:hover {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: linear-gradient(145deg, rgba(13, 31, 51, 0.78), rgba(6, 16, 28, 0.82));
+  background: linear-gradient(145deg, rgba(26, 16, 50, 0.78), rgba(12, 7, 24, 0.82));
   box-shadow: var(--shadow-soft);
   color: var(--text);
   text-decoration: none;
@@ -778,7 +778,7 @@ a.contact-card:hover {
   border-color: var(--border-strong);
   box-shadow:
     0 18px 46px rgba(0, 0, 0, 0.34),
-    inset 0 0 0 1px rgba(125, 224, 255, 0.08);
+    inset 0 0 0 1px rgba(186, 150, 255, 0.08);
   color: var(--text);
   transform: translateY(-2px);
 }
@@ -791,8 +791,8 @@ a.contact-card:hover {
   flex: none;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: rgba(4, 14, 25, 0.62);
-  color: var(--cyan-300);
+  background: rgba(12, 8, 26, 0.62);
+  color: var(--violet-300);
   font-size: 22px;
 }
 
@@ -842,14 +842,14 @@ a.contact-card:hover {
 }
 
 a.contact-card:hover .contact-card__arrow {
-  color: var(--cyan-200);
+  color: var(--violet-200);
   transform: translate(2px, -2px);
 }
 
 .contact-card--pending {
   cursor: default;
   border-color: var(--border-soft);
-  background: linear-gradient(145deg, rgba(9, 22, 36, 0.55), rgba(5, 14, 24, 0.68));
+  background: linear-gradient(145deg, rgba(20, 12, 40, 0.55), rgba(10, 7, 22, 0.68));
 }
 
 .contact-card--pending .contact-card__value {
@@ -929,7 +929,7 @@ a.contact-card:hover .contact-card__arrow {
   padding: 7px;
   border: 1px solid var(--border);
   border-radius: 28px;
-  background: rgba(6, 17, 30, 0.58);
+  background: rgba(13, 8, 27, 0.58);
 }
 
 .tab {
@@ -957,9 +957,9 @@ a.contact-card:hover .contact-card__arrow {
 
 .tab.is-active,
 .tab[aria-selected="true"] {
-  background: rgba(55, 184, 222, 0.14);
-  box-shadow: inset 0 0 0 1px rgba(125, 224, 255, 0.25);
-  color: var(--cyan-100);
+  background: rgba(155, 100, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(186, 150, 255, 0.25);
+  color: var(--violet-100);
 }
 
 .tab:focus-visible {
@@ -984,7 +984,7 @@ a.contact-card:hover .contact-card__arrow {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, rgba(12, 29, 48, 0.72), rgba(5, 14, 25, 0.82));
+  background: linear-gradient(145deg, rgba(24, 15, 47, 0.72), rgba(10, 7, 22, 0.82));
   box-shadow: var(--shadow-soft);
   transition:
     border-color var(--dur) var(--ease),
@@ -995,7 +995,7 @@ a.contact-card:hover .contact-card__arrow {
   border-color: var(--border-strong);
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.32),
-    0 0 0 1px rgba(125, 224, 255, 0.05);
+    0 0 0 1px rgba(186, 150, 255, 0.05);
 }
 
 .service-item__media {
@@ -1004,7 +1004,7 @@ a.contact-card:hover .contact-card__arrow {
   min-width: 0;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: #040911;
+  background: #080512;
 }
 
 .service-item__index {
@@ -1020,8 +1020,8 @@ a.contact-card:hover .contact-card__arrow {
   padding: 0 10px;
   border: 1px solid var(--border-strong);
   border-radius: var(--pill);
-  background: rgba(4, 14, 25, 0.78);
-  color: var(--cyan-200);
+  background: rgba(12, 8, 26, 0.78);
+  color: var(--violet-200);
   font-family: var(--font-display);
   font-size: 0.72rem;
   font-weight: 600;
@@ -1062,7 +1062,7 @@ a.contact-card:hover .contact-card__arrow {
 }
 
 .service-item__summary:hover .service-item__title {
-  color: var(--cyan-100);
+  color: var(--violet-100);
 }
 
 .service-item__summary:focus-visible {
@@ -1088,8 +1088,8 @@ a.contact-card:hover .contact-card__arrow {
   padding: 7px 12px;
   border: 1px solid var(--border);
   border-radius: var(--pill);
-  background: rgba(56, 186, 222, 0.08);
-  color: var(--cyan-200);
+  background: rgba(155, 100, 255, 0.10);
+  color: var(--violet-200);
   font-size: 0.86rem;
   font-weight: 700;
   line-height: 1.2;
@@ -1102,7 +1102,7 @@ a.contact-card:hover .contact-card__arrow {
   align-items: center;
   gap: 8px;
   width: fit-content;
-  color: var(--cyan-300);
+  color: var(--violet-300);
   font-size: 0.74rem;
   font-weight: 700;
   line-height: 1.3;
@@ -1158,7 +1158,7 @@ a.contact-card:hover .contact-card__arrow {
   padding: 10px 12px;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
-  background: rgba(4, 14, 25, 0.46);
+  background: rgba(12, 8, 26, 0.46);
   color: var(--text-soft);
   font-size: 0.84rem;
   font-weight: 600;
@@ -1173,8 +1173,8 @@ a.contact-card:hover .contact-card__arrow {
   flex: none;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: rgba(56, 186, 222, 0.09);
-  color: var(--cyan-300);
+  background: rgba(155, 100, 255, 0.11);
+  color: var(--violet-300);
   font-size: 18px;
 }
 
@@ -1219,8 +1219,8 @@ a.contact-card:hover .contact-card__arrow {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--cyan-400);
-  box-shadow: 0 0 10px rgba(78, 213, 245, 0.55);
+  background: var(--violet-400);
+  box-shadow: 0 0 10px rgba(170, 124, 255, 0.6);
 }
 
 .services-empty {
@@ -1233,8 +1233,8 @@ a.contact-card:hover .contact-card__arrow {
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(70% 120% at 50% 0%, rgba(55, 184, 222, 0.12), transparent 65%),
-    rgba(6, 17, 30, 0.55);
+    radial-gradient(70% 120% at 50% 0%, rgba(155, 100, 255, 0.14), transparent 65%),
+    rgba(13, 8, 27, 0.55);
   text-align: center;
 }
 
@@ -1246,8 +1246,8 @@ a.contact-card:hover .contact-card__arrow {
   margin-bottom: 4px;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: rgba(4, 14, 25, 0.6);
-  color: var(--cyan-300);
+  background: rgba(12, 8, 26, 0.6);
+  color: var(--violet-300);
   font-size: 27px;
 }
 
@@ -1280,7 +1280,7 @@ a.contact-card:hover .contact-card__arrow {
   inset: auto 0 0;
   height: 82px;
   z-index: 2;
-  background: linear-gradient(180deg, transparent, rgba(4, 9, 17, 0.66));
+  background: linear-gradient(180deg, transparent, rgba(8, 5, 18, 0.66));
   pointer-events: none;
 }
 
@@ -1342,7 +1342,7 @@ a.contact-card:hover .contact-card__arrow {
   padding: 0;
   border: 1px solid var(--border-strong);
   border-radius: 50%;
-  background: rgba(4, 13, 24, 0.72);
+  background: rgba(10, 6, 22, 0.72);
   color: var(--text);
   font-size: 18px;
   cursor: pointer;
@@ -1356,9 +1356,9 @@ a.contact-card:hover .contact-card__arrow {
 }
 
 .service-carousel__button:hover {
-  border-color: var(--cyan-400);
-  background: rgba(8, 24, 40, 0.92);
-  color: var(--cyan-100);
+  border-color: var(--violet-400);
+  background: rgba(20, 12, 39, 0.92);
+  color: var(--violet-100);
 }
 
 .service-carousel__button--prev {
@@ -1411,7 +1411,7 @@ a.contact-card:hover .contact-card__arrow {
 .service-carousel__dot.is-active::before {
   width: 18px;
   border-radius: var(--pill);
-  background: var(--cyan-300);
+  background: var(--violet-300);
 }
 
 .site-footer {

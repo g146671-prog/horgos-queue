@@ -16,17 +16,17 @@
     },
     "max": {
       "label": "MAX",
-      "value": null,
-      "href": null,
+      "value": "+7 (968) 382-44-44",
+      "href": "https://max.ru/",
       "icon": "max",
-      "pending": true
+      "pending": false
     },
     "whatsapp": {
       "label": "WhatsApp",
-      "value": null,
-      "href": null,
+      "value": "+7 (968) 382-44-44",
+      "href": "https://wa.me/79683824444",
       "icon": "whatsapp",
-      "pending": true
+      "pending": false
     },
     "address": {
       "label": "Адрес",

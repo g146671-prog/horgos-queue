@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T18:00:30.071Z",
+  "generatedAt": "2026-12-21T09:42:14.256Z",
   "logo": {
     "crop": {
       "left": 180,
@@ -60,9 +60,9 @@
     ]
   },
   "images": {
-    "totalImages": 59,
-    "originalBytes": 10440394,
-    "outputBytes": 8720928,
+    "totalImages": 70,
+    "originalBytes": 14999660,
+    "outputBytes": 10828026,
     "services": {
       "gloss-full": {
         "images": [
@@ -75,13 +75,13 @@
               {
                 "width": 640,
                 "height": 640,
-                "bytes": 74748,
+                "bytes": 81380,
                 "file": "assets/services/gloss-full/0-640.webp"
               },
               {
                 "width": 1280,
                 "height": 1280,
-                "bytes": 172730,
+                "bytes": 273388,
                 "file": "assets/services/gloss-full/0-1280.webp"
               }
             ]
@@ -95,13 +95,13 @@
               {
                 "width": 640,
                 "height": 640,
-                "bytes": 55022,
+                "bytes": 56764,
                 "file": "assets/services/gloss-full/1-640.webp"
               },
               {
                 "width": 1280,
                 "height": 1280,
-                "bytes": 138282,
+                "bytes": 143160,
                 "file": "assets/services/gloss-full/1-1280.webp"
               }
             ]
@@ -115,13 +115,13 @@
               {
                 "width": 640,
                 "height": 640,
-                "bytes": 85256,
+                "bytes": 74748,
                 "file": "assets/services/gloss-full/2-640.webp"
               },
               {
                 "width": 1280,
                 "height": 1280,
-                "bytes": 199308,
+                "bytes": 172730,
                 "file": "assets/services/gloss-full/2-1280.webp"
               }
             ]
@@ -135,13 +135,13 @@
               {
                 "width": 640,
                 "height": 640,
-                "bytes": 51966,
+                "bytes": 55022,
                 "file": "assets/services/gloss-full/3-640.webp"
               },
               {
                 "width": 1280,
                 "height": 1280,
-                "bytes": 134486,
+                "bytes": 138282,
                 "file": "assets/services/gloss-full/3-1280.webp"
               }
             ]
@@ -155,13 +155,13 @@
               {
                 "width": 640,
                 "height": 640,
-                "bytes": 56764,
+                "bytes": 85256,
                 "file": "assets/services/gloss-full/4-640.webp"
               },
               {
                 "width": 1280,
                 "height": 1280,
-                "bytes": 143160,
+                "bytes": 199308,
                 "file": "assets/services/gloss-full/4-1280.webp"
               }
             ]
@@ -175,13 +175,13 @@
               {
                 "width": 640,
                 "height": 640,
-                "bytes": 81380,
+                "bytes": 51966,
                 "file": "assets/services/gloss-full/5-640.webp"
               },
               {
                 "width": 1280,
                 "height": 1280,
-                "bytes": 273388,
+                "bytes": 134486,
                 "file": "assets/services/gloss-full/5-1280.webp"
               }
             ]
@@ -792,27 +792,7 @@
         "images": [
           {
             "number": 0,
-            "file": "assets/services/sound-insulation/0-719.webp",
-            "width": 719,
-            "height": 719,
-            "variants": [
-              {
-                "width": 640,
-                "height": 640,
-                "bytes": 72998,
-                "file": "assets/services/sound-insulation/0-640.webp"
-              },
-              {
-                "width": 719,
-                "height": 719,
-                "bytes": 86978,
-                "file": "assets/services/sound-insulation/0-719.webp"
-              }
-            ]
-          },
-          {
-            "number": 1,
-            "file": "assets/services/sound-insulation/1-1078.webp",
+            "file": "assets/services/sound-insulation/0-1078.webp",
             "width": 1078,
             "height": 1077,
             "variants": [
@@ -820,13 +800,33 @@
                 "width": 640,
                 "height": 639,
                 "bytes": 42028,
-                "file": "assets/services/sound-insulation/1-640.webp"
+                "file": "assets/services/sound-insulation/0-640.webp"
               },
               {
                 "width": 1078,
                 "height": 1077,
                 "bytes": 77420,
-                "file": "assets/services/sound-insulation/1-1078.webp"
+                "file": "assets/services/sound-insulation/0-1078.webp"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "file": "assets/services/sound-insulation/1-719.webp",
+            "width": 719,
+            "height": 719,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 72998,
+                "file": "assets/services/sound-insulation/1-640.webp"
+              },
+              {
+                "width": 719,
+                "height": 719,
+                "bytes": 86978,
+                "file": "assets/services/sound-insulation/1-719.webp"
               }
             ]
           },
@@ -1015,16 +1015,10 @@
                 "file": "assets/services/anti-chrome/3-1280.webp"
               }
             ]
-          }
-        ],
-        "originalBytes": 470573,
-        "outputBytes": 426990
-      },
-      "soft-close": {
-        "images": [
+          },
           {
-            "number": 0,
-            "file": "assets/services/soft-close/0-1279.webp",
+            "number": 4,
+            "file": "assets/services/anti-chrome/4-1279.webp",
             "width": 1279,
             "height": 1279,
             "variants": [
@@ -1032,19 +1026,19 @@
                 "width": 640,
                 "height": 640,
                 "bytes": 60370,
-                "file": "assets/services/soft-close/0-640.webp"
+                "file": "assets/services/anti-chrome/4-640.webp"
               },
               {
                 "width": 1279,
                 "height": 1279,
                 "bytes": 162542,
-                "file": "assets/services/soft-close/0-1279.webp"
+                "file": "assets/services/anti-chrome/4-1279.webp"
               }
             ]
           },
           {
-            "number": 1,
-            "file": "assets/services/soft-close/1-1279.webp",
+            "number": 5,
+            "file": "assets/services/anti-chrome/5-1279.webp",
             "width": 1279,
             "height": 1279,
             "variants": [
@@ -1052,19 +1046,19 @@
                 "width": 640,
                 "height": 640,
                 "bytes": 36146,
-                "file": "assets/services/soft-close/1-640.webp"
+                "file": "assets/services/anti-chrome/5-640.webp"
               },
               {
                 "width": 1279,
                 "height": 1279,
                 "bytes": 90662,
-                "file": "assets/services/soft-close/1-1279.webp"
+                "file": "assets/services/anti-chrome/5-1279.webp"
               }
             ]
           },
           {
-            "number": 2,
-            "file": "assets/services/soft-close/2-1280.webp",
+            "number": 6,
+            "file": "assets/services/anti-chrome/6-1280.webp",
             "width": 1280,
             "height": 1279,
             "variants": [
@@ -1072,39 +1066,25 @@
                 "width": 640,
                 "height": 640,
                 "bytes": 51926,
-                "file": "assets/services/soft-close/2-640.webp"
+                "file": "assets/services/anti-chrome/6-640.webp"
               },
               {
                 "width": 1280,
                 "height": 1279,
                 "bytes": 144500,
-                "file": "assets/services/soft-close/2-1280.webp"
+                "file": "assets/services/anti-chrome/6-1280.webp"
               }
             ]
-          },
+          }
+        ],
+        "originalBytes": 992103,
+        "outputBytes": 973136
+      },
+      "soft-close": {
+        "images": [
           {
-            "number": 3,
-            "file": "assets/services/soft-close/3-853.webp",
-            "width": 853,
-            "height": 853,
-            "variants": [
-              {
-                "width": 640,
-                "height": 640,
-                "bytes": 19474,
-                "file": "assets/services/soft-close/3-640.webp"
-              },
-              {
-                "width": 853,
-                "height": 853,
-                "bytes": 29218,
-                "file": "assets/services/soft-close/3-853.webp"
-              }
-            ]
-          },
-          {
-            "number": 4,
-            "file": "assets/services/soft-close/4-853.webp",
+            "number": 0,
+            "file": "assets/services/soft-close/0-853.webp",
             "width": 853,
             "height": 853,
             "variants": [
@@ -1112,19 +1092,39 @@
                 "width": 640,
                 "height": 640,
                 "bytes": 44650,
-                "file": "assets/services/soft-close/4-640.webp"
+                "file": "assets/services/soft-close/0-640.webp"
               },
               {
                 "width": 853,
                 "height": 853,
                 "bytes": 65016,
-                "file": "assets/services/soft-close/4-853.webp"
+                "file": "assets/services/soft-close/0-853.webp"
               }
             ]
           },
           {
-            "number": 5,
-            "file": "assets/services/soft-close/5-1067.webp",
+            "number": 1,
+            "file": "assets/services/soft-close/1-853.webp",
+            "width": 853,
+            "height": 853,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 19474,
+                "file": "assets/services/soft-close/1-640.webp"
+              },
+              {
+                "width": 853,
+                "height": 853,
+                "bytes": 29218,
+                "file": "assets/services/soft-close/1-853.webp"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "file": "assets/services/soft-close/2-1067.webp",
             "width": 1067,
             "height": 1067,
             "variants": [
@@ -1132,19 +1132,19 @@
                 "width": 640,
                 "height": 640,
                 "bytes": 46160,
-                "file": "assets/services/soft-close/5-640.webp"
+                "file": "assets/services/soft-close/2-640.webp"
               },
               {
                 "width": 1067,
                 "height": 1067,
                 "bytes": 86864,
-                "file": "assets/services/soft-close/5-1067.webp"
+                "file": "assets/services/soft-close/2-1067.webp"
               }
             ]
           }
         ],
-        "originalBytes": 777998,
-        "outputBytes": 837528
+        "originalBytes": 256468,
+        "outputBytes": 291382
       },
       "windshield-armor": {
         "images": [
@@ -1297,6 +1297,238 @@
         ],
         "originalBytes": 740646,
         "outputBytes": 629904
+      },
+      "ceramic-polish": {
+        "images": [
+          {
+            "number": 0,
+            "file": "assets/services/ceramic-polish/0-1078.webp",
+            "width": 1078,
+            "height": 1078,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 47516,
+                "file": "assets/services/ceramic-polish/0-640.webp"
+              },
+              {
+                "width": 1078,
+                "height": 1078,
+                "bytes": 88740,
+                "file": "assets/services/ceramic-polish/0-1078.webp"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "file": "assets/services/ceramic-polish/1-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 93104,
+                "file": "assets/services/ceramic-polish/1-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 282830,
+                "file": "assets/services/ceramic-polish/1-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "file": "assets/services/ceramic-polish/2-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 46834,
+                "file": "assets/services/ceramic-polish/2-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 116410,
+                "file": "assets/services/ceramic-polish/2-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "file": "assets/services/ceramic-polish/3-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 46972,
+                "file": "assets/services/ceramic-polish/3-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 123866,
+                "file": "assets/services/ceramic-polish/3-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 4,
+            "file": "assets/services/ceramic-polish/4-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 45780,
+                "file": "assets/services/ceramic-polish/4-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 115030,
+                "file": "assets/services/ceramic-polish/4-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 5,
+            "file": "assets/services/ceramic-polish/5-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 50638,
+                "file": "assets/services/ceramic-polish/5-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 128846,
+                "file": "assets/services/ceramic-polish/5-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 6,
+            "file": "assets/services/ceramic-polish/6-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 62158,
+                "file": "assets/services/ceramic-polish/6-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 179704,
+                "file": "assets/services/ceramic-polish/6-1280.webp"
+              }
+            ]
+          }
+        ],
+        "originalBytes": 2952793,
+        "outputBytes": 1428428
+      },
+      "pdr": {
+        "images": [
+          {
+            "number": 0,
+            "file": "assets/services/pdr/0-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 60086,
+                "file": "assets/services/pdr/0-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 150290,
+                "file": "assets/services/pdr/0-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "file": "assets/services/pdr/1-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 45376,
+                "file": "assets/services/pdr/1-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 110958,
+                "file": "assets/services/pdr/1-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "file": "assets/services/pdr/2-1280.webp",
+            "width": 1280,
+            "height": 1280,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 43510,
+                "file": "assets/services/pdr/2-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1280,
+                "bytes": 111652,
+                "file": "assets/services/pdr/2-1280.webp"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "file": "assets/services/pdr/3-1280.webp",
+            "width": 1280,
+            "height": 1279,
+            "variants": [
+              {
+                "width": 640,
+                "height": 640,
+                "bytes": 45004,
+                "file": "assets/services/pdr/3-640.webp"
+              },
+              {
+                "width": 1280,
+                "height": 1279,
+                "bytes": 111794,
+                "file": "assets/services/pdr/3-1280.webp"
+              }
+            ]
+          }
+        ],
+        "originalBytes": 1606473,
+        "outputBytes": 678670
       }
     }
   }
