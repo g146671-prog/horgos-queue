@@ -508,11 +508,16 @@
   function bindAd(link) {
     if (!link) return;
     link.addEventListener("click", function () {
+      var adId = (link.dataset && link.dataset.ad) || "";
+      // Для TIAVTO оставляем прежние ключи, чтобы его статистика не сбилась;
+      // у остальных баннеров флаги уникальности считаются отдельно.
+      var seenKey = adId === "tiavto" ? "q05-ad-seen" : "q05-ad-seen-" + adId;
+      var dayKey = adId === "tiavto" ? "q05-ad-day" : "q05-ad-day-" + adId;
       var adDay = new Date().toISOString().slice(0, 10);
       ping("ad", {
-        b: link.dataset ? link.dataset.ad : "",
-        n: once(localStorage, "q05-ad-seen", "1") ? "1" : "",
-        d: once(localStorage, "q05-ad-day", adDay) ? "1" : ""
+        b: adId,
+        n: once(localStorage, seenKey, "1") ? "1" : "",
+        d: once(localStorage, dayKey, adDay) ? "1" : ""
       });
     });
   }

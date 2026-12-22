@@ -70,10 +70,15 @@
 
   <div class="card">
     <h2>Переходы по баннерам</h2>
-    <div class="cats" id="ads"></div>
+    <div class="scroll"><table id="banners"></table></div>
   </div>
 
-  <div class="sub">«Уник.» — устройства, нажавшие в этот день впервые; «Новых» — нажавшие впервые вообще. Это устройства, а не люди: очистка браузера или второй телефон дают нового. «Баннер» — клики по рекламному баннеру, «Уник. бан.» — устройства, впервые кликнувшие по нему в этот день.</div>
+  <div class="card">
+    <h2>Переходы по баннерам по дням</h2>
+    <div class="scroll"><table id="banner-days"></table></div>
+  </div>
+
+  <div class="sub">«Уник.» — устройства, нажавшие в этот день впервые; «Новых» — нажавшие впервые вообще. Это устройства, а не люди: очистка браузера или второй телефон дают нового. «Баннер» — клики по рекламному баннеру (всего по всем баннерам), «Уник. бан.» — устройства, впервые кликнувшие по баннеру в этот день. Отдельно по каждому баннеру — в таблицах ниже.</div>
 </main>
 <script>
 (function () {
@@ -119,8 +124,42 @@
     var cats = Object.keys(s.cats).sort(function (a, b) { return s.cats[b] - s.cats[a]; });
     $("cats").innerHTML = cats.length ? cats.map(function (c) { return "<span>" + c + ": <b>" + s.cats[c] + "</b></span>"; }).join("") : "пока нет данных";
 
-    var adNames = Object.keys(s.ads || {}).sort(function (a, b) { return s.ads[b] - s.ads[a]; });
-    $("ads").innerHTML = adNames.length ? adNames.map(function (b) { return "<span>" + b + ": <b>" + fmt.format(s.ads[b]) + "</b></span>"; }).join("") : "пока нет данных";
+    var bannerLabels = { tiavto: "TIAVTO.kz", galaktika: "Галактика" };
+    function bannerLabel(id) { return bannerLabels[id] || id; }
+    var bdata = s.banners || {};
+    var bIds = Object.keys(bdata);
+    Object.keys(s.ads || {}).forEach(function (id) { if (bIds.indexOf(id) < 0) bIds.push(id); });
+    function bTotal(id) {
+      if (bdata[id] && typeof bdata[id].ad === "number") return bdata[id].ad;
+      return (s.ads && s.ads[id]) || 0;
+    }
+    bIds.sort(function (a, b) { return bTotal(b) - bTotal(a); });
+    var bRows = bIds.map(function (id) {
+      var b = bdata[id] || { ad: (s.ads && s.ads[id]) || 0, adu: 0, adn: 0, days: [] };
+      var todayRow = (b.days || []).filter(function (x) { return x.d === today; })[0] || { ad: 0, adu: 0, adn: 0 };
+      return { id: id, today: todayRow, total: b.ad || 0, aduToday: todayRow.adu || 0, adnTotal: b.adn || 0 };
+    });
+    $("banners").innerHTML = "<tr><th>Баннер</th><th>Сегодня</th><th>Всего</th><th>Уник. сегодня</th><th>Новых всего</th></tr>" +
+      (bRows.length ? bRows.map(function (x) {
+        return "<tr><td>" + bannerLabel(x.id) + "</td><td>" + fmt.format(x.today.ad || 0) + "</td><td>" +
+          fmt.format(x.total) + "</td><td>" + fmt.format(x.aduToday) + "</td><td>" + fmt.format(x.adnTotal) + "</td></tr>";
+      }).join("") : '<tr><td colspan="5" style="color:var(--muted)">пока нет данных</td></tr>');
+
+    var bdRows = [];
+    bIds.forEach(function (id) {
+      ((bdata[id] && bdata[id].days) || []).forEach(function (x) {
+        bdRows.push({ d: x.d, id: id, ad: x.ad || 0, adu: x.adu || 0, adn: x.adn || 0 });
+      });
+    });
+    bdRows.sort(function (a, b) {
+      if (a.d !== b.d) return a.d < b.d ? 1 : -1;
+      return bTotal(b.id) - bTotal(a.id);
+    });
+    $("banner-days").innerHTML = "<tr><th>День</th><th>Баннер</th><th>Кликов</th><th>Уник. за день</th><th>Новых</th></tr>" +
+      (bdRows.length ? bdRows.slice(0, 60).map(function (x) {
+        return "<tr><td>" + dayLabel(x.d) + "</td><td>" + bannerLabel(x.id) + "</td><td>" +
+          fmt.format(x.ad) + "</td><td>" + fmt.format(x.adu) + "</td><td>" + fmt.format(x.adn) + "</td></tr>";
+      }).join("") : '<tr><td colspan="5" style="color:var(--muted)">пока нет данных</td></tr>');
 
     var ago = Math.max(0, Math.round((Date.now() - Date.parse(s.updated)) / 60000));
     $("upd").textContent = "Обновлено " + ago + " мин назад · данные пересчитываются раз в 5 минут";
@@ -136,7 +175,7 @@
     $("upd").textContent = "";
     $("err").textContent = msg || "";
     $("err").hidden = !msg;
-    ["kpi", "chart", "tbl", "hours", "cats", "ads"].forEach(function (id) { $(id).innerHTML = ""; });
+    ["kpi", "chart", "tbl", "hours", "cats", "banners", "banner-days"].forEach(function (id) { $(id).innerHTML = ""; });
   }
 
   function load() {

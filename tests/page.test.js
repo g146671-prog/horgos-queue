@@ -220,6 +220,19 @@ test("page: клик по баннеру Галактики шлёт /ad с b=ga
   assert.match(calls[0], /&d=1/);
 });
 
+test("page: у TIAVTO и Галактики отдельные флаги уникальности", async () => {
+  const page = render(() => Promise.reject(new Error("no queue")), "");
+  await wait();
+  page.byId("ad-link").listeners.click.forEach((fn) => fn({}));
+  page.byId("ad-link-galaktika").listeners.click.forEach((fn) => fn({}));
+  const t = page.calls.filter((u) => u.includes("/collect/ad") && u.includes("b=tiavto"));
+  const g = page.calls.filter((u) => u.includes("/collect/ad") && u.includes("b=galaktika"));
+  assert.equal(t.length, 1);
+  assert.equal(g.length, 1);
+  assert.match(g[0], /&n=1/);
+  assert.match(g[0], /&d=1/);
+});
+
 test("page: старый ответ таможни подписывается возрастом", async () => {
   const page = render(
     () => Promise.resolve({

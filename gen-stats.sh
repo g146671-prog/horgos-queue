@@ -15,7 +15,14 @@ tmp=$base/data/stats.json.tmp
   $2 == "/open"  { open[day]++; if ($6 == 1) link[day]++ }
   $2 == "/hit"   { hit[day]++; hours[hr]++; if ($4 == 1) uniq[day]++; if ($3 == 1) nw[day]++; if ($5 != "-") cat[$5]++ }
   $2 == "/share" { share[day]++ }
-  $2 == "/ad"    { ad[day]++; if ($4 == 1) adu[day]++; if ($3 == 1) adn[day]++; if ($5 != "-") ads[$5]++ }
+  $2 == "/ad"    {
+    ad[day]++; if ($4 == 1) adu[day]++; if ($3 == 1) adn[day]++;
+    if ($5 != "-") {
+      ads[$5]++;
+      bcnt[$5, day]++; if ($4 == 1) bud[$5, day]++; if ($3 == 1) bnd[$5, day]++;
+      btot[$5]++; if ($4 == 1) butot[$5]++; if ($3 == 1) bntot[$5]++;
+    }
+  }
   END {
     printf "\"days\":["
     first = 1
@@ -30,6 +37,21 @@ tmp=$base/data/stats.json.tmp
     printf "},\"ads\":{"
     first = 1
     for (b in ads) { if (!first) printf ","; first = 0; printf "\"%s\":%d", b, ads[b] }
+    printf "},\"banners\":{"
+    first = 1
+    for (b in ads) {
+      if (!first) printf ","
+      first = 0
+      printf "\"%s\":{\"ad\":%d,\"adu\":%d,\"adn\":%d,\"days\":[", b, btot[b], butot[b], bntot[b]
+      fd = 1
+      for (d in days) {
+        if (!(bcnt[b, d] > 0)) continue
+        if (!fd) printf ","
+        fd = 0
+        printf "{\"d\":\"%s\",\"ad\":%d,\"adu\":%d,\"adn\":%d}", d, bcnt[b, d], bud[b, d] + 0, bnd[b, d] + 0
+      }
+      printf "]}"
+    }
     printf "},\"hours\":["
     for (h = 0; h < 24; h++) { if (h) printf ","; printf "%d", hours[h] }
     printf "]}\n"
