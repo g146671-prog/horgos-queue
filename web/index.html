@@ -56,9 +56,36 @@
   .foot a { color: inherit; }
   .author { font-size: 13px; color: var(--muted); margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
   .author a { color: var(--accent); font-weight: 600; text-decoration: none; }
-  .ad-slot { display: block; margin-bottom: 14px; border-radius: 14px; overflow: hidden; line-height: 0;
+  .ad-list { width: 100%; margin: 0 auto 14px; display: flex; flex-direction: column; gap: 8px; }
+  .ad-slot { display: block; border-radius: 14px; overflow: hidden; line-height: 0;
     text-decoration: none; -webkit-tap-highlight-color: transparent; }
   .ad-slot img { display: block; width: 100%; height: auto; }
+  .ad-slot:hover img { opacity: .95; }
+  @media (max-width: 560px) {
+    main { padding: 10px 14px 40px; }
+    h1 { font-size: 19px; line-height: 1.2; margin: 0 0 3px; }
+    .sub { font-size: 12.5px; line-height: 1.35; margin: 0 0 10px; }
+    .card { padding: 11px 12px; margin-bottom: 9px; border-radius: 12px; }
+    label { font-size: 12.5px; margin-bottom: 4px; }
+    .row { gap: 6px; }
+    input { font-size: 18px; padding: 8px 10px; border-radius: 9px; }
+    button { padding: 8px 14px; font-size: 14px; border-radius: 9px; }
+    .hint { font-size: 11.5px; line-height: 1.3; margin-top: 5px; }
+    .err { font-size: 12.5px; margin-top: 5px; }
+    .ad-list { gap: 6px; margin-bottom: 9px; }
+    .ad-slot { border-radius: 11px; }
+    .big { font-size: 30px; }
+    .k { font-size: 12px; }
+    .grid { gap: 8px 12px; margin-top: 8px; }
+    .eta { padding: 9px 11px; margin-top: 9px; border-radius: 9px; }
+    .eta .date { font-size: 20px; }
+    .range { font-size: 12.5px; margin-top: 5px; }
+    .note { padding: 8px 10px; font-size: 12.5px; margin-top: 8px; }
+    .actions { margin-top: 9px; }
+    .ghost { padding: 7px 11px; font-size: 13px; }
+    h2 { font-size: 15px; margin-bottom: 7px; }
+    .foot { margin-top: 14px; }
+  }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -79,16 +106,28 @@
     </form>
   </section>
 
-  <a class="ad-slot" id="ad-link" data-ad="tiavto" href="https://tiavto.kz/rus" target="_blank" rel="noopener noreferrer sponsored">
-    <picture>
-      <source type="image/webp" media="(max-width: 560px)" srcset="banner/tiavto-mobile.webp 1x, banner/tiavto-mobile@2x.webp 2x">
-      <source media="(max-width: 560px)" srcset="banner/tiavto-mobile.png 1x, banner/tiavto-mobile@2x.png 2x">
-      <source type="image/webp" srcset="banner/tiavto-desktop.webp 1x, banner/tiavto-desktop@2x.webp 2x">
-      <img src="banner/tiavto-desktop.png" srcset="banner/tiavto-desktop@2x.png 2x"
-           alt="TIAVTO.kz — русификация китайских авто: качественно, быстро, просто"
-           width="1200" height="272" decoding="async">
-    </picture>
-  </a>
+  <div class="ad-list">
+    <a class="ad-slot" id="ad-link" data-ad="tiavto" href="https://tiavto.kz/rus" target="_blank" rel="noopener noreferrer sponsored">
+      <picture>
+        <source type="image/webp" media="(max-width: 560px)" srcset="banner/tiavto-mobile.webp 1x, banner/tiavto-mobile@2x.webp 2x">
+        <source media="(max-width: 560px)" srcset="banner/tiavto-mobile.png 1x, banner/tiavto-mobile@2x.png 2x">
+        <source type="image/webp" srcset="banner/tiavto-desktop.webp 1x, banner/tiavto-desktop@2x.webp 2x">
+        <img src="banner/tiavto-desktop.png" srcset="banner/tiavto-desktop@2x.png 2x"
+             alt="TIAVTO.kz — русификация китайских авто: качественно, быстро, просто"
+             width="1200" height="231" decoding="async">
+      </picture>
+    </a>
+    <a class="ad-slot" id="ad-link-galaktika" data-ad="galaktika" href="https://galactica-detailing.ru/" target="_blank" rel="noopener noreferrer sponsored">
+      <picture>
+        <source type="image/webp" media="(max-width: 560px)" srcset="banner/galaktika-mobile.webp 1x, banner/galaktika-mobile@2x.webp 2x">
+        <source media="(max-width: 560px)" srcset="banner/galaktika-mobile.png 1x, banner/galaktika-mobile@2x.png 2x">
+        <source type="image/webp" srcset="banner/galaktika-desktop.webp 1x, banner/galaktika-desktop@2x.webp 2x">
+        <img src="banner/galaktika-desktop.png" srcset="banner/galaktika-desktop@2x.png 2x"
+             alt="Галактика — надежная защита кузова: по промокоду «ХОРГОС» скидка на наши услуги"
+             width="1200" height="231" decoding="async">
+      </picture>
+    </a>
+  </div>
 
   <section class="card" id="result" hidden>
     <div class="k" id="r-cat"></div>
@@ -466,15 +505,19 @@
 
   // Переход по рекламному баннеру — отдельное событие /ad, без номера брони.
   // Уникальность — как у «Посчитать»: первое нажатие на устройстве и за день.
-  var adLink = $("ad-link");
-  if (adLink) adLink.addEventListener("click", function () {
-    var adDay = new Date().toISOString().slice(0, 10);
-    ping("ad", {
-      b: adLink.dataset ? adLink.dataset.ad : "",
-      n: once(localStorage, "q05-ad-seen", "1") ? "1" : "",
-      d: once(localStorage, "q05-ad-day", adDay) ? "1" : ""
+  function bindAd(link) {
+    if (!link) return;
+    link.addEventListener("click", function () {
+      var adDay = new Date().toISOString().slice(0, 10);
+      ping("ad", {
+        b: link.dataset ? link.dataset.ad : "",
+        n: once(localStorage, "q05-ad-seen", "1") ? "1" : "",
+        d: once(localStorage, "q05-ad-day", adDay) ? "1" : ""
+      });
     });
-  });
+  }
+  bindAd($("ad-link"));
+  bindAd($("ad-link-galaktika"));
 
   function load() {
     var p = window.DEMO_DATA ? Promise.resolve(window.DEMO_DATA)

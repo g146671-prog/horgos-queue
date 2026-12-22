@@ -27,7 +27,7 @@ function makeEl(id) {
     hidden: false,
     className: "",
     value: "",
-    dataset: id === "ad-link" ? { ad: "tiavto" } : {},
+    dataset: id === "ad-link" ? { ad: "tiavto" } : id === "ad-link-galaktika" ? { ad: "galaktika" } : {},
     style: {},
     classList: { toggle() {}, add() {}, remove() {} },
     appendChild(child) { (this.children = this.children || []).push(child); return child; },
@@ -204,6 +204,20 @@ test("page: клик по рекламному баннеру шлёт собы�
   assert.equal(again.length, 2);
   assert.doesNotMatch(again[1], /&n=1/);
   assert.doesNotMatch(again[1], /&d=1/);
+});
+
+test("page: клик по баннеру Галактики шлёт /ad с b=galaktika", async () => {
+  const page = render(() => Promise.reject(new Error("no queue")), "");
+  await wait();
+  const link = page.byId("ad-link-galaktika");
+  assert.equal(link.dataset.ad, "galaktika");
+  assert.ok(link.listeners.click && link.listeners.click.length > 0);
+  link.listeners.click.forEach((fn) => fn({}));
+  const calls = page.calls.filter((u) => u.includes("/collect/ad"));
+  assert.equal(calls.length, 1);
+  assert.match(calls[0], /b=galaktika/);
+  assert.match(calls[0], /&n=1/);
+  assert.match(calls[0], /&d=1/);
 });
 
 test("page: старый ответ таможни подписывается возрастом", async () => {
